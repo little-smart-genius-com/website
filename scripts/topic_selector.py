@@ -22,6 +22,11 @@ KEYWORDS_FILE = os.path.join(PROJECT_ROOT, "data", "keywords.txt")
 # Alerte quand il reste moins de mots-cles exploitables que ce nombre (AUT-01).
 LOW_STOCK_ALERT = 20
 
+# SEO-05 : un sujet dont la similarite de Jaccard avec un article existant ou un mot-cle deja
+# utilise atteint ce seuil est refuse. La correction du registre demande de refuser >= 0,5 ;
+# 0,35 (valeur d'origine) est plus strict et reste en vigueur : on ne l'assouplit pas.
+CANNIBAL_THRESHOLD = 0.35
+
 # Nombre maximal d'entrees conservees dans daily_log de used_topics.json (AUT-04) :
 # le fichier atteignait 39,7 Mo et etait reecrit a chaque creneau.
 DAILY_LOG_MAX = 500
@@ -154,7 +159,7 @@ class TopicSelector:
         if not available:
             return None
 
-        # Filter available keywords against existing articles and used keywords using Jaccard Similarity >= 0.35
+        # Filter available keywords against existing articles and used keywords (Jaccard >= CANNIBAL_THRESHOLD)
         clean_available = []
         existing_tokens_list = [normalize_tokens(title) for title in self.existing_titles]
         existing_tokens_list.extend([normalize_tokens(k) for k in self.used.get("keyword", [])])
@@ -163,7 +168,7 @@ class TopicSelector:
             kw_tokens = normalize_tokens(kw)
             is_cannibal = False
             for exist_toks in existing_tokens_list:
-                if jaccard_similarity(kw_tokens, exist_toks) >= 0.35:
+                if jaccard_similarity(kw_tokens, exist_toks) >= CANNIBAL_THRESHOLD:
                     is_cannibal = True
                     break
             
