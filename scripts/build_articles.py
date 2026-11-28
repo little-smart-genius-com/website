@@ -75,7 +75,7 @@ ARTICLE_TEMPLATE = """<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{title} | Little Smart Genius</title>
+    <title>{page_title}</title>
     <meta name="description" content="{excerpt}">
 
     <link rel="canonical" href="{canonical_url}">
@@ -2162,6 +2162,11 @@ def generate_article_html(json_data: dict, slug: str, all_articles=None, prev_ar
     content = fix_domain_urls(content)
 
     content = fix_placeholder_links(content)
+    # A11Y-04 (2026-11-28) : <img sans src valide (fragment de texte genere) retiree ; alt="" si absent
+    content = re.sub(r'<img\b(?![^>]*\ssrc\s*=\s*["\'][^"\'\s])[^>]*>', '', content, flags=re.IGNORECASE)
+    content = re.sub(r'<img\b(?![^>]*\salt\s*=)', '<img alt=""', content, flags=re.IGNORECASE)
+    # SEO-09 (2026-11-28) : un seul h1 par page (celui du gabarit) : h1 du corps -> h2
+    content = re.sub(r'<(/?)h1\b', r'<\1h2', content, flags=re.IGNORECASE)
     
     # Strip embedded "You Might Also Like" / "You May Also Like" sections
     # (the template already adds a proper image-card version)
@@ -2387,6 +2392,7 @@ def generate_article_html(json_data: dict, slug: str, all_articles=None, prev_ar
         image=image,
         thumb_image=thumb_image,
         image_src=web_src(image),
+        page_title=(f"{title} | Little Smart Genius" if len(title) + 22 <= 60 else title),  # SEO-09
         thumb_src=web_src(thumb_image),
         content=content,
 
