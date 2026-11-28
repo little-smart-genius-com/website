@@ -22,6 +22,10 @@ KEYWORDS_FILE = os.path.join(PROJECT_ROOT, "data", "keywords.txt")
 # Alerte quand il reste moins de mots-cles exploitables que ce nombre (AUT-01).
 LOW_STOCK_ALERT = 20
 
+# Nombre maximal d'entrees conservees dans daily_log de used_topics.json (AUT-04) :
+# le fichier atteignait 39,7 Mo et etait reecrit a chaque creneau.
+DAILY_LOG_MAX = 500
+
 # Category mapping: maps freebie names to broader categories for prompt context
 FREEBIE_CATEGORIES = {
     # Logic
@@ -292,6 +296,8 @@ class TopicSelector:
             "topic": topic_name,
             "date": datetime.now().isoformat(),
         })
+        # AUT-04 : journal plafonne, une seule sauvegarde par article.
+        del self.used["daily_log"][:-DAILY_LOG_MAX]
 
         self._save_used()
 
@@ -307,6 +313,7 @@ class TopicSelector:
             "freebies_total": len(self.freebies),
             "freebies_used": len(self.used.get("freebie", [])),
             "freebies_remaining": len(self.freebies) - len(self.used.get("freebie", [])),
+            # Journal plafonne a DAILY_LOG_MAX entrees (AUT-04) : n'est plus un total historique.
             "total_articles": len(self.used.get("daily_log", [])),
         }
 
