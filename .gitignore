@@ -50,3 +50,9 @@ reports/
 !.gitignore
 
 build_log.txt
+
+# Secrets (never tracked)
+secrets.json
+workers/*/secrets.json
+.dev.vars
+workers/*/.dev.vars
