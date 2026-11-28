@@ -318,19 +318,19 @@
             class="p-8 rounded-3xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xl space-y-6 transition-colors duration-300 max-w-2xl mx-auto mb-16"
             id="contact-form">
             <div>
-                <label class="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">Name</label>
-                <input
+                <label for="field-name" class="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">Name</label>
+                <input id="field-name"
                     class="w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand dark:text-white transition"
                     name="name" placeholder="Your Name" required="" type="text" />
             </div>
             <div>
-                <label class="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">Email</label>
-                <input
+                <label for="field-email" class="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">Email</label>
+                <input id="field-email"
                     class="w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand dark:text-white transition"
                     name="email" placeholder="you@example.com" required="" type="email" />
             </div>
             <div>
-                <label class="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">Subject</label>
+                <label for="subjectSelect" class="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">Subject</label>
                 <select
                     class="w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand dark:text-white transition appearance-none cursor-pointer"
                     id="subjectSelect" name="subject" required="">
@@ -342,7 +342,7 @@
                 </select>
             </div>
             <div>
-                <label class="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">Message</label>
+                <label for="messageTextarea" class="block text-sm font-bold mb-2 text-slate-700 dark:text-slate-300">Message</label>
                 <textarea
                     class="w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 outline-none focus:border-brand dark:text-white transition h-32"
                     id="messageTextarea" name="message" placeholder="How can we help?" required=""></textarea>
@@ -355,7 +355,7 @@
                 <div class="flex items-center gap-3">
                     <span class="text-lg font-bold text-amber-900 dark:text-amber-200 whitespace-nowrap"
                         id="captcha-question"></span>
-                    <input
+                    <input aria-label="Anti-spam check answer"
                         class="w-24 p-3 rounded-xl bg-white dark:bg-slate-900 border border-amber-300 dark:border-amber-600 outline-none focus:border-brand dark:text-white transition text-center text-lg font-bold"
                         id="captcha-answer" name="captcha" placeholder="?" required="" type="number" />
                     <span class="text-xl" id="captcha-status"></span>
@@ -370,11 +370,11 @@
         </form>
         <!-- Hidden Netlify Form (detected at deploy time → sends email notifications) -->
         <form data-netlify="true" hidden="" name="contact" netlify-honeypot="bot-field">
-            <input name="name" type="text" />
-            <input name="email" type="email" />
-            <input name="subject" type="text" />
-            <textarea name="message"></textarea>
-            <input name="bot-field" type="text" />
+            <input aria-label="Name" name="name" type="text" />
+            <input aria-label="Email" name="email" type="email" />
+            <input aria-label="Subject" name="subject" type="text" />
+            <textarea aria-label="Message" name="message"></textarea>
+            <input aria-label="Leave this field empty" name="bot-field" type="text" />
         </form>
         <!-- ═══ FAQ SECTION ═══ -->
         <div class="max-w-2xl mx-auto">

@@ -576,10 +576,10 @@
                     <path stroke-linecap="round" stroke-linejoin="round"
                         d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
-                <input type="text" id="freebie-search" placeholder="Search..." autocomplete="off"
+                <input aria-label="Search freebies" type="text" id="freebie-search" placeholder="Search..." autocomplete="off"
                     class="w-full pl-9 pr-8 py-2 rounded-full font-semibold text-sm border-2 transition-all duration-300 focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
                     style="background: var(--card); color: var(--text); border-color: var(--bord);">
-                <button id="freebie-search-clear"
+                <button aria-label="Clear search" id="freebie-search-clear"
                     class="absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-600 flex items-center justify-center text-slate-500 dark:text-slate-300 hover:bg-brand hover:text-white transition-all duration-200 hidden"
                     onclick="clearFreebieSearch()">
                     <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
@@ -618,8 +618,8 @@
                     id="product-name-display">Product Name</p>
                 <p class="text-xs text-slate-500 italic mb-4 max-w-xs mx-auto" id="product-desc-display">Description...
                 </p>
-                <input autocomplete="off" class="hp-field" id="website-honeypot" tabindex="-1" type="text" />
-                <input
+                <input aria-label="Leave this field empty" autocomplete="off" class="hp-field" id="website-honeypot" tabindex="-1" type="text" />
+                <input aria-label="Your email address"
                     class="w-full p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-600 outline-none focus:border-brand mb-2 transition"
                     id="user-email" placeholder="your@email.com" type="email" />
                 <p id="form-error-msg"
