@@ -19,6 +19,9 @@ BASE_DIR = PROJECT_ROOT
 USED_TOPICS_FILE = os.path.join(PROJECT_ROOT, "data", "used_topics.json")
 KEYWORDS_FILE = os.path.join(PROJECT_ROOT, "data", "keywords.txt")
 
+# Alerte quand il reste moins de mots-cles exploitables que ce nombre (AUT-01).
+LOW_STOCK_ALERT = 20
+
 # Category mapping: maps freebie names to broader categories for prompt context
 FREEBIE_CATEGORIES = {
     # Logic
@@ -139,7 +142,8 @@ class TopicSelector:
         available = [k for k in self.keywords if k not in used_kw]
 
         if not available:
-            print(f"[TopicSelector] All {len(self.keywords)} keywords used! Resetting...")
+            # Remise a zero en memoire seulement : rien n'est ecrit sur disque ici (AUT-04).
+            print(f"[TopicSelector] All {len(self.keywords)} keywords used! Resetting (in memory)...")
             self.used["keyword"] = []
             available = self.keywords.copy()
 
@@ -159,14 +163,18 @@ class TopicSelector:
                     is_cannibal = True
                     break
             
-            if is_cannibal:
-                self.mark_used("keyword", kw) # Auto-burn to prevent endless loops
-            else:
+            # AUT-01 : un mot-cle juge cannibale est simplement ecarte ; il n'est plus
+            # "brule" (mark_used), ce qui epuisait toute la liste a la remise a zero.
+            if not is_cannibal:
                 clean_available.append(kw)
 
         if not clean_available:
-            print("[TopicSelector] All remaining keywords cannibalize existing ones! Aborting.")
+            print("[TopicSelector] ALERT: no keyword left that avoids cannibalizing existing articles. "
+                  "Add new keywords to data/keywords.txt. Returning None (caller must exit non-zero).")
             return None
+        if len(clean_available) < LOW_STOCK_ALERT:
+            print(f"[TopicSelector] WARNING: only {len(clean_available)} usable keywords left "
+                  f"(alert threshold {LOW_STOCK_ALERT}).")
 
         keyword = random.choice(clean_available)
 
