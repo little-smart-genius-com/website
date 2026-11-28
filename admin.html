@@ -1190,7 +1190,6 @@
             <div class="tab" data-tab="topics" data-tip="Keywords, produits, freebies + gestion">🔑 Topics</div>
             <div class="tab" data-tab="backups" data-tip="Snapshots, sauvegardes et restauration">📦 Backups</div>
             <div class="tab" data-tab="runs" data-tip="Historique des exécutions GitHub Actions">📋 Runs</div>
-            <div class="tab" data-tab="apikeys" data-tip="Gérer et tester les clés API Pollinations">🔑 API Keys</div>
             <div class="tab" data-tab="guide" data-tip="Guide complet d'utilisation du dashboard">📚 Guide</div>
             <div class="tab" data-tab="media" data-tip="Instagram & Thumbnails generation">📸 Media</div>
             <div class="tab" data-tab="gallery" data-tip="Voir et regénérer les images de chaque article">🖼️ Gallery
@@ -1408,7 +1407,7 @@
                         data-tip="Répare automatiquement tous les problèmes SEO (Title, Meta, H1) !">✨ Bulk Fix All
                         SEO</button>
                     <button class="btn btn-green btn-sm" onclick="triggerAction('fix-images')"
-                        data-tip="Régénère les images manquantes via Pollinations AI">🖼️ Fix Images</button>
+                        data-tip="Recompose les images manquantes depuis la réserve Artistly">🖼️ Fix Images</button>
                     <button class="btn btn-blue btn-sm" onclick="triggerAction('build-site')"
                         data-tip="Reconstruit blog.html, blog-2.html avec les articles">🏗️ Rebuild Blog</button>
                     <button class="btn btn-sm" style="background:#E1306C;color:#fff"
@@ -1535,7 +1534,7 @@
                 <div class="action-card">
                     <div class="icon">🎨</div>
                     <h3>Regen ALL Images</h3>
-                    <p>Régénère TOUTES les images de TOUS les articles via Pollinations AI</p><button
+                    <p>Régénère TOUTES les images de TOUS les articles depuis la réserve Artistly</p><button
                         class="btn btn-red" onclick="triggerAction('regen-all-images')"
                         data-tip="⚠️ Régénère les 6 images (cover + 5 content) de chaque article — long!">🎨 Regen
                         ALL</button>
@@ -1692,27 +1691,6 @@
             <div id="runsList"></div>
         </div>
 
-        <!-- ═══════ API KEYS MANAGER ═══════ -->
-        <div class="panel" id="panel-apikeys">
-            <div class="panel-header">
-                <h2>🔑 API Keys Manager</h2>
-            </div>
-
-            <div class="topic-section">
-                <h3 style="margin-bottom: 8px;">Pollinations.ai Keys Tester</h3>
-                <p style="color:var(--text-dim); font-size:0.85rem; margin-bottom: 24px; line-height:1.6">
-                    Testez vos clés API Pollinations gratuitement ici. Si une génération échoue, une clé a pu expirer
-                    (erreur 429).<br>
-                    <span style="color:var(--orange);font-weight:600">⚠️ Les clés sont stockées uniquement dans le
-                        localStorage de ce navigateur. Elles ne sont pas synchronisées avec GitHub Secrets.</span>
-                    <strong>Note:</strong> Mettez à jour les clés dans vos Secrets GitHub (POLLINATIONS_API_KEY_1 à 5).
-                </p>
-                <div id="apiKeysList"></div>
-                <button class="btn btn-brand" style="margin-top: 16px;" onclick="testAllKeys()" id="testKeysBtn">🧪
-                    Tester les 5 Clés</button>
-            </div>
-        </div>
-
         <!-- ═══════ GUIDE ═══════ -->
         <div class="panel" id="panel-guide">
             <div class="panel-header">
@@ -1726,8 +1704,7 @@
                     <li><strong>GitHub Actions</strong> — Execute les scripts Python automatiquement (generation, build,
                         maintenance)</li>
                     <li><strong>auto_blog_v6_ultimate.py</strong> — Genere les articles avec 7 agents DeepSeek AI +
-                        images via
-                        Pollinations (klein-large)</li>
+                        images prises dans la reserve Artistly (reserve/, dossier rempli a la main, aucune API image)</li>
                     <li><strong>build_articles.py</strong> — Convertit les JSON en pages HTML + genere articles.json,
                         sitemap, search_index</li>
                     <li><strong>rebuild_blog_pages.py</strong> — Genere les pages blog.html, blog-2.html, etc.</li>
@@ -1785,7 +1762,7 @@
                 <p><strong>Boutons :</strong></p>
                 <ul>
                     <li><strong>🔍 Lancer le Scan</strong> — Analyse tous les articles (15-30 secondes)</li>
-                    <li><strong>🖼️ Fix Images</strong> — Regenere les images manquantes via Pollinations AI</li>
+                    <li><strong>🖼️ Fix Images</strong> — Recompose les images manquantes depuis la reserve Artistly</li>
                     <li><strong>🏗️ Rebuild Blog</strong> — Reconstruit les pages blog avec les derniers articles</li>
                 </ul>
             </div>
@@ -2109,7 +2086,7 @@
         }
 
         // ═══════ TABS ═══════
-        document.getElementById("tabsBar").addEventListener("click", e => { const tab = e.target.closest(".tab"); if (!tab) return; const name = tab.dataset.tab; document.querySelectorAll(".tab").forEach(t => t.classList.remove("active")); document.querySelectorAll(".panel").forEach(p => p.classList.remove("active")); tab.classList.add("active"); document.getElementById(`panel-${name}`).classList.add("active"); const loads = { articles: loadArticles, health: loadHealth, topics: () => { loadTopics(); loadKeywordsEditor() }, backups: loadSnapshots, runs: loadRuns, apikeys: renderApiKeysManager, media: loadMediaStats, gallery: loadGallery }; if (loads[name] && !document.getElementById(`panel-${name}`).dataset.loaded) { loads[name](); document.getElementById(`panel-${name}`).dataset.loaded = "1" } });
+        document.getElementById("tabsBar").addEventListener("click", e => { const tab = e.target.closest(".tab"); if (!tab) return; const name = tab.dataset.tab; document.querySelectorAll(".tab").forEach(t => t.classList.remove("active")); document.querySelectorAll(".panel").forEach(p => p.classList.remove("active")); tab.classList.add("active"); document.getElementById(`panel-${name}`).classList.add("active"); const loads = { articles: loadArticles, health: loadHealth, topics: () => { loadTopics(); loadKeywordsEditor() }, backups: loadSnapshots, runs: loadRuns, media: loadMediaStats, gallery: loadGallery }; if (loads[name] && !document.getElementById(`panel-${name}`).dataset.loaded) { loads[name](); document.getElementById(`panel-${name}`).dataset.loaded = "1" } });
 
         // ═══════ REFRESH ALL ═══════
         async function refreshAll() { try { const [stats, health] = await Promise.all([api("stats"), api("health")]); renderStats(stats); renderHealthOverview(health) } catch (e) { toast("Erreur: " + e.message, "error") } }
@@ -2700,41 +2677,10 @@
             event.target.value = ''; // Reset file input
         }
 
-        // ═══════ NEW: API KEYS MANAGER & SEO BULK FIX ═══════
-        function getSavedKeys() { try { return JSON.parse(localStorage.getItem('lsg_api_keys') || '["","","","",""]') } catch { return ["", "", "", "", ""] } }
-        function renderApiKeysManager() {
-            const keys = getSavedKeys(); let h = "";
-            for (let i = 0; i < 5; i++) {
-                h += `<div class="api-key-row">
-                    <span style="font-weight:700; color:var(--text-dim); width: 24px;">#${i + 1}</span>
-                    <input type="text" class="api-key-input" id="apiKeyIn_${i}" value="${esc(keys[i])}" placeholder="Clé pollinations ${i + 1}..." onchange="saveApiKeysLocally()">
-                    <div class="api-status status-idle" id="apiStatus_${i}">Idle</div>
-                </div>`;
-            }
-            document.getElementById("apiKeysList").innerHTML = h;
-        }
-        function saveApiKeysLocally() {
-            const arr = []; for (let i = 0; i < 5; i++) arr.push(document.getElementById(`apiKeyIn_${i}`).value.trim());
-            localStorage.setItem('lsg_api_keys', JSON.stringify(arr));
-        }
-        async function testAllKeys() {
-            saveApiKeysLocally(); const keys = getSavedKeys(); const btn = document.getElementById("testKeysBtn");
-            btn.innerHTML = '<div class="spinner"></div> Testing...'; btn.disabled = true;
-            for (let i = 0; i < 5; i++) {
-                const key = keys[i]; const statEl = document.getElementById(`apiStatus_${i}`);
-                if (!key) { statEl.className = "api-status status-idle"; statEl.innerText = "Empty"; continue; }
-                statEl.className = "api-status status-testing"; statEl.innerText = "Testing...";
-                try {
-                    const res = await fetch(`https://image.pollinations.ai/prompt/test?width=10&height=10&nologo=true`, {
-                        headers: { 'Authorization': `Bearer ${key}` }
-                    });
-                    if (res.ok) { statEl.className = "api-status status-ok"; statEl.innerText = "✅ Active"; }
-                    else if (res.status === 429) { statEl.className = "api-status status-fail"; statEl.innerText = "❌ 429 Limit"; }
-                    else { statEl.className = "api-status status-fail"; statEl.innerText = `❌ Err ${res.status}`; }
-                } catch (e) { statEl.className = "api-status status-fail"; statEl.innerText = "❌ Network Err"; }
-            }
-            btn.innerHTML = '🧪 Tester les 5 Clés'; btn.disabled = false;
-        }
+        // ═══════ SEO BULK FIX ═══════
+        // The old image-API keys tester is gone (images now come from the Artistly reserve):
+        // erase the keys an older version of this page stored in this browser.
+        try { localStorage.removeItem('lsg_api_keys'); } catch (e) { /* ignore */ }
 
         let globalSeoList = [];
         async function bulkFixSeo() {
@@ -2859,11 +2805,6 @@
                                 <img src="${imgUrl}" class="gallery-img" onclick="event.stopPropagation();openLightboxGallery('${slug}', ${lightboxIdx})" style="width:100%;border-radius:10px;border:1px solid var(--border)" loading="lazy" onerror="this.style.opacity='0.3';this.alt='Non trouvée'">
                                 <div style="font-size:.72rem;margin-top:4px;color:var(--text-dim)">Image ${imgIdx}</div>
                                 <div style="margin-top:6px;display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap">
-                                    <select id="model-${slug}-img${imgIdx}" style="font-size:.7rem;padding:2px 4px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text)" onclick="event.stopPropagation()">
-                                        <option value="zimage">zimage</option>
-                                        <option value="flux">flux</option>
-                                        <option value="gptimage">gptimage</option>
-                                    </select>
                                     <button class="btn btn-sm btn-purple" onclick="event.stopPropagation();regenerateImage('${slug}','img${imgIdx}',${imgIdx})">🎨 Regénérer</button>
                                 </div>
                             </div>
@@ -2890,11 +2831,6 @@
                                     <img src="${coverUrl}" class="gallery-img" onclick="event.stopPropagation();openLightboxGallery('${slug}', 0)" style="width:100%;border-radius:10px;border:2px solid var(--brand)" loading="lazy" onerror="this.style.opacity='0.3'">
                                     <div style="font-size:.72rem;margin-top:4px;color:var(--brand);font-weight:700">COVER</div>
                                     <div style="margin-top:6px;display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap">
-                                        <select id="model-${slug}-cover" style="font-size:.7rem;padding:2px 4px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text)" onclick="event.stopPropagation()">
-                                            <option value="zimage">zimage</option>
-                                            <option value="flux">flux</option>
-                                            <option value="gptimage">gptimage</option>
-                                        </select>
                                         <button class="btn btn-sm btn-purple" onclick="event.stopPropagation();regenerateImage('${slug}','cover',0)">🎨 Regénérer</button>
                                     </div>
                                 </div>
@@ -2903,11 +2839,6 @@
                             </div>
                             <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
                                 <a href="${viewUrl}" target="_blank" class="btn btn-blue btn-sm">👁️ Voir article</a>
-                                <select id="model-${slug}-all" style="font-size:.7rem;padding:2px 4px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text)" onclick="event.stopPropagation()">
-                                    <option value="zimage">zimage</option>
-                                    <option value="flux">flux</option>
-                                    <option value="gptimage">gptimage</option>
-                                </select>
                                 <button class="btn btn-green btn-sm" onclick="event.stopPropagation();regenGalleryImages('${slug}')">🖼️ Regénérer toutes</button>
                             </div>
                         </div>
@@ -2928,22 +2859,21 @@
         }
 
         async function regenerateImage(slug, type, idx) {
-            const modelSelect = document.getElementById('model-' + slug + '-' + type);
-            const selectedModel = modelSelect ? modelSelect.value : 'zimage';
-            const confirmed = await customConfirm(`Regénérer l'image "${type}" pour l'article "${slug}" ?\nModèle: ${selectedModel}\n\nL'image sera générée (exactement comme le script V6), reconvertie en WebP optimisé, puis uploadée sur GitHub.`);
+            const confirmed = await customConfirm(`Regénérer l'image "${type}" pour l'article "${slug}" ?\n\nL'image sera choisie dans la réserve Artistly (aucune génération), composée en WebP optimisé sur le fond de la marque, puis uploadée sur GitHub.`);
             if (!confirmed) return;
 
-            toast(`🎨 1/3: Génération de ${type} avec ${selectedModel}... (via Art Director & rotation de clés)`, "info");
+            toast(`🎨 1/3: Choix de l'image ${type} dans la réserve Artistly...`, "info");
             try {
-                // Step 1: Fetch raw image from Pollinations (via worker)
-                const fetchRes = await api("regen-image-fetch", { slug, imageType: type, model: selectedModel });
+                // Step 1: Pick the image in the Artistly reserve (via worker, no image API)
+                const fetchRes = await api("regen-image-fetch", { slug, imageType: type });
                 if (!fetchRes.rawBase64) throw new Error("Pas d'image retournée");
+                if (fetchRes.neutral) toast("ℹ️ Pas d'image dédiée dans la réserve : image neutre utilisée, sujet ajouté à reserve/missing_subjects.json (à créer dans une séance Artistly).", "info");
 
                 toast(`⚙️ 2/3: Conversion de l'image au format WebP optimisé...`, "info");
                 const { filename, existingSha, thumbFilename, thumbSha, rawBase64 } = fetchRes;
 
-                // Step 2: Convert to WebP in browser (simulates Python PIL.Image)
-                const srcBase64 = "data:image/jpeg;base64," + rawBase64;
+                // Step 2: Compose in 1200x675 WebP in the browser (same layout as the Python pipeline)
+                const srcBase64 = "data:" + (fetchRes.mime || "image/png") + ";base64," + rawBase64;
 
                 const processImage = (src, isThumb) => new Promise((resolve, reject) => {
                     const img = new Image();
@@ -2964,26 +2894,17 @@
                         canvas.height = h;
                         const ctx = canvas.getContext('2d');
 
-                        // Force exact 1200x675 (center-crop-to-fit)
-                        const targetRatio = w / h;
-                        const srcRatio = img.width / img.height;
-
-                        let sw, sh, sx, sy;
-                        if (srcRatio > targetRatio) {
-                            // Source is wider => crop width
-                            sw = img.height * targetRatio;
-                            sh = img.height;
-                            sx = (img.width - sw) / 2;
-                            sy = 0;
-                        } else {
-                            // Source is taller => crop height
-                            sh = img.width / targetRatio;
-                            sw = img.width;
-                            sx = 0;
-                            sy = (img.height - sh) / 2;
-                        }
-
-                        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+                        // Same composition as scripts/image_reserve.py: the reserve image is fitted
+                        // inside the frame (never cropped, never enlarged) on the brand background, 6 % margin.
+                        ctx.fillStyle = 'rgb(255, 244, 224)';
+                        ctx.fillRect(0, 0, w, h);
+                        const boxW = w * (1 - 2 * 0.06);
+                        const boxH = h * (1 - 2 * 0.06);
+                        const scale = Math.min(1, boxW / img.width, boxH / img.height);
+                        const dw = Math.round(img.width * scale);
+                        const dh = Math.round(img.height * scale);
+                        ctx.imageSmoothingQuality = 'high';
+                        ctx.drawImage(img, Math.round((w - dw) / 2), Math.round((h - dh) / 2), dw, dh);
 
                         const quality = isThumb ? 0.80 : 0.85;
                         const result = canvas.toDataURL("image/webp", quality).split(",")[1];
@@ -3092,17 +3013,14 @@
         }
 
         async function regenGalleryImages(slug) {
-            const modelSelect = document.getElementById('model-' + slug + '-all');
-            const selectedModel = modelSelect ? modelSelect.value : 'zimage';
-            const confirmed = await customConfirm(`Regénérer TOUTES les images pour "${slug}" avec le modèle ${selectedModel} ?\n\nCette action va régénérer le cover + les 5 images de contenu via GitHub Actions.\nCela peut prendre plusieurs minutes.`);
+            const confirmed = await customConfirm(`Regénérer TOUTES les images pour "${slug}" depuis la réserve Artistly ?\n\nCette action va recomposer le cover + les 5 images de contenu via GitHub Actions (aucune génération : réserve uniquement).\nCela peut prendre plusieurs minutes.`);
             if (!confirmed) return;
 
-            toast(`🎨 Régénération de toutes les images pour ${slug} (${selectedModel})...`, "info");
+            toast(`🎨 Régénération de toutes les images pour ${slug}...`, "info");
             try {
                 // Encode force in slug field (no image-type = all images)
                 const encodedSlug = `${slug}::force`;
-                // Pass the model down through the api
-                await api("generate", { type: 'fix-images', slug: encodedSlug, model: selectedModel }, "POST");
+                await api("generate", { type: 'fix-images', slug: encodedSlug }, "POST");
                 toast(`✅ Workflow lancé: regen all images pour ${slug}. Voir onglet Runs.`, "success");
             } catch (e) {
                 toast(`❌ Erreur: ${e.message}`, "error");

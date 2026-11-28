@@ -14,5 +14,5 @@ routes = [
 # SITE_URL
 # MAKECOM_WEBHOOK_URL
 
-[vars]
-POLLINATIONS_MODEL_NAME = "zimage"
+# No [vars]: no AI key and no image model in the Worker (text = the GitHub workflow,
+# images = Artistly reserve in reserve/).
