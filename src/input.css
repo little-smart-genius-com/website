@@ -1,3 +1,10 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+/* A11Y-05, 06, 09, 11 : focus visible, lien d'evitement, mouvement reduit, cibles de 44 px */
+:focus-visible{outline:2px solid #9A3412;outline-offset:2px}
+.dark :focus-visible{outline-color:#FB923C}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:1000;background:#fff;color:#0F172A;padding:.75rem 1rem;font-weight:700;border-radius:0 0 .5rem 0}
+.skip-link:focus{left:0}
+.w-11{width:2.75rem}.h-11{height:2.75rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
