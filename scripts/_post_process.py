@@ -255,7 +255,7 @@ def generate_tpt_product_html(product: Dict) -> str:
     
     price_class = "text-green-600 dark:text-green-400" if price == "FREE" else "text-brand"
     
-    # SEO-03 (2026-11-28) : pas de JSON-LD Product/Offer/AggregateRating sur un article de blog (produit non principal, note empruntee a TPT). Le bloc visible suffit.
+    # SEO-03 (2026-11-28) : pas de JSON-LD de produit, d'offre ni de note agregee sur un article de blog (produit non principal, note empruntee a TPT). Le bloc visible suffit.
     return f"""
         <!-- ═══ TPT PRODUCT RECOMMENDATION & SCHEMA ═══ -->
         <div class="mt-10 rounded-2xl overflow-hidden border-2 border-brand/30 hover:border-brand/60 transition-all duration-300" style="background: linear-gradient(135deg, rgba(251, 146, 60, 0.05), rgba(99, 102, 241, 0.05));">
