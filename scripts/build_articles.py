@@ -2440,6 +2440,59 @@ def generate_article_html(json_data: dict, slug: str, all_articles=None, prev_ar
     return html
 
 
+def _git_lastmod(rel_path):
+    """Date du dernier commit du fichier (AAAA-MM-JJ), ou None si l'historique git est superficiel ou absent."""
+    import subprocess
+    try:
+        sh = subprocess.run(["git", "-C", BASE_DIR, "rev-parse", "--is-shallow-repository"],
+                            capture_output=True, text=True, timeout=30).stdout.strip()
+        if sh != "false":
+            return None
+        d = subprocess.run(["git", "-C", BASE_DIR, "log", "-1", "--format=%cs", "--", rel_path],
+                           capture_output=True, text=True, timeout=30).stdout.strip()
+        return d or None
+    except Exception:
+        return None
+
+
+def write_sitemap(articles_list):
+    """SEO-11 (2026-11-28) : sitemap sans changefreq ni priority (ignores par Google), lastmod reel ou absent,
+    sans URL non canonique (CANONICAL_MAP), sans URL dont le fichier manque, sans doublon."""
+    entries, seen = [], set()
+
+    def add(rel_path, lastmod=None):
+        if not os.path.isfile(os.path.join(BASE_DIR, rel_path.replace("/", os.sep) or "index.html")):
+            return
+        loc = f"{SITE_URL}/{rel_path[:-len('index.html')] if rel_path.endswith('index.html') else rel_path}"
+        if loc in seen:
+            return
+        seen.add(loc)
+        lm = f"\n    <lastmod>{lastmod}</lastmod>" if lastmod else ""
+        entries.append(f"  <url>\n    <loc>{loc}</loc>{lm}\n  </url>")
+
+    for page in ["index.html", "blog/index.html", "products.html", "freebies.html", "about.html", "contact.html",
+                 "terms.html", "privacy.html", "education.html", "legal.html"]:
+        add(page, _git_lastmod(page))
+    for article in articles_list:
+        url = article.get("url", "")
+        slug = os.path.splitext(os.path.basename(url))[0]
+        if not url or slug in CANONICAL_MAP:
+            continue
+        add(url, (article.get("iso_date") or "").split("T")[0] or None)
+    blog_dir = os.path.join(BASE_DIR, "blog")
+    if os.path.isdir(blog_dir):
+        for blog_file in sorted(os.listdir(blog_dir)):
+            if blog_file.endswith(".html") and blog_file != "index.html":
+                add(f"blog/{blog_file}")
+    sitemap_xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                   + "\n".join(entries) + "\n</urlset>")
+    with open(os.path.join(BASE_DIR, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(sitemap_xml)
+    print(f"  sitemap.xml: {len(entries)} URLs")
+    return len(entries)
+
+
 def build_all():
     """Build all HTML articles and index files from post JSONs."""
     
@@ -2620,64 +2673,8 @@ def build_all():
         json.dump(index_data, f, indent=2, ensure_ascii=False)
     print(f"  articles.json: {len(full_articles_list)} articles")
     
-    # Build sitemap.xml
-    sitemap_entries = []
-    
-    static_pages = [
-        ('', '1.0', 'daily'),
-        ('blog/', '0.9', 'daily'),
-        ('products.html', '0.8', 'weekly'),
-        ('freebies.html', '0.8', 'weekly'),
-        ('about.html', '0.7', 'monthly'),
-        ('contact.html', '0.7', 'monthly'),
-        ('terms.html', '0.5', 'yearly'),
-        ('privacy.html', '0.5', 'yearly'),
-        ('education.html', '0.6', 'monthly'),
-        ('legal.html', '0.5', 'yearly'),
-    ]
-    
-    today = datetime.now().strftime("%Y-%m-%d")
-    for page, priority, changefreq in static_pages:
-        url_path = f"{SITE_URL}/{page}" if page else f"{SITE_URL}/"
-        sitemap_entries.append(f"""  <url>
-    <loc>{url_path}</loc>
-    <lastmod>{today}</lastmod>
-    <changefreq>{changefreq}</changefreq>
-    <priority>{priority}</priority>
-  </url>""")
-    
-    for article in full_articles_list:
-        url = article.get('url', '')
-        iso_date = article.get('iso_date', datetime.now().isoformat())
-        sitemap_entries.append(f"""  <url>
-    <loc>{SITE_URL}/{url}</loc>
-    <lastmod>{iso_date.split('T')[0]}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>""")
-    
-    # ── SEO FIX: Add blog category & pagination pages to sitemap ──
-    blog_dir = os.path.join(BASE_DIR, "blog")
-    if os.path.isdir(blog_dir):
-        for blog_file in sorted(os.listdir(blog_dir)):
-            if blog_file.endswith('.html') and blog_file != 'index.html':
-                blog_url = f"{SITE_URL}/blog/{blog_file}"
-                sitemap_entries.append(f"""  <url>
-    <loc>{blog_url}</loc>
-    <lastmod>{today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>""")
-    
-    sitemap_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{chr(10).join(sitemap_entries)}
-</urlset>"""
-    
-    sitemap_path = os.path.join(BASE_DIR, "sitemap.xml")
-    with open(sitemap_path, 'w', encoding='utf-8') as f:
-        f.write(sitemap_xml)
-    print(f"  sitemap.xml: {len(sitemap_entries)} URLs")
+    # Build sitemap.xml (SEO-11 : voir write_sitemap)
+    write_sitemap(full_articles_list)
     
     # Summary
     print(f"\n{'=' * 80}")

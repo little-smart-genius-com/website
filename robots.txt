@@ -1,7 +1,20 @@
+# Public site (SEO-12, 2026-11-28: single User-agent: * group)
 User-agent: *
 Allow: /
+Disallow: /admin.html
+Disallow: /posts/
+Disallow: /logs/
+Disallow: /reports/
+Disallow: /backups/
+Disallow: /scripts/
+Disallow: /_legacy/
+Disallow: /data/
+Disallow: /instagram/
+Disallow: /medium/
+Disallow: /outputs/
+Disallow: /testsprite_tests/
 
-# Block AI crawlers
+# Block AI crawlers (business choice, see SEO-12)
 User-agent: Amazonbot
 Disallow: /
 
@@ -25,21 +38,6 @@ Disallow: /
 
 User-agent: meta-externalagent
 Disallow: /
-
-# Block non-public pages & directories
-User-agent: *
-Disallow: /admin.html
-Disallow: /posts/
-Disallow: /logs/
-Disallow: /reports/
-Disallow: /backups/
-Disallow: /scripts/
-Disallow: /_legacy/
-Disallow: /data/
-Disallow: /instagram/
-Disallow: /medium/
-Disallow: /outputs/
-Disallow: /testsprite_tests/
 
 # Sitemap
 Sitemap: https://littlesmartgenius.com/sitemap.xml
