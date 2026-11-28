@@ -48,6 +48,13 @@ if os.path.exists(_canonical_map_path):
 # ARTICLE HTML TEMPLATE — matches index.html design system
 # ═══════════════════════════════════════════════════════════════
 
+def web_src(path):
+    """LIENS-01 (2026-11-28) : URL absolue telle quelle, sinon chemin depuis la racine (jamais "/https://")."""
+    if not path or path.startswith(('http://', 'https://')):
+        return path
+    return '/' + path.lstrip('/')
+
+
 def normalize_image_path(path):
     """Convert absolute server paths to relative web paths and enforce .webp format."""
     if not path or path.startswith('http'):
@@ -525,8 +532,8 @@ ARTICLE_TEMPLATE = """<!DOCTYPE html>
 
             <div class="rounded-2xl overflow-hidden shadow-2xl mb-12 border" style="border-color: var(--bord); aspect-ratio: 1200/630;">
                 <img
-                    src="/{image}"
-                    srcset="/{thumb_image} 480w, /{image} 1200w"
+                    src="{image_src}"
+                    srcset="{thumb_src} 480w, {image_src} 1200w"
                     sizes="(max-width: 768px) 480px, 1200px"
                     alt="{title}"
                     class="w-full h-auto object-cover"
@@ -961,6 +968,17 @@ def fix_placeholder_links(content: str) -> str:
             flags=re.IGNORECASE | re.DOTALL
         )
     
+    # LIENS-01 (2026-11-28) : /blog.html -> /blog/ ; ancre vers un article absent de articles/ : retiree, texte garde
+    content = re.sub(r'href="(?:\.\./|/)?blog\.html"', 'href="/blog/"', content, flags=re.IGNORECASE)
+    def _unwrap_absent(m):
+        href = m.group(1).strip()
+        if not href or re.match(r'^(https?:|mailto:|tel:|#|/|\.\./)', href, re.IGNORECASE):
+            return m.group(0)
+        if os.path.exists(os.path.join(ARTICLES_DIR, re.split(r'[?#]', href)[0])):
+            return m.group(0)
+        return m.group(2)
+    content = re.sub(r'<a\s+href="([^"]*)"[^>]*>((?:(?!<a\b).)*?)</a>', _unwrap_absent, content, flags=re.IGNORECASE | re.DOTALL)
+
     # Fix nested/malformed <a> tags (e.g. <a href="x"><a href="y">text</a>text</a>)
     content = re.sub(
         r'<a\s+href="[^"]*"[^>]*>\s*<a\s+href="([^"]*)"[^>]*>(.*?)</a>(.*?)</a>',
@@ -2050,8 +2068,8 @@ def build_related_articles_html(current_slug, current_category, current_keywords
                 <a href="/{url}" class="block">
                     <div class="aspect-video overflow-hidden">
                         <img
-                            src="/{image}"
-                            srcset="/{thumb_image} 480w, /{image} 1200w"
+                            src="{web_src(image)}"
+                            srcset="{web_src(thumb_image)} 480w, {web_src(image)} 1200w"
                             sizes="(max-width: 768px) 480px, 800px"
                             alt="{title}"
                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
@@ -2368,6 +2386,8 @@ def generate_article_html(json_data: dict, slug: str, all_articles=None, prev_ar
         category_display=category_display,
         image=image,
         thumb_image=thumb_image,
+        image_src=web_src(image),
+        thumb_src=web_src(thumb_image),
         content=content,
 
         prev_nav_html=prev_html,
@@ -2381,7 +2401,7 @@ def generate_article_html(json_data: dict, slug: str, all_articles=None, prev_ar
     
     # Add schemas before </head>
     faq_schema_json = build_faq_schema_json(faq_schema, title, canonical_url)
-    article_schema_json = build_article_schema_json(title, author_name, iso_date, excerpt, canonical_url, f"{SITE_URL}/{image}")
+    article_schema_json = build_article_schema_json(title, author_name, iso_date, excerpt, canonical_url, image if image.startswith(('http://', 'https://')) else f"{SITE_URL}{web_src(image)}")
     all_schemas = breadcrumb_schema_json + (faq_schema_json if faq_schema_json else "") + article_schema_json
     
     # GEO: Add citation meta tags for AI search engines
