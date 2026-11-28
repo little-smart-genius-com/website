@@ -1,3 +1,4 @@
+import sys
 import requests
 from bs4 import BeautifulSoup
 import time
@@ -32,9 +33,9 @@ FILE_JS_STORE = os.path.join(PROJECT_ROOT, "products_tpt.js")         # Pour pro
 SOURCE_FREEBIES = os.path.join(PROJECT_ROOT, "freebies.html")
 
 HEADERS = {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36',
+    # AUT-11 (2026-11-28) : robot identifiable, sans faux Referer (boutique du proprietaire)
+    'User-Agent': 'LittleSmartGeniusStoreSync/1.0 (+https://littlesmartgenius.com)',
     'Accept-Language': 'en-US,en;q=0.9',
-    'Referer': 'https://www.google.com/',
 }
 
 # ==========================================
@@ -338,7 +339,7 @@ def ensure_product_thumbs(all_products):
 
     print(f"   [thumbs] {len(missing)} new thumbnail(s) to download...")
     downloaded = errors = 0
-    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+    headers = {"User-Agent": HEADERS['User-Agent']}
 
     for pid, img_path, name in missing:
         url = f"https://ecdn.teacherspayteachers.com/cdn-cgi/image/format=auto,width=480,quality=80/thumbitem/{img_path}"
@@ -390,3 +391,4 @@ if __name__ == "__main__":
         print(f"TERMINE en {round(time.time() - start_time, 2)} secondes.")
     else:
         print("Erreur critique : Aucun produit trouve.")
+        sys.exit(1)  # AUT-11 : le workflow echoue au lieu de reussir sans rien faire

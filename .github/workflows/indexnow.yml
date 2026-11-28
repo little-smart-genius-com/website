@@ -13,6 +13,10 @@ on:
     - cron: '0 3 * * *'
   workflow_dispatch:
 
+# AUT-10 (2026-11-28) : lecture seule
+permissions:
+  contents: read
+
 jobs:
   indexnow:
     runs-on: ubuntu-latest

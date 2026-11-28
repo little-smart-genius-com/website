@@ -12,10 +12,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Daily Auto-Blog V6"]
-    types:
-      - completed
+  # AUT-08 (2026-11-28) : plus de workflow_run d'autoblog : son push sur main declenche deja ce deploiement
 
 permissions:
   contents: read
@@ -28,7 +25,6 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -44,7 +40,15 @@ jobs:
 
           # Copy only web-relevant files
           cp -r articles images posts instagram blog authors styles medium _site/ 2>/dev/null || true
-          cp *.html *.js *.json *.css *.xml *.txt _site/ 2>/dev/null || true
+          # SEC-09/AUT-09 (2026-11-28) : liste blanche (plus de jokers *.json *.txt *.js : journaux et fichiers internes)
+          cp *.html _site/
+          for f in blog-search.js download_links.js exit-intent.js featured_products.js mailerlite.js products_tpt.js sp_module.js articles.json search_index.json sitemap.xml medium-feed.xml robots.txt; do
+            [ -f "$f" ] && cp "$f" _site/
+          done
+          # fichier-cle IndexNow (<cle hexadecimale>.txt), s'il est ajoute a la racine
+          for f in *.txt; do
+            if [[ "$f" =~ ^[0-9a-fA-F-]{8,128}\.txt$ ]]; then cp "$f" _site/; fi
+          done
           cp favicon.ico favicon-32x32.png _site/ 2>/dev/null || true
           cp _headers _site/ 2>/dev/null || true
           cp CNAME _site/ 2>/dev/null || true
