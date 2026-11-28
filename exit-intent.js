@@ -124,7 +124,7 @@
                 align-items: center;
                 gap: 8px;
                 padding: 14px 32px;
-                background: #F48C06;
+                background: #C2410C;
                 color: #fff;
                 font-weight: 700;
                 font-size: 14px;
@@ -133,13 +133,13 @@
                 cursor: pointer;
                 transition: all 0.2s;
                 text-decoration: none;
-                box-shadow: 0 4px 15px rgba(244,140,6,0.3);
+                box-shadow: 0 4px 15px rgba(194, 65, 12,0.3);
                 font-family: 'Outfit', sans-serif;
             }
             .exit-popup-cta:hover {
                 filter: brightness(1.1);
                 transform: translateY(-2px);
-                box-shadow: 0 6px 20px rgba(244,140,6,0.4);
+                box-shadow: 0 6px 20px rgba(194, 65, 12,0.4);
             }
             .exit-popup-subtext {
                 margin-top: 14px;
@@ -160,14 +160,14 @@
         const overlay = document.createElement('div');
         overlay.id = 'exit-popup-overlay';
         overlay.innerHTML = `
-            <div id="exit-popup-card">
-                <button id="exit-popup-close" title="Close">×</button>
+            <div id="exit-popup-card" role="dialog" aria-modal="true" aria-labelledby="exit-popup-title">
+                <button id="exit-popup-close" title="Close" aria-label="Close">×</button>
                 <div class="exit-popup-emoji">🎁</div>
-                <div class="exit-popup-title">Wait! Don't Leave Empty-Handed!</div>
+                <div class="exit-popup-title" id="exit-popup-title">Wait! Don't Leave Empty-Handed!</div>
                 <p class="exit-popup-desc">
                     We have <strong>40+ free educational printables</strong> waiting for you — 
                     puzzles, worksheets, coloring pages and more. 
-                    It's <strong style="color:#F48C06">100% free</strong>, no strings attached!
+                    It's <strong style="color:#C2410C">100% free</strong>, no strings attached!
                 </p>
                 <a class="exit-popup-cta" href="${linkPrefix}freebies.html">
                     🎉 Grab My Free Resources
@@ -194,6 +194,19 @@
         }
     }
 
+    // A11Y-07 : focus rendu a la fermeture, Echap ferme, Tab reste dans la fenetre
+    let lastFocus = null;
+    document.addEventListener('keydown', function (e) {
+        const overlay = document.getElementById('exit-popup-overlay');
+        if (!overlay || overlay.style.display !== 'flex') return;
+        if (e.key === 'Escape') { closePopup(); return; }
+        if (e.key !== 'Tab') return;
+        const f = overlay.querySelectorAll('button, a[href]');
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
+
     function showPopup() {
         if (hasStoredEmail() || alreadyShown()) return;
         markShown();
@@ -201,6 +214,8 @@
         const overlay = document.getElementById('exit-popup-overlay');
         if (!overlay) return;
         overlay.style.display = 'flex';
+        lastFocus = document.activeElement;
+        setTimeout(function () { var b = document.getElementById('exit-popup-close'); if (b) b.focus(); }, 0);
         requestAnimationFrame(() => {
             overlay.classList.add('active');
         });
@@ -219,6 +234,7 @@
         if (!overlay) return;
         overlay.classList.remove('active');
         setTimeout(() => { overlay.style.display = 'none'; }, 300);
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
 
     // Desktop: detect mouse leaving viewport (top)

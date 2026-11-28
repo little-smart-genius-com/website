@@ -13,3 +13,9 @@
 .dark\:text-orange-400:is(.dark *){color:#FB923C}
 .dark\:text-yellow-400:is(.dark *){color:#FACC15}
 .dark .hover\:text-white:hover{color:#fff}
+
+/* A11Y-01 (L5) : liens internes et gras des articles en orange clair en mode sombre (styles en ligne) */
+.dark .internal-link,.dark .article-content strong{color:#FB923C!important}
+
+/* A11Y-08 (L5) : titre du sommaire des articles en h2, rendu identique a l'ancien h3 */
+.article-content .toc-container h2.toc-title{font-family:'Outfit',sans-serif;font-size:1.25rem;font-weight:800;margin-top:2.25rem;margin-bottom:1rem;line-height:1.4;letter-spacing:0;border-left:0;padding-left:0}
