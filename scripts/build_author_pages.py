@@ -16,96 +16,19 @@ SITE_URL = "https://littlesmartgenius.com"
 
 # ── Team Directory (from about.html) ──
 AUTHORS = [
+    # Signature « marque seule » (decision du PDG, 2026-11-28) : aucune personne, aucun titre, diplome, photo ou citation attribuee.
     {
         "slug": "little-smart-genius",
         "name": "Little Smart Genius",
-        "display_name": "Little Smart Genius Team",
-        "role": "Founder & Lead Editor",
-        "real_name": "Richard Dubois",
+        "display_name": "Little Smart Genius",
+        "role": "Little Smart Genius",
         "emoji": "🧠",
         "color": "orange",
         "expertise": ["Curriculum Design", "Educational Publishing", "Activity Books", "Printable Resources"],
-        "bio": "The creative engine behind Little Smart Genius. With a passion for curriculum design and educational publishing, our founder curates every resource to ensure it sparks curiosity and builds real skills in young learners.",
-        "extended_bio": "Little Smart Genius was created to bridge the gap between fun and learning. Every worksheet, puzzle, and activity in our catalog is designed to make children think critically, build confidence, and discover that learning can be an adventure.",
+        "bio": "Little Smart Genius publishes printable worksheets, puzzles and activities for kids ages 3-12, along with the guides and articles on this blog. Everything on this site appears under the Little Smart Genius name.",
+        "extended_bio": "Little Smart Genius publishes printable worksheets, puzzles and activities for kids ages 3-12, along with the guides and articles on this blog. Everything on this site appears under the Little Smart Genius name.",
         "is_primary": True,
-        "image": "Richard Dubois.jpg",
-        "email": "Richard_Dubois@littlesmartgenius.com",
-        "linkedin": "https://www.linkedin.com/in/richard-dubois-smart/",
-    },
-    {
-        "slug": "sarah-mitchell",
-        "name": "Sarah Mitchell",
-        "display_name": "Sarah Mitchell",
-        "role": "Senior Content Creator — Elementary Teacher (15 years)",
-        "emoji": "👩‍🏫",
-        "color": "blue",
-        "expertise": ["Differentiated Instruction", "Literacy", "Math for Reluctant Learners", "K-5 Education"],
-        "bio": "After 15 years in K-5 classrooms, Sarah brings real-world teaching experience into every worksheet and guide. She specializes in differentiated instruction, literacy, and making math fun for reluctant learners.",
-        "extended_bio": "Sarah Mitchell spent 15 years teaching elementary school before joining Little Smart Genius as Senior Content Creator. Her deep understanding of how young children learn — and struggle — informs every resource she develops. Sarah's worksheets are known for their scaffolded approach, making complex concepts accessible to learners of all levels.",
-        "credentials": ["15 years K-5 teaching experience", "Differentiated Instruction Specialist", "Literacy & Math Curriculum Designer"],
-        "image": "Sarah Mitchell.jpg",
-        "email": "Sarah_Mitchell@littlesmartgenius.com",
-        "linkedin": "https://www.linkedin.com/in/sarah-mitchell-smart/",
-    },
-    {
-        "slug": "dr-emily-carter",
-        "name": "Dr. Emily Carter",
-        "display_name": "Dr. Emily Carter",
-        "role": "Child Development Advisor — PhD in Developmental Psychology",
-        "emoji": "🧬",
-        "color": "purple",
-        "expertise": ["Cognitive Science", "Child Development", "Evidence-Based Learning", "Brain-Based Teaching"],
-        "bio": "Dr. Carter translates the latest cognitive science research into parent-friendly language. She ensures our activities are backed by evidence and aligned with how children's brains actually learn.",
-        "extended_bio": "With a PhD in Developmental Psychology, Dr. Emily Carter bridges the gap between academic research and practical parenting. She reviews every Little Smart Genius resource to ensure it aligns with current cognitive science — from attention span research to executive function development. Her articles translate complex studies into actionable advice that parents and teachers can use today.",
-        "credentials": ["PhD in Developmental Psychology", "Published Researcher in Child Cognition", "Science Advisory Board Member"],
-        "image": "Emily Carter.jpg",
-        "email": "Emily_Carter@littlesmartgenius.com",
-        "linkedin": "https://www.linkedin.com/in/emily-carter-smart/",
-    },
-    {
-        "slug": "rachel-nguyen",
-        "name": "Rachel Nguyen",
-        "display_name": "Rachel Nguyen",
-        "role": "Parenting & Montessori Specialist",
-        "emoji": "🌱",
-        "color": "green",
-        "expertise": ["Montessori Methods", "Sensory Activities", "Nature Play", "Homeschooling"],
-        "bio": "A Montessori mom who lives and breathes child-led learning. Rachel writes from the trenches of parenting — sharing hands-on sensory activities, nature play ideas, and practical tips that work in real homes with real kids.",
-        "extended_bio": "Rachel Nguyen is a certified Montessori educator and mother of three. Her approach combines Montessori principles with the chaos of real family life — messy sensory bins, nature walks that turn into bug hunts, and learning moments that happen between dinner and bedtime. Her content resonates with parents who want evidence-based methods without the perfection pressure.",
-        "credentials": ["Certified Montessori Educator", "Homeschool Parent (3 children)", "Nature-Based Learning Advocate"],
-        "image": "Rachel Nguyen.jpg",
-        "email": "Rachel_Nguyen@littlesmartgenius.com",
-        "linkedin": "https://www.linkedin.com/in/rachel-nguyen-smart/",
-    },
-    {
-        "slug": "david-moreau",
-        "name": "David Moreau",
-        "display_name": "David Moreau",
-        "role": "Education & Pedagogy Specialist — M.Ed. (12 years)",
-        "emoji": "📐",
-        "color": "indigo",
-        "expertise": ["Instructional Design", "Formative Assessment", "Project-Based Learning", "Math & Logic"],
-        "bio": "With a Master's in Education and 12 years of instructional design experience, David crafts structured, methodical learning strategies. He focuses on formative assessment, project-based learning, and making complex concepts accessible.",
-        "extended_bio": "David Moreau holds a Master's in Education and has spent 12 years designing curriculum for schools and educational publishers. His structured, methodical approach ensures that every learning pathway has clear objectives, measurable outcomes, and engaging activities. David specializes in making abstract math and logic concepts tangible for young learners.",
-        "credentials": ["M.Ed. in Curriculum & Instruction", "12 years Instructional Design", "Project-Based Learning Specialist"],
-        "image": "David Moreau.jpg",
-        "email": "David_Moreau@littlesmartgenius.com",
-        "linkedin": "https://www.linkedin.com/in/david-moreau-smart/",
-    },
-    {
-        "slug": "lina-bautista",
-        "name": "Lina Bautista",
-        "display_name": "Lina Bautista",
-        "role": "Educational Designer & Visual Learning Expert",
-        "emoji": "🎨",
-        "color": "pink",
-        "expertise": ["Graphic Design", "Color Psychology", "Visual Scaffolding", "Gamification"],
-        "bio": "Lina combines graphic design expertise with educational theory. She designs every worksheet with color psychology, visual scaffolding, and gamification — because great learning materials need to look great too.",
-        "extended_bio": "Lina Bautista is a graphic designer with a specialization in educational materials. She understands that children engage more deeply with visually appealing content — so every worksheet, coloring page, and activity book she creates uses intentional color palettes, clear visual hierarchies, and gamification elements that make learning feel like play.",
-        "credentials": ["B.F.A. in Graphic Design", "Educational Materials Specialist", "Visual Learning & Gamification Expert"],
-        "image": "Lina Bautista.jpg",
-        "email": "Lina_Bautista@littlesmartgenius.com",
-        "linkedin": "https://www.linkedin.com/in/lina-bautista-smart/",
+        "image": "",
     },
 ]
 
@@ -122,20 +45,12 @@ def build_person_schema(author, articles):
     """Generate Person JSON-LD schema."""
     schema = {
         "@context": "https://schema.org",
-        "@type": "ProfilePage",
+        "@type": "AboutPage",
         "mainEntity": {
-            "@type": "Person",
+            "@type": "Organization",
             "name": author["name"],
-            "jobTitle": author["role"],
-            "url": f"{SITE_URL}/authors/{author['slug']}.html",
-            "image": f"{SITE_URL}/authors/{author.get('image', '')}",
-            "email": author.get("email", ""),
-            "sameAs": [url for url in [author.get("linkedin", "")] if url],
-            "worksFor": {
-                "@type": "Organization",
-                "name": "Little Smart Genius",
-                "url": SITE_URL,
-            },
+            "url": SITE_URL,
+            "logo": f"{SITE_URL}/images/logo.webp",
             "knowsAbout": author["expertise"],
             "description": author["bio"],
         },
@@ -284,16 +199,14 @@ def build_author_page(author, articles_list):
         <div class="flex flex-col md:flex-row gap-8 items-start mb-12">
             <!-- Avatar -->
             <div class="flex-shrink-0">
-                <img src="/authors/{author.get('image', '')}" 
-                     alt="{author['name']} — {author['role'].split('—')[0].strip()} at Little Smart Genius"
+                <img src="/images/logo.webp"
+                     alt="Little Smart Genius logo"
                      class="w-28 h-28 rounded-full border-4 {colors['border']} shadow-lg object-cover"
                      style="border-radius: 50%; aspect-ratio: 1/1; overflow: hidden;"
                      width="112" height="112" loading="eager">
             </div>
             <div class="flex-1">
                 <h1 class="text-3xl md:text-4xl font-extrabold mb-2 hero-title">{author['name']}</h1>
-                <p class="{colors['text']} font-bold text-lg mb-1">{author['role']}</p>
-                {"<p class='text-slate-400 text-sm italic mb-3'>" + author['real_name'] + "</p>" if author.get('real_name') else ""}
                 <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">{author.get('extended_bio', author['bio'])}</p>
                 <!-- Expertise tags -->
                 <div class="flex flex-wrap gap-2 mb-4">
@@ -414,8 +327,7 @@ def main():
             f.write(html)
         print(f"  ✓ {author['slug']}.html ({len(articles)} articles)")
     
-    # Generate authors index page
-    build_authors_index(authors_dir, author_articles)
+    # Plus de page d'index des auteurs (signature « marque seule »)
     
     # Add to sitemap
     add_to_sitemap(authors_dir)

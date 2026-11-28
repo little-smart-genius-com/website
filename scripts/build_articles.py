@@ -1969,8 +1969,9 @@ def build_article_schema_json(title, author_name, iso_date, excerpt, canonical_u
         "@type": "Article",
         "headline": title[:110],
         "author": {
-            "@type": "Person",
-            "name": author_name
+            "@type": "Organization",
+            "name": author_name,
+            "url": SITE_URL
         },
         "publisher": {
             "@type": "Organization",
@@ -2269,9 +2270,10 @@ def generate_article_html(json_data: dict, slug: str, all_articles=None, prev_ar
         excerpt = text[:155].strip() + "..." if len(text) > 155 else text
     
     # Author
-    author_name = json_data.get('author_name', 'Little Smart Genius')
-    author_display = author_name if author_name != 'Little Smart Genius' else 'Little Smart Genius Team'
-    author_url = f"/authors/{author_name.lower().replace(' ', '-')}.html"
+    # Signature « marque seule » (decision du PDG du 2026-11-28) : jamais de personne, quel que soit json_data
+    author_name = 'Little Smart Genius'
+    author_display = 'Little Smart Genius'
+    author_url = '/authors/little-smart-genius.html'
     
     # Date & Time (Task 4.2)
     iso_date_str = json_data.get('iso_date', datetime.now().isoformat())
@@ -2433,8 +2435,8 @@ def build_all():
                 "date": data.get('date', ''),
                 "iso_date": data.get('iso_date', ''),
                 "category": data.get('category', ''),
-                "author": data.get('author', 'LSG_Admin'),
-                "author_name": data.get('author_name', 'Little Smart Genius'),
+                "author": 'LSG_Admin',
+                "author_name": 'Little Smart Genius',
                 "excerpt": (data.get('excerpt') or data.get('meta_description', ''))[:200],
                 "image": normalize_image_path(data.get('image', '')),
                 "reading_time": data.get('reading_time', 5),
