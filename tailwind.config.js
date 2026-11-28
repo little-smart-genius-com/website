@@ -10,7 +10,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        brand: '#F48C06',
+        brand: '#C2410C',
       },
     },
   },
