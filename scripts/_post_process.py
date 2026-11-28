@@ -255,41 +255,9 @@ def generate_tpt_product_html(product: Dict) -> str:
     
     price_class = "text-green-600 dark:text-green-400" if price == "FREE" else "text-brand"
     
-    # Generate JSON-LD schema
-    schema = {
-        "@context": "https://schema.org/",
-        "@type": "Product",
-        "name": product.get("title", ""),
-        "image": product.get("image", ""),
-        "description": f"Educational resource: {product.get('title', '')}",
-        "brand": {
-            "@type": "Brand",
-            "name": "Little Smart Genius"
-        },
-        "offers": {
-            "@type": "Offer",
-            "url": product.get("url", ""),
-            "priceCurrency": "USD",
-            "price": "0.00" if price == "FREE" else price.replace("$", "").strip(),
-            "availability": "https://schema.org/InStock",
-            "seller": {
-                "@type": "Organization",
-                "name": "Little Smart Genius"
-            }
-        }
-    }
-    
-    if rating and rating != "New":
-        schema["aggregateRating"] = {
-            "@type": "AggregateRating",
-            "ratingValue": rating,
-            "reviewCount": reviews if reviews and reviews != "0" else "1"
-        }
-        
-    schema_html = f'\n        <script type="application/ld+json">\n{json.dumps(schema, ensure_ascii=False, indent=2)}\n        </script>\n'
-    
+    # SEO-03 (2026-11-28) : pas de JSON-LD Product/Offer/AggregateRating sur un article de blog (produit non principal, note empruntee a TPT). Le bloc visible suffit.
     return f"""
-        <!-- ═══ TPT PRODUCT RECOMMENDATION & SCHEMA ═══ -->{schema_html}
+        <!-- ═══ TPT PRODUCT RECOMMENDATION & SCHEMA ═══ -->
         <div class="mt-10 rounded-2xl overflow-hidden border-2 border-brand/30 hover:border-brand/60 transition-all duration-300" style="background: linear-gradient(135deg, rgba(251, 146, 60, 0.05), rgba(99, 102, 241, 0.05));">
             <div class="p-6 md:p-8">
                 <div class="flex items-center gap-2 mb-4">
