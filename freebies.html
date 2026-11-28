@@ -468,7 +468,7 @@
         </nav>
         <div class="flex items-center gap-4">
             <div class="hidden lg:flex items-center gap-2 mr-3">
-                <a class="w-11 h-11 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-gradient-to-br hover:from-purple-500 hover:to-pink-500 transition-all duration-300"
+                <a class="w-11 h-11 rounded-full flex items-center justify-center text-slate-600 hover:text-white hover:bg-gradient-to-br hover:from-purple-500 hover:to-pink-500 transition-all duration-300 dark:text-slate-400"
                     href="https://www.instagram.com/littlesmartgenius_com/" rel="noopener" target="_blank"
                     title="Instagram">
                     <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
@@ -477,7 +477,7 @@
                         </path>
                     </svg>
                 </a>
-                <a class="w-11 h-11 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-red-500 transition-all duration-300"
+                <a class="w-11 h-11 rounded-full flex items-center justify-center text-slate-600 hover:text-white hover:bg-red-500 transition-all duration-300 dark:text-slate-400"
                     href="https://www.pinterest.com/littlesmartgenius_com/" rel="noopener" target="_blank"
                     title="Pinterest">
                     <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
@@ -486,7 +486,7 @@
                         </path>
                     </svg>
                 </a>
-                <a class="w-11 h-11 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-all duration-300"
+                <a class="w-11 h-11 rounded-full flex items-center justify-center text-slate-600 hover:text-white hover:bg-slate-800 transition-all duration-300 dark:text-slate-400"
                     href="https://medium.com/@littlesmartgenius-com" rel="noopener" target="_blank" title="Medium">
                     <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
                         <path
@@ -555,7 +555,7 @@
                 </div>
             </div>
         </div>
-        <p class="text-xs text-slate-400 font-medium animate-pulse">New puzzles added every Sunday!</p>
+        <p class="text-xs text-slate-600 font-medium animate-pulse dark:text-slate-400">New puzzles added every Sunday!</p>
     </div>
     <div class="px-6 max-w-7xl mx-auto mb-10 flex flex-col md:flex-row justify-between items-center gap-4">
         <div class="flex flex-nowrap md:flex-wrap gap-2 w-full flex-1" id="filter-scroll">
@@ -571,7 +571,7 @@
                 Words</button>
             <!-- INLINE SEARCH -->
             <div class="relative flex-1 min-w-[150px]">
-                <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none"
+                <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600 pointer-events-none dark:text-slate-400"
                     fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round"
                         d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -594,11 +594,11 @@
             <span>📥</span> <span id="bulk-dl-text">Download Full Pack</span>
         </button>
     </div>
-    <p id="search-result-count" class="text-xs text-slate-400 font-medium px-6 max-w-7xl mx-auto mb-2 hidden"></p>
+    <p id="search-result-count" class="text-xs text-slate-600 font-medium px-6 max-w-7xl mx-auto mb-2 hidden dark:text-slate-400"></p>
 
     <div class="px-6 pb-20 max-w-7xl mx-auto">
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6" id="activities-grid"></div>
-        <p class="hidden text-center text-slate-400 py-10 font-medium" id="no-results">No activities found in this
+        <p class="hidden text-center text-slate-600 py-10 font-medium dark:text-slate-400" id="no-results">No activities found in this
             category.</p>
     </div>
     <div id="social-proof-toast">
@@ -609,7 +609,7 @@
     <div id="email-modal">
         <div
             class="bg-white dark:bg-slate-800 p-8 rounded-3xl max-w-md w-full mx-4 shadow-2xl relative border border-slate-200 dark:border-slate-700">
-            <button class="absolute top-4 right-4 text-slate-400 hover:text-red-500 text-2xl font-bold"
+            <button class="absolute top-4 right-4 text-slate-600 hover:text-red-500 text-2xl font-bold dark:text-slate-400"
                 onclick="closeModal()">×</button>
             <div class="text-center" id="modal-new-user">
                 <div class="text-4xl mb-4">📧</div>
@@ -643,7 +643,7 @@
             <div class="text-center hidden" id="modal-returning-user">
                 <div class="text-4xl mb-4">👋</div>
                 <h3 class="text-xl font-bold mb-1" style="color:var(--text)">Welcome Back!</h3>
-                <p class="text-xs text-slate-400 mb-2">Your freebie:</p>
+                <p class="text-xs text-slate-600 mb-2 dark:text-slate-400">Your freebie:</p>
                 <p class="text-sm font-bold text-brand mb-1 bg-orange-50 dark:bg-slate-700 py-1 px-3 rounded-lg inline-block"
                     id="product-name-display-return">Product Name</p>
                 <p class="text-xs text-slate-500 italic mb-6 max-w-xs mx-auto" id="product-desc-display-return">
@@ -653,13 +653,13 @@
                     onclick="directDownload()">
                     <span>📥</span> Download Directly
                 </button>
-                <p class="text-xs text-slate-400 mb-3">— or —</p>
+                <p class="text-xs text-slate-600 mb-3 dark:text-slate-400">— or —</p>
                 <button class="text-xs text-slate-500 hover:text-brand underline decoration-dotted transition"
                     onclick="processDownload()">
                     📧 Send to my email (<span id="saved-email-display">user@example.com</span>)
                 </button>
                 <div class="mt-3">
-                    <button class="text-[10px] text-slate-400 hover:text-red-500 underline decoration-dotted"
+                    <button class="text-[10px] text-slate-600 hover:text-red-500 underline decoration-dotted dark:text-slate-400"
                         onclick="resetEmail()">Change Email</button>
                 </div>
             </div>
@@ -670,14 +670,14 @@
                     or spam folder. Your freebie is on the way!</p>
                 <div id="resend-container">
                     <button
-                        class="text-xs font-bold text-slate-400 hover:text-brand underline decoration-dotted transition"
+                        class="text-xs font-bold text-slate-600 hover:text-brand underline decoration-dotted transition dark:text-slate-400"
                         id="resend-btn" onclick="handleResend()">
                         Didn't receive it? Click here to resend.
                     </button>
                 </div>
                 <div class="hidden mt-6 pt-6 border-t border-slate-100 dark:border-slate-700"
                     id="direct-download-container">
-                    <p class="text-xs text-orange-500 mb-2 font-bold">⚠️ Due to high demand, email delivery is slower
+                    <p class="text-xs text-orange-700 dark:text-orange-400 mb-2 font-bold">⚠️ Due to high demand, email delivery is slower
                         than usual. Please use this direct link:</p>
                     <a class="w-full block py-2 border-2 border-brand text-brand font-bold rounded-xl hover:bg-brand hover:text-white transition text-sm"
                         href="#" id="direct-dl-link" target="_self">

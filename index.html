@@ -422,7 +422,7 @@
         </nav>
         <div class="flex items-center gap-4">
             <div class="hidden lg:flex items-center gap-2 mr-3">
-                <a class="w-11 h-11 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-gradient-to-br hover:from-purple-500 hover:to-pink-500 transition-all duration-300"
+                <a class="w-11 h-11 rounded-full flex items-center justify-center text-slate-600 hover:text-white hover:bg-gradient-to-br hover:from-purple-500 hover:to-pink-500 transition-all duration-300 dark:text-slate-400"
                     href="https://www.instagram.com/littlesmartgenius_com/" rel="noopener" target="_blank"
                     title="Instagram">
                     <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
@@ -431,7 +431,7 @@
                         </path>
                     </svg>
                 </a>
-                <a class="w-11 h-11 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-red-500 transition-all duration-300"
+                <a class="w-11 h-11 rounded-full flex items-center justify-center text-slate-600 hover:text-white hover:bg-red-500 transition-all duration-300 dark:text-slate-400"
                     href="https://www.pinterest.com/littlesmartgenius_com/" rel="noopener" target="_blank"
                     title="Pinterest">
                     <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
@@ -440,7 +440,7 @@
                         </path>
                     </svg>
                 </a>
-                <a class="w-11 h-11 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-all duration-300"
+                <a class="w-11 h-11 rounded-full flex items-center justify-center text-slate-600 hover:text-white hover:bg-slate-800 transition-all duration-300 dark:text-slate-400"
                     href="https://medium.com/@littlesmartgenius-com" rel="noopener" target="_blank" title="Medium">
                     <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
                         <path
@@ -644,7 +644,7 @@
             </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="store-grid">
-            <p class="col-span-full text-center text-slate-400 py-6">Loading products...</p>
+            <p class="col-span-full text-center text-slate-600 py-6 dark:text-slate-400">Loading products...</p>
         </div>
     </div>
     <div class="py-6 px-6 max-w-6xl mx-auto bg-slate-50 dark:bg-slate-900 transition-colors">
@@ -660,7 +660,7 @@
             </div>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4" id="freebies-grid">
-            <p class="col-span-full text-center text-slate-400">Loading freebies...</p>
+            <p class="col-span-full text-center text-slate-600 dark:text-slate-400">Loading freebies...</p>
         </div>
     </div>
 
@@ -760,7 +760,7 @@
                 <p class="text-sm font-bold text-brand mb-3">1 email per week to stay in the loop</p>
                 <div
                     class="max-w-lg mx-auto mb-4 text-slate-600 dark:text-slate-300 text-xs leading-relaxed space-y-0.5">
-                    <p class="font-bold uppercase tracking-widest text-[9px] mb-1 text-slate-400">Go Further</p>
+                    <p class="font-bold uppercase tracking-widest text-[9px] mb-1 text-slate-600 dark:text-slate-400">Go Further</p>
                     <p>The best educational content delivered straight to your inbox.</p>
                     <p class="text-[10px] italic opacity-80">No spam. Just free content and resources to help you level
                         up!</p>
@@ -781,7 +781,7 @@
     </div>
     <div class="py-6 px-6">
         <div class="max-w-5xl mx-auto text-center">
-            <h3 class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-3">Designed For All Learners
+            <h3 class="text-[9px] font-bold text-slate-600 uppercase tracking-widest mb-3 dark:text-slate-400">Designed For All Learners
             </h3>
             <div class="flex flex-wrap justify-center gap-1.5" id="seo-tags">
             </div>
@@ -862,7 +862,7 @@
             const container = document.getElementById('reviews-grid');
             container.innerHTML = reviews.map(r => `
                 <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm relative ${r.mt || ''}">
-                    <div class="flex text-yellow-400 mb-3 text-xs">★★★★★</div>
+                    <div class="flex text-yellow-700 dark:text-yellow-400 mb-3 text-xs">★★★★★</div>
                     <p class="text-slate-600 dark:text-slate-300 italic mb-4 text-sm">"${r.text}"</p>
                     <div class="flex items-center gap-3">
                         <div class="w-8 h-8 rounded-full bg-${r.color}-100 text-${r.color}-600 flex items-center justify-center font-bold text-xs">${r.char}</div>

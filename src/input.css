@@ -8,3 +8,8 @@
 .skip-link:focus{left:0}
 .w-11{width:2.75rem}.h-11{height:2.75rem}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* A11Y-02 : jaunes et orange lisibles sur fond clair, survol blanc conserve en mode sombre */
+.text-orange-700{--tw-text-opacity:1;color:rgb(194 65 12/var(--tw-text-opacity,1))}
+.dark\:text-orange-400:is(.dark *){color:#FB923C}
+.dark\:text-yellow-400:is(.dark *){color:#FACC15}
+.dark .hover\:text-white:hover{color:#fff}
