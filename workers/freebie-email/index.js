@@ -11,7 +11,37 @@ const corsHeaders = {
   "Content-Type": "application/json",
 };
 
-// ── Database of Download Links (SECURED IN WORKER) ──────────
+// ── SEC-07/08 (2026-11-28) : origines autorisees, limite de debit et Turnstile (actifs seulement si configures) ──
+const ALLOWED_ORIGINS = ["https://littlesmartgenius.com", "https://www.littlesmartgenius.com"];
+const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,63}$/;
+
+function corsFor(request) {
+  const origin = request.headers.get("Origin") || "";
+  return { ...corsHeaders, "Access-Control-Allow-Origin": ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0], "Vary": "Origin" };
+}
+
+// Renvoie null si la requete passe, sinon { status, error }.
+// RATE_LIMITER : liaison de limitation de debit Workers (a declarer dans wrangler.toml au redeploiement).
+// TURNSTILE_SECRET : secret Turnstile (a definir seulement apres avoir ajoute le widget aux formulaires).
+async function guard(request, env, data) {
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  if (env.RATE_LIMITER) {
+    const { success } = await env.RATE_LIMITER.limit({ key: ip });
+    if (!success) return { status: 429, error: "Too many requests. Please try again later." };
+  }
+  if (env.TURNSTILE_SECRET) {
+    const form = new FormData();
+    form.append("secret", env.TURNSTILE_SECRET);
+    form.append("response", String(data["cf-turnstile-response"] || data.turnstileToken || ""));
+    form.append("remoteip", ip);
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
+    const out = await r.json().catch(() => ({}));
+    if (!out.success) return { status: 403, error: "Verification failed. Please reload the page and try again." };
+  }
+  return null;
+}
+
+// ── Download links (public by design: the forms also offer a direct download, SEC-16) ──
 const productData = {
   // LOGIC
   "Tic Tac Toe": {
@@ -194,6 +224,7 @@ const productData = {
 
 export default {
   async fetch(request, env) {
+    const corsHeaders = corsFor(request);
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders });
     }
@@ -212,6 +243,12 @@ export default {
         status: 400, headers: corsHeaders,
       });
     }
+    const blocked = await guard(request, env, body);
+    if (blocked) {
+      return new Response(JSON.stringify({ error: blocked.error }), {
+        status: blocked.status, headers: corsHeaders,
+      });
+    }
 
     const email = (body.email || "").trim();
     const productName = (body.productName || "").trim();
@@ -223,8 +260,7 @@ export default {
     }
 
     // Validate email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    if (!EMAIL_RE.test(email)) {
       return new Response(JSON.stringify({ error: "Invalid email" }), {
         status: 400, headers: corsHeaders,
       });
@@ -265,9 +301,8 @@ export default {
         console.error("Email error:", e.message);
         error = e.message;
       }
-    } else {
-      emailSent = true; // Treat as successful to return the download link seamlessly
     }
+    const success = directOnly || emailSent; // SEC-16 : emailSent reste exact
 
     // ── Add/Update MailerLite ──
     if (env.MAILERLITE_API_KEY && env.MAILERLITE_GROUP_ID) {
@@ -291,10 +326,13 @@ export default {
     }
 
     return new Response(JSON.stringify({
-      success: emailSent,
-      message: emailSent
-        ? `📧 Email sent to ${email}!`
-        : `Error sending email: ${error}`,
+      success,
+      emailSent,
+      message: directOnly
+        ? "Your download is ready!"
+        : emailSent
+          ? `📧 Email sent to ${email}!`
+          : "We could not send the email. Please use the direct download link.",
       downloadLink: downloadLink // Still returned as fallback
     }), { status: 200, headers: corsHeaders });
   },

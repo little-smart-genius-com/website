@@ -23,8 +23,39 @@ const corsHeaders = {
     "Content-Type": "application/json",
 };
 
+// ── SEC-07/08 (2026-11-28) : origines autorisees, limite de debit et Turnstile (actifs seulement si configures) ──
+const ALLOWED_ORIGINS = ["https://littlesmartgenius.com", "https://www.littlesmartgenius.com"];
+const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,63}$/;
+
+function corsFor(request) {
+    const origin = request.headers.get("Origin") || "";
+    return { ...corsHeaders, "Access-Control-Allow-Origin": ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0], "Vary": "Origin" };
+}
+
+// Renvoie null si la requete passe, sinon { status, error }.
+// RATE_LIMITER : liaison de limitation de debit Workers (a declarer dans wrangler.toml au redeploiement).
+// TURNSTILE_SECRET : secret Turnstile (a definir seulement apres avoir ajoute le widget aux formulaires).
+async function guard(request, env, data) {
+    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+    if (env.RATE_LIMITER) {
+        const { success } = await env.RATE_LIMITER.limit({ key: ip });
+        if (!success) return { status: 429, error: "Too many requests. Please try again later." };
+    }
+    if (env.TURNSTILE_SECRET) {
+        const form = new FormData();
+        form.append("secret", env.TURNSTILE_SECRET);
+        form.append("response", String(data["cf-turnstile-response"] || data.turnstileToken || ""));
+        form.append("remoteip", ip);
+        const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
+        const out = await r.json().catch(() => ({}));
+        if (!out.success) return { status: 403, error: "Verification failed. Please reload the page and try again." };
+    }
+    return null;
+}
+
 export default {
     async fetch(request, env) {
+        const corsHeaders = corsFor(request);
         // Handle CORS preflight
         if (request.method === "OPTIONS") {
             return new Response(null, { status: 204, headers: corsHeaders });
@@ -44,14 +75,30 @@ export default {
                 status: 400, headers: corsHeaders,
             });
         }
+        const blocked = await guard(request, env, data);
+        if (blocked) {
+            return new Response(JSON.stringify({ error: blocked.error }), {
+                status: blocked.status, headers: corsHeaders,
+            });
+        }
 
         const email = (data.email || "").trim();
-        const name = (data.name || "").trim();
-        const subject = (data.subject || "Contact from littlesmartgenius.com").trim();
-        const message = (data.message || "").trim();
+        const name = String(data.name || "").trim().slice(0, 100);
+        const subject = String(data.subject || "Contact from littlesmartgenius.com").trim().slice(0, 150);
+        const message = String(data.message || "").trim();
 
         if (!email || !message) {
             return new Response(JSON.stringify({ error: "Email and message are required" }), {
+                status: 400, headers: corsHeaders,
+            });
+        }
+        if (!EMAIL_RE.test(email)) {
+            return new Response(JSON.stringify({ error: "Valid email required" }), {
+                status: 400, headers: corsHeaders,
+            });
+        }
+        if (message.length > 5000) {
+            return new Response(JSON.stringify({ error: "Message is too long (5000 characters max)" }), {
                 status: 400, headers: corsHeaders,
             });
         }
@@ -59,7 +106,8 @@ export default {
         const errors = [];
 
         // ── Step 1: Add subscriber to MailerLite with contact info ──
-        if (env.MAILERLITE_API_KEY && env.MAILERLITE_GROUP_ID) {
+        // SEC-08 : inscription a la liste seulement avec une case cochee (subscribe === true)
+        if (data.subscribe === true && env.MAILERLITE_API_KEY && env.MAILERLITE_GROUP_ID) {
             try {
                 const mlResp = await fetch(`${ML_BASE}/subscribers`, {
                     method: "POST",
@@ -96,6 +144,7 @@ export default {
         }
 
         // ── Step 2: Send webhook to Make.com for email notification ──
+        let webhookOk = false;
         if (env.MAKECOM_WEBHOOK_URL) {
             try {
                 const webhookResp = await fetch(env.MAKECOM_WEBHOOK_URL, {
@@ -112,6 +161,7 @@ export default {
                     }),
                 });
                 console.log("Webhook sent:", webhookResp.status);
+                webhookOk = webhookResp.ok;
             } catch (e) {
                 console.error("Webhook error:", e.message);
                 // Non-blocking, continue
@@ -120,7 +170,8 @@ export default {
 
         // ── Step 3: Send admin notification via MailerLite campaign API ──
         // As a fallback, we create a subscriber-level event that triggers automation
-        if (env.MAILERLITE_API_KEY) {
+        // SEC-08 : secours seulement si Make.com n'a pas recu le message
+        if (!webhookOk && env.MAILERLITE_API_KEY) {
             try {
                 // Use the MailerLite "batch" endpoint to update subscriber with event
                 const adminEmail = env.ADMIN_EMAIL || "contact@littlesmartgenius.com";
