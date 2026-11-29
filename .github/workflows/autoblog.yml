@@ -40,11 +40,6 @@ on:
         required: false
         default: ''
         type: string
-      model:
-        description: 'Model for image regeneration (zimage, flux, gptimage)'
-        required: false
-        default: 'zimage'
-        type: string
   schedule:
     # Matin slot 1  — always
     - cron: '0 8 * * *'
@@ -93,12 +88,10 @@ jobs:
           ACTION="${{ github.event.inputs.action || 'schedule' }}"
           SLUG="${{ github.event.inputs.slug || '' }}"
           CRON="${{ github.event.schedule || '' }}"
-          MODEL="${{ github.event.inputs.model || 'zimage' }}"
           echo "action=$ACTION" >> $GITHUB_OUTPUT
           echo "slug=$SLUG" >> $GITHUB_OUTPUT
           echo "cron=$CRON" >> $GITHUB_OUTPUT
-          echo "model=$MODEL" >> $GITHUB_OUTPUT
-          echo "Running action: $ACTION (slug: $SLUG, cron: $CRON, model: $MODEL)"
+          echo "Running action: $ACTION (slug: $SLUG, cron: $CRON)"
 
       # ── GENERATE ARTICLES (V6 Ultimate) ──
       - name: Generate articles
@@ -112,31 +105,6 @@ jobs:
           DEEPSEEK_API_KEY_5: ${{ secrets.DEEPSEEK_API_KEY_5 }}
           DEEPSEEK_API_KEY_6: ${{ secrets.DEEPSEEK_API_KEY_6 }}
           DEEPSEEK_API_KEY_7: ${{ secrets.DEEPSEEK_API_KEY_7 }}
-          # Pollinations Image Keys (5 primary + 5 backup)
-          POLLINATIONS_API_KEY_1: ${{ secrets.POLLINATIONS_API_KEY_1 }}
-          POLLINATIONS_API_KEY_2: ${{ secrets.POLLINATIONS_API_KEY_2 }}
-          POLLINATIONS_API_KEY_3: ${{ secrets.POLLINATIONS_API_KEY_3 }}
-          POLLINATIONS_API_KEY_4: ${{ secrets.POLLINATIONS_API_KEY_4 }}
-          POLLINATIONS_API_KEY_5: ${{ secrets.POLLINATIONS_API_KEY_5 }}
-          POLLINATIONS_API_KEY_BCK_1: ${{ secrets.POLLINATIONS_API_KEY_BCK_1 }}
-          POLLINATIONS_API_KEY_BCK_2: ${{ secrets.POLLINATIONS_API_KEY_BCK_2 }}
-          POLLINATIONS_API_KEY_BCK_3: ${{ secrets.POLLINATIONS_API_KEY_BCK_3 }}
-          POLLINATIONS_API_KEY_BCK_4: ${{ secrets.POLLINATIONS_API_KEY_BCK_4 }}
-          POLLINATIONS_API_KEY_BCK_5: ${{ secrets.POLLINATIONS_API_KEY_BCK_5 }}
-          POLLINATIONS_API_KEY_20: ${{ secrets.POLLINATIONS_API_KEY_20 }}
-          POLLINATIONS_API_KEY_21: ${{ secrets.POLLINATIONS_API_KEY_21 }}
-          POLLINATIONS_API_KEY_22: ${{ secrets.POLLINATIONS_API_KEY_22 }}
-          POLLINATIONS_API_KEY_23: ${{ secrets.POLLINATIONS_API_KEY_23 }}
-          POLLINATIONS_API_KEY_24: ${{ secrets.POLLINATIONS_API_KEY_24 }}
-          POLLINATIONS_API_KEY_25: ${{ secrets.POLLINATIONS_API_KEY_25 }}
-          POLLINATIONS_API_KEY_26: ${{ secrets.POLLINATIONS_API_KEY_26 }}
-          POLLINATIONS_API_KEY_27: ${{ secrets.POLLINATIONS_API_KEY_27 }}
-          POLLINATIONS_API_KEY_28: ${{ secrets.POLLINATIONS_API_KEY_28 }}
-          POLLINATIONS_API_KEY_29: ${{ secrets.POLLINATIONS_API_KEY_29 }}
-          POLLINATIONS_API_KEY_30: ${{ secrets.POLLINATIONS_API_KEY_30 }}
-          POLLINATIONS_API_KEY_31: ${{ secrets.POLLINATIONS_API_KEY_31 }}
-          POLLINATIONS_API_KEY_32: ${{ secrets.POLLINATIONS_API_KEY_32 }}
-          POLLINATIONS_API_KEY_33: ${{ secrets.POLLINATIONS_API_KEY_33 }}
           # Other
           MAKECOM_WEBHOOK_URL: ${{ secrets.MAKECOM_WEBHOOK_URL }}
           LAUNCH_DATE: '2026-03-10'
@@ -162,30 +130,6 @@ jobs:
           DEEPSEEK_API_KEY_5: ${{ secrets.DEEPSEEK_API_KEY_5 }}
           DEEPSEEK_API_KEY_6: ${{ secrets.DEEPSEEK_API_KEY_6 }}
           DEEPSEEK_API_KEY_7: ${{ secrets.DEEPSEEK_API_KEY_7 }}
-          POLLINATIONS_API_KEY_1: ${{ secrets.POLLINATIONS_API_KEY_1 }}
-          POLLINATIONS_API_KEY_2: ${{ secrets.POLLINATIONS_API_KEY_2 }}
-          POLLINATIONS_API_KEY_3: ${{ secrets.POLLINATIONS_API_KEY_3 }}
-          POLLINATIONS_API_KEY_4: ${{ secrets.POLLINATIONS_API_KEY_4 }}
-          POLLINATIONS_API_KEY_5: ${{ secrets.POLLINATIONS_API_KEY_5 }}
-          POLLINATIONS_API_KEY_BCK_1: ${{ secrets.POLLINATIONS_API_KEY_BCK_1 }}
-          POLLINATIONS_API_KEY_BCK_2: ${{ secrets.POLLINATIONS_API_KEY_BCK_2 }}
-          POLLINATIONS_API_KEY_BCK_3: ${{ secrets.POLLINATIONS_API_KEY_BCK_3 }}
-          POLLINATIONS_API_KEY_BCK_4: ${{ secrets.POLLINATIONS_API_KEY_BCK_4 }}
-          POLLINATIONS_API_KEY_BCK_5: ${{ secrets.POLLINATIONS_API_KEY_BCK_5 }}
-          POLLINATIONS_API_KEY_20: ${{ secrets.POLLINATIONS_API_KEY_20 }}
-          POLLINATIONS_API_KEY_21: ${{ secrets.POLLINATIONS_API_KEY_21 }}
-          POLLINATIONS_API_KEY_22: ${{ secrets.POLLINATIONS_API_KEY_22 }}
-          POLLINATIONS_API_KEY_23: ${{ secrets.POLLINATIONS_API_KEY_23 }}
-          POLLINATIONS_API_KEY_24: ${{ secrets.POLLINATIONS_API_KEY_24 }}
-          POLLINATIONS_API_KEY_25: ${{ secrets.POLLINATIONS_API_KEY_25 }}
-          POLLINATIONS_API_KEY_26: ${{ secrets.POLLINATIONS_API_KEY_26 }}
-          POLLINATIONS_API_KEY_27: ${{ secrets.POLLINATIONS_API_KEY_27 }}
-          POLLINATIONS_API_KEY_28: ${{ secrets.POLLINATIONS_API_KEY_28 }}
-          POLLINATIONS_API_KEY_29: ${{ secrets.POLLINATIONS_API_KEY_29 }}
-          POLLINATIONS_API_KEY_30: ${{ secrets.POLLINATIONS_API_KEY_30 }}
-          POLLINATIONS_API_KEY_31: ${{ secrets.POLLINATIONS_API_KEY_31 }}
-          POLLINATIONS_API_KEY_32: ${{ secrets.POLLINATIONS_API_KEY_32 }}
-          POLLINATIONS_API_KEY_33: ${{ secrets.POLLINATIONS_API_KEY_33 }}
           MAKECOM_WEBHOOK_URL: ${{ secrets.MAKECOM_WEBHOOK_URL }}
           LAUNCH_DATE: '2026-03-10'
           PYTHONIOENCODING: utf-8
@@ -196,42 +140,16 @@ jobs:
       - name: Fix missing images
         if: steps.action.outputs.action == 'fix-images'
         env:
-          POLLINATIONS_API_KEY_1: ${{ secrets.POLLINATIONS_API_KEY_1 }}
-          POLLINATIONS_API_KEY_2: ${{ secrets.POLLINATIONS_API_KEY_2 }}
-          POLLINATIONS_API_KEY_3: ${{ secrets.POLLINATIONS_API_KEY_3 }}
-          POLLINATIONS_API_KEY_4: ${{ secrets.POLLINATIONS_API_KEY_4 }}
-          POLLINATIONS_API_KEY_5: ${{ secrets.POLLINATIONS_API_KEY_5 }}
-          POLLINATIONS_API_KEY_BCK_1: ${{ secrets.POLLINATIONS_API_KEY_BCK_1 }}
-          POLLINATIONS_API_KEY_BCK_2: ${{ secrets.POLLINATIONS_API_KEY_BCK_2 }}
-          POLLINATIONS_API_KEY_BCK_3: ${{ secrets.POLLINATIONS_API_KEY_BCK_3 }}
-          POLLINATIONS_API_KEY_BCK_4: ${{ secrets.POLLINATIONS_API_KEY_BCK_4 }}
-          POLLINATIONS_API_KEY_BCK_5: ${{ secrets.POLLINATIONS_API_KEY_BCK_5 }}
-          POLLINATIONS_API_KEY_20: ${{ secrets.POLLINATIONS_API_KEY_20 }}
-          POLLINATIONS_API_KEY_21: ${{ secrets.POLLINATIONS_API_KEY_21 }}
-          POLLINATIONS_API_KEY_22: ${{ secrets.POLLINATIONS_API_KEY_22 }}
-          POLLINATIONS_API_KEY_23: ${{ secrets.POLLINATIONS_API_KEY_23 }}
-          POLLINATIONS_API_KEY_24: ${{ secrets.POLLINATIONS_API_KEY_24 }}
-          POLLINATIONS_API_KEY_25: ${{ secrets.POLLINATIONS_API_KEY_25 }}
-          POLLINATIONS_API_KEY_26: ${{ secrets.POLLINATIONS_API_KEY_26 }}
-          POLLINATIONS_API_KEY_27: ${{ secrets.POLLINATIONS_API_KEY_27 }}
-          POLLINATIONS_API_KEY_28: ${{ secrets.POLLINATIONS_API_KEY_28 }}
-          POLLINATIONS_API_KEY_29: ${{ secrets.POLLINATIONS_API_KEY_29 }}
-          POLLINATIONS_API_KEY_30: ${{ secrets.POLLINATIONS_API_KEY_30 }}
-          POLLINATIONS_API_KEY_31: ${{ secrets.POLLINATIONS_API_KEY_31 }}
-          POLLINATIONS_API_KEY_32: ${{ secrets.POLLINATIONS_API_KEY_32 }}
-          POLLINATIONS_API_KEY_33: ${{ secrets.POLLINATIONS_API_KEY_33 }}
           PYTHONIOENCODING: utf-8
           SLUG: ${{ steps.action.outputs.slug }}
-          MODEL: ${{ steps.action.outputs.model }}
         run: |
           RAW_SLUG="${{ steps.action.outputs.slug }}"
           # Parse slug field: slug::force::image-type (e.g. my-article::force::cover)
           # Extract slug part (everything before first ::)
           SLUG_PART="${RAW_SLUG%%::*}"
           
-          # Pass the model (fallback to zimage if empty)
-          MODEL_VAL="${MODEL:-zimage}"
-          ARGS="--model $MODEL_VAL"
+          # Images come from the Artistly reserve (reserve/), no model to choose
+          ARGS=""
           
           if [ -n "$SLUG_PART" ] && [ "$SLUG_PART" != "" ]; then
             ARGS="--slug $SLUG_PART"
@@ -316,30 +234,6 @@ jobs:
       - name: Regenerate all article images
         if: steps.action.outputs.action == 'regen-all-images'
         env:
-          POLLINATIONS_API_KEY_1: ${{ secrets.POLLINATIONS_API_KEY_1 }}
-          POLLINATIONS_API_KEY_2: ${{ secrets.POLLINATIONS_API_KEY_2 }}
-          POLLINATIONS_API_KEY_3: ${{ secrets.POLLINATIONS_API_KEY_3 }}
-          POLLINATIONS_API_KEY_4: ${{ secrets.POLLINATIONS_API_KEY_4 }}
-          POLLINATIONS_API_KEY_5: ${{ secrets.POLLINATIONS_API_KEY_5 }}
-          POLLINATIONS_API_KEY_BCK_1: ${{ secrets.POLLINATIONS_API_KEY_BCK_1 }}
-          POLLINATIONS_API_KEY_BCK_2: ${{ secrets.POLLINATIONS_API_KEY_BCK_2 }}
-          POLLINATIONS_API_KEY_BCK_3: ${{ secrets.POLLINATIONS_API_KEY_BCK_3 }}
-          POLLINATIONS_API_KEY_BCK_4: ${{ secrets.POLLINATIONS_API_KEY_BCK_4 }}
-          POLLINATIONS_API_KEY_BCK_5: ${{ secrets.POLLINATIONS_API_KEY_BCK_5 }}
-          POLLINATIONS_API_KEY_20: ${{ secrets.POLLINATIONS_API_KEY_20 }}
-          POLLINATIONS_API_KEY_21: ${{ secrets.POLLINATIONS_API_KEY_21 }}
-          POLLINATIONS_API_KEY_22: ${{ secrets.POLLINATIONS_API_KEY_22 }}
-          POLLINATIONS_API_KEY_23: ${{ secrets.POLLINATIONS_API_KEY_23 }}
-          POLLINATIONS_API_KEY_24: ${{ secrets.POLLINATIONS_API_KEY_24 }}
-          POLLINATIONS_API_KEY_25: ${{ secrets.POLLINATIONS_API_KEY_25 }}
-          POLLINATIONS_API_KEY_26: ${{ secrets.POLLINATIONS_API_KEY_26 }}
-          POLLINATIONS_API_KEY_27: ${{ secrets.POLLINATIONS_API_KEY_27 }}
-          POLLINATIONS_API_KEY_28: ${{ secrets.POLLINATIONS_API_KEY_28 }}
-          POLLINATIONS_API_KEY_29: ${{ secrets.POLLINATIONS_API_KEY_29 }}
-          POLLINATIONS_API_KEY_30: ${{ secrets.POLLINATIONS_API_KEY_30 }}
-          POLLINATIONS_API_KEY_31: ${{ secrets.POLLINATIONS_API_KEY_31 }}
-          POLLINATIONS_API_KEY_32: ${{ secrets.POLLINATIONS_API_KEY_32 }}
-          POLLINATIONS_API_KEY_33: ${{ secrets.POLLINATIONS_API_KEY_33 }}
           PYTHONIOENCODING: utf-8
         run: python scripts/regen_all_images.py
 
