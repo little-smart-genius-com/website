@@ -79,7 +79,7 @@
             width: 45px;
             height: 45px;
             border-radius: 50%;
-            border: 2px solid #F48C06;
+            border: 2px solid #C2410C;
             object-fit: cover;
         }
 
@@ -93,7 +93,7 @@
 
         .nav-link:hover,
         .nav-link.active {
-            color: #F48C06;
+            color: #C2410C;
         }
 
         /* MOBILE MENU */
@@ -112,14 +112,14 @@
 
         /* TITRE HERO (Pour garder le style) */
         .hero-title {
-            background: linear-gradient(135deg, #1E293B 0%, #F48C06 100%);
+            background: linear-gradient(135deg, #1E293B 0%, #C2410C 100%);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
         }
 
         .dark .hero-title {
-            background: linear-gradient(135deg, #FFFFFF 0%, #F48C06 100%);
+            background: linear-gradient(135deg, #FFFFFF 0%, #C2410C 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -180,14 +180,14 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(244, 140, 6, 0.1);
-            color: #F48C06;
+            background: rgba(194,65,12, 0.1);
+            color: #C2410C;
             transition: all 0.3s;
             text-decoration: none;
         }
 
         .social-footer-bar a:hover {
-            background: #F48C06;
+            background: #C2410C;
             color: #fff;
             transform: translateY(-2px);
         }
@@ -211,9 +211,10 @@
         }
 
         .site-footer a:hover {
-            color: #F48C06;
+            color: #C2410C;
         }
     </style>
+    
     
     
     
@@ -1964,9 +1965,10 @@
 </head>
 
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
     <header class="top-header px-5 md:px-10">
         <a class="flex items-center gap-3 no-underline" href="/">
-            <img alt="Logo" class="logo-img"
+            <img alt="" class="logo-img"
                 src="/images/logo.webp" />
             <span class="text-lg md:text-xl font-extrabold block" style="color:var(--text)">Little Smart Genius<span
                     class="text-brand">.</span></span>
@@ -1981,7 +1983,7 @@
         </nav>
         <div class="flex items-center gap-4">
             <div class="hidden lg:flex items-center gap-2 mr-3">
-                <a class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-gradient-to-br hover:from-purple-500 hover:to-pink-500 transition-all duration-300"
+                <a class="w-11 h-11 rounded-full flex items-center justify-center text-slate-600 hover:text-white hover:bg-gradient-to-br hover:from-purple-500 hover:to-pink-500 transition-all duration-300 dark:text-slate-400"
                     href="https://www.instagram.com/littlesmartgenius_com/" rel="noopener" target="_blank"
                     title="Instagram">
                     <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
@@ -1990,7 +1992,7 @@
                         </path>
                     </svg>
                 </a>
-                <a class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-red-500 transition-all duration-300"
+                <a class="w-11 h-11 rounded-full flex items-center justify-center text-slate-600 hover:text-white hover:bg-red-500 transition-all duration-300 dark:text-slate-400"
                     href="https://www.pinterest.com/littlesmartgenius_com/" rel="noopener" target="_blank"
                     title="Pinterest">
                     <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
@@ -1999,7 +2001,7 @@
                         </path>
                     </svg>
                 </a>
-                <a class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-all duration-300"
+                <a class="w-11 h-11 rounded-full flex items-center justify-center text-slate-600 hover:text-white hover:bg-slate-800 transition-all duration-300 dark:text-slate-400"
                     href="https://medium.com/@littlesmartgenius-com" rel="noopener" target="_blank" title="Medium">
                     <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
                         <path
@@ -2027,7 +2029,7 @@
             href="https://www.teacherspayteachers.com/store/little-smart-genius" target="_blank">Visit
             TpT Store</a>
     </div>
-    <main class="pt-[100px] pb-10 px-5 md:px-10 max-w-7xl mx-auto">
+    <main id="main" class="pt-[100px] pb-10 px-5 md:px-10 max-w-7xl mx-auto">
         <div class="text-center mb-16">
             <h1 class="text-4xl md:text-5xl font-extrabold mb-4 hero-title">Spot the Difference (Photorealistic)</h1>
             <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
@@ -2040,14 +2042,14 @@
             <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center">
                 <!-- Search Input -->
                 <div class="relative flex-1">
-                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg">🔍</span>
-                    <input
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600 text-lg dark:text-slate-400">🔍</span>
+                    <input aria-label="Search articles"
                         class="w-full pl-11 pr-4 py-3 rounded-xl border font-medium text-sm focus:outline-none focus:ring-2 focus:ring-brand transition"
                         id="blog-search-input" placeholder="Search articles..."
                         style="background: var(--card); border-color: var(--bord); color: var(--text);" type="text" />
                 </div>
                 <!-- Category Dropdown -->
-                <select
+                <select aria-label="Filter by category"
                     class="px-4 py-3 rounded-xl border font-bold text-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand transition"
                     id="blog-category-select"
                     style="background: var(--card); border-color: var(--bord); color: var(--text);">
@@ -2061,7 +2063,7 @@
                     <option value="Spot the Difference">Spot the Difference</option>
                 </select>
                 <!-- Sort Dropdown -->
-                <select
+                <select aria-label="Sort articles"
                     class="px-4 py-3 rounded-xl border font-bold text-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand transition"
                     id="blog-sort-select"
                     style="background: var(--card); border-color: var(--bord); color: var(--text);">
@@ -2079,6 +2081,7 @@
             </div>
             <p class="hidden text-sm font-bold text-brand mt-3" id="blog-result-count"></p>
         </div>
+        <h2 class="sr-only">Latest articles</h2>
         <!-- STATIC GRID (server-rendered, visible by default) -->
         <div id="blog-static-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         <article class="rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border" style="background: var(--card); border-color: var(--bord);">
