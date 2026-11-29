@@ -50,6 +50,7 @@ from prompt_templates import get_prompt_builder, AI_DETECTION_PHRASES, TRANSITIO
 from smart_linker import SmartLinker
 from instagram_generator import generate_instagram_post, send_to_makecom
 from master_prompt import build_prompt as master_build_prompt  # V8 master prompts (6 lighting templates)
+from image_reserve import reserve_image, ReserveShortage
 
 load_dotenv(os.path.join(PROJECT_ROOT, '.env'))
 
@@ -74,19 +75,7 @@ DEEPSEEK_API_URL = "https://api.deepseek.com/v1/chat/completions"
 MODEL_REASONER = "deepseek-reasoner"
 MODEL_CHAT = "deepseek-chat"
 
-# Pollinations keys (primary + backup)
-POLLINATIONS_KEYS = []
-POLLINATIONS_BACKUP_KEYS = []
-for k, v in os.environ.items():
-    if k.startswith("POLLINATIONS_API_KEY_BCK_") and v and len(v) > 5:
-        POLLINATIONS_BACKUP_KEYS.append(v)
-    elif k.startswith("POLLINATIONS_API_KEY_") and v and len(v) > 5:
-        POLLINATIONS_KEYS.append(v)
-
-POLLINATIONS_MODELS = ["zimage", "gptimage", "flux"]
-
-if not POLLINATIONS_KEYS:
-    POLLINATIONS_KEYS = [""]
+# Images : reserve/ (Artistly, pre-generee a la main) via scripts/image_reserve.py, sans reseau.
 
 # Directories
 POSTS_DIR = os.path.join(PROJECT_ROOT, "posts")
@@ -97,7 +86,6 @@ LOGS_DIR = os.path.join(PROJECT_ROOT, "logs")
 TARGET_WORD_COUNT = 2000
 MIN_WORD_COUNT = 1600
 MAX_RETRIES = 3
-IMAGE_RETRY_MAX = 10
 TOTAL_IMAGES = 6    # 1 cover + 5 content images
 NUM_CONTENT_IMAGES = 5
 SITE_BASE_URL = "https://littlesmartgenius.com"
@@ -230,9 +218,7 @@ class DetailedLogger:
                 "text_provider": "DeepSeek",
                 "text_model": MODEL_REASONER,
                 "text_endpoint": DEEPSEEK_API_URL,
-                "image_provider": "Pollinations",
-                "image_model": "gptimage/zimage/flux",
-                "image_keys": f"{len(POLLINATIONS_KEYS)}/5 primary + {len(POLLINATIONS_BACKUP_KEYS)}/5 backup",
+                "image_provider": "Artistly reserve (pre-generated)",
                 "deepseek_keys": f"{len(DEEPSEEK_KEYS)}/7 active",
                 "architecture": "7 AI Agents (parallel)"
             }
@@ -714,16 +700,11 @@ class AutoBlogV6:
             self.logger.metric("Image prompts", len(self.image_prompts))
             self.logger.step_end("PHASE 2/8: WRITERS + ART DIRECTOR")
 
-            # === PHASE 2.5: KEY VALIDATION ===
-            self.logger.step_start("PHASE 2.5/8: KEY VALIDATION", "Checking balances to prioritize keys with most pollen")
-            await self.validate_and_sort_image_keys(session)
-            self.logger.step_end("PHASE 2.5/8: KEY VALIDATION")
-
             # === PHASE 3: IMAGES (parallel) ===
-            self.logger.step_start("PHASE 3/8: IMAGE GENERATION",
-                                    f"5 images, 8 attempts each, {len(POLLINATIONS_KEYS)} primary + {len(POLLINATIONS_BACKUP_KEYS)} backup keys")
+            self.logger.step_start("PHASE 3/8: IMAGES FROM THE ARTISTLY RESERVE",
+                                    "5 images + cover picked from reserve/ (no network, no placeholder)")
             self.image_paths = await self.artists_generate_images(session)
-            self.logger.step_end("PHASE 3/8: IMAGE GENERATION")
+            self.logger.step_end("PHASE 3/8: IMAGES FROM THE ARTISTLY RESERVE")
 
             # === PHASE 4: ASSEMBLER (sequential) ===
             self.logger.step_start("PHASE 4/8: ASSEMBLER", "Agent 6 merges + harmonizes")
@@ -944,112 +925,29 @@ Now, WRITE YOUR ASSIGNED SECTIONS ONLY. Remember: varied paragraph lengths, conv
         print(f"   [AGENT 5] 6 Prompts validated ({ai_ok} AI + {ai_fail} fallback). Master templates applied.")
         return validated_prompts
 
-    # --- MODULE 6: IMAGE PIPELINE (8 attempts + hybrid fallback) ---
+    # --- MODULE 6: IMAGES FROM THE ARTISTLY RESERVE (no network, never a placeholder) ---
     async def fetch_and_save_image(self, session, prompt, idx):
-        width, height = 1200, 675  # Consistent landscape 16:9 for all images (cover + content)
-        seed = int(time.time()) + idx * 100
-        # Append strict no-text instruction to every prompt
-        no_text_suffix = ", ABSOLUTELY NO text, letters, words, numbers, titles, captions, labels, watermarks, or UI overlays in the image, pure visual storytelling only"
-        clean_prompt = re.sub(r'[^a-zA-Z0-9 ,.-]', '', prompt + no_text_suffix)
-        encoded_prompt = urllib.parse.quote(clean_prompt)
-
+        """Compose image `idx` from reserve/ ; ReserveShortage (article waits) if the reserve has nothing."""
+        from pathlib import Path
         slug = SEOUtils.optimize_slug(self.plan.get('title', self.topic_name))
         ts = int(time.time())
         suffix = "cover" if idx == 0 else f"img{idx}"
         out_name = f"{slug}-{suffix}-{ts}.webp"
-        out_path = os.path.join(IMAGES_DIR, out_name)
-        os.makedirs(IMAGES_DIR, exist_ok=True)
-
-        for attempt in range(IMAGE_RETRY_MAX):
-            # Key rotation: first 3 attempts with primary keys, then backup
-            if attempt < 3 and POLLINATIONS_KEYS:
-                api_key = POLLINATIONS_KEYS[(idx + attempt) % len(POLLINATIONS_KEYS)]
-            elif POLLINATIONS_BACKUP_KEYS:
-                backup_idx = (idx + attempt) % len(POLLINATIONS_BACKUP_KEYS)
-                api_key = POLLINATIONS_BACKUP_KEYS[backup_idx]
-            else:
-                api_key = POLLINATIONS_KEYS[0] if POLLINATIONS_KEYS else None
-
-            # Use V4's working URL format: gen.pollinations.ai/image/
-            url = f"https://gen.pollinations.ai/image/{encoded_prompt}"
-            
-            # Use requested model
-            current_model = "klein"
-                
-            params = {
-                "width": width, "height": height, "seed": seed,
-                "model": current_model, "nologo": "true", "enhance": "true"
-            }
-            headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
-            if api_key:
-                headers["Authorization"] = f"Bearer {api_key}"
-
-            try:
-                async with session.get(url, params=params, headers=headers,
-                                        timeout=aiohttp.ClientTimeout(total=90)) as resp:
-                    if resp.status == 200:
-                        data = await resp.read()
-                        if len(data) > 1024:
-                            img = Image.open(BytesIO(data)).convert("RGB")
-                            # Force exact 1200x675 for the main image
-                            img = center_crop_resize(img, 1200, 675)
-                            img.save(out_path, "WEBP", quality=85, optimize=True, method=6)
-                            
-                            # Auto-generate lightweight thumbnail for cover images only
-                            if idx == 0:
-                                thumbs_dir = os.path.join(os.path.dirname(out_path), "thumbs")
-                                os.makedirs(thumbs_dir, exist_ok=True)
-                                thumb_path = os.path.join(thumbs_dir, os.path.basename(out_path))
-                                # Force exact 600x338 for the thumbnail
-                                thumb_img = center_crop_resize(img, 600, 338)
-                                thumb_img.save(thumb_path, "WEBP", quality=80, optimize=True)
-                                
-                            size_kb = os.path.getsize(out_path) // 1024
-                            self.logger.image_saved(out_name, size_kb)
-                            self.logger.success(f"Image {idx+1} saved ({size_kb}KB) attempt {attempt+1}", 3)
-                            return f"images/{out_name}"
-                    else:
-                        self.logger.warning(f"Image {idx+1}, attempt {attempt+1}: HTTP {resp.status}", 3)
-            except Exception as e:
-                self.logger.warning(f"Image {idx+1}, attempt {attempt+1}: {str(e)[:50]}", 3)
-                await asyncio.sleep(3)
-                seed += 1
-
-        # HYBRID FALLBACK: placeholder instead of abort
-        self.logger.warning(f"Image {idx+1}: all {IMAGE_RETRY_MAX} attempts failed -- using placeholder", 2)
-        return "https://placehold.co/1200x675/F48C06/FFFFFF/png?text=Smart+Genius"
-
-    async def validate_and_sort_image_keys(self, session):
-        global POLLINATIONS_KEYS, POLLINATIONS_BACKUP_KEYS
-        all_keys = list(set(POLLINATIONS_KEYS + POLLINATIONS_BACKUP_KEYS))
-        if not all_keys or all_keys == [""]:
-            return
-        
-        async def check_balance(key):
-            try:
-                url = "https://gen.pollinations.ai/account/balance"
-                headers = {"User-Agent": "Mozilla/5.0", "Authorization": f"Bearer {key}"}
-                async with session.get(url, headers=headers, timeout=aiohttp.ClientTimeout(total=10)) as resp:
-                    if resp.status == 200:
-                        data = await resp.json()
-                        return key, float(data.get("balance", 0.0))
-            except Exception:
-                pass
-            return key, 0.0
-
-        tasks = [check_balance(k) for k in all_keys]
-        results = await asyncio.gather(*tasks)
-        
-        valid_keys = [(k, bal) for k, bal in results if bal > 0]
-        valid_keys.sort(key=lambda x: x[1], reverse=True)
-        
-        if valid_keys:
-            sorted_keys = [k for k, bal in valid_keys]
-            POLLINATIONS_KEYS = sorted_keys[:5]
-            POLLINATIONS_BACKUP_KEYS = sorted_keys[5:]
-            self.logger.success(f"Validated {len(valid_keys)} keys with pollen. Top balance: {valid_keys[0][1]:.2f}", 2)
-        else:
-            self.logger.warning("No Pollinations keys with pollen balance found (all 0). HTTP 402 likely.", 2)
+        out_path = Path(IMAGES_DIR) / out_name
+        thumb_path = Path(IMAGES_DIR) / "thumbs" / out_name if idx == 0 else None
+        subject = f"{prompt} {self.plan.get('primary_keyword', '')} {self.plan.get('title', '')}"
+        if not hasattr(self, "_reserve_used"):
+            self._reserve_used = set()
+        try:
+            source = reserve_image(subject, idx, out_path, thumb_path, self._reserve_used,
+                                   topic=self.topic_name)
+        except ReserveShortage as exc:
+            self.logger.error(f"Image {idx+1}: {exc} -- article waits, subject listed in reserve/missing_subjects.json", 2)
+            raise
+        size_kb = os.path.getsize(out_path) // 1024
+        self.logger.image_saved(out_name, size_kb)
+        self.logger.success(f"Image {idx+1} from reserve ({source}, {size_kb}KB)", 3)
+        return f"images/{out_name}"
 
     async def artists_generate_images(self, session):
         # Generate all images (6: 1 cover + 5 inline) — prompts already wrapped with master templates
@@ -1062,7 +960,7 @@ Now, WRITE YOUR ASSIGNED SECTIONS ONLY. Remember: varied paragraph lengths, conv
 
         images_info = f"Cover Image: <img src='../{self.image_paths[0]}' alt='Cover' class='w-full rounded-2xl mb-8'>\n"
         for i in range(1, 6):  # indices 1..5 = 5 content images (index 0 is cover)
-            path = self.image_paths[i] if i < len(self.image_paths) else "images/placeholder.webp"
+            path = self.image_paths[min(i, len(self.image_paths) - 1)]
             alt = SEOUtils.generate_seo_alt_text(
                 self.image_prompts[i][:100] if i < len(self.image_prompts) else "",
                 self.topic_name
@@ -1875,7 +1773,7 @@ PASS if score >= 900, otherwise REJECT."""
             "date": datetime.now().strftime("%B %d, %Y"),
             "iso_date": datetime.now().isoformat(),
             "category": self.category,
-            "image": self.image_paths[0] if self.image_paths else "images/placeholder.webp",
+            "image": self.image_paths[0] if self.image_paths else "",
             "content": self.final_content,
             "excerpt": meta_desc,
             "meta_description": meta_desc,
