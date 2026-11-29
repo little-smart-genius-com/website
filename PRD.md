@@ -66,7 +66,7 @@
 ## 5. Edge Cases and Invariants
 
 * **Fallback Search Integrity:** If `search_index.json` corruption occurs, the frontend must intercept the error and silently extract data objects exclusively from the natively rendered HTML DOM elements to permit continuous filtering execution.
-* **Missing AI Visuals**: If Pollinations AI times out and a cover image is completely missing in `images/`, the backend script must default the OpenGraph output to a generic fallback `og_image` to prevent Twitter/Facebook card crashing.
+* **Missing AI Visuals**: If the Artistly image reserve (`reserve/`, read by `scripts/image_reserve.py`) has no picture for a subject and a cover image is missing in `images/`, the backend script must default the OpenGraph output to a generic fallback `og_image` to prevent Twitter/Facebook card crashing.
 * **GitHub API Throttling**: Operations executed from the Admin UI may run into GitHub API rate limits. The Worker must respond gracefully with an informative error rather than breaking dashboard rendering.
 * **Duplicate Slugs**: Article creation must enforce timestamp bounding on conflicting file generation preventing file-overwrites if the V6 pipeline attempts executing the exact same keyword.
 
