@@ -2674,15 +2674,15 @@ def build_all():
     print(f"  articles.json: {len(full_articles_list)} articles")
     
     # Build sitemap.xml (SEO-11 : voir write_sitemap)
-    write_sitemap(full_articles_list)
-    
+    nb_sitemap = write_sitemap(full_articles_list)
+
     # Summary
     print(f"\n{'=' * 80}")
     print(f"  BUILD COMPLETE")
     print(f"{'=' * 80}")
     print(f"  HTML articles: {len(all_articles)} in articles/")
     print(f"  Indexes: search_index.json + articles.json")
-    print(f"  Sitemap: {len(sitemap_entries)} URLs")
+    print(f"  Sitemap: {nb_sitemap} URLs")
     if errors:
         print(f"  ERRORS: {len(errors)}")
         for pf, err in errors:
