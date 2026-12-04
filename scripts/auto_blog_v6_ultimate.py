@@ -1,8 +1,9 @@
 """
 AUTO BLOG V6 ULTIMATE — MULTI-AGENT GENERATION ENGINE
 Fusion of V4 ecosystem + V5 parallel multi-agent architecture.
-7 AI Agents (deepseek-reasoner) + parallel image generation.
+7 AI Agents (DeepSeek Flash, see deepseek_models.py) + images from the Artistly reserve.
 60-criteria SEO audit (50 AI + 10 local) + auto-corrections.
+Exit code 1 (and a GitHub annotation) when no article is produced: no more silent failures.
 
 Usage:
   python auto_blog_v6_ultimate.py --batch              # Daily batch (3 articles)
@@ -51,6 +52,7 @@ from smart_linker import SmartLinker
 from instagram_generator import generate_instagram_post, send_to_makecom
 from master_prompt import build_prompt as master_build_prompt  # V8 master prompts (6 lighting templates)
 from image_reserve import reserve_image, ReserveShortage
+from deepseek_models import DEEPSEEK_MODEL, payload_model, resume_erreur_http
 
 load_dotenv(os.path.join(PROJECT_ROOT, '.env'))
 
@@ -72,8 +74,26 @@ if not DEEPSEEK_KEYS:
             DEEPSEEK_KEYS[i] = single_key
 
 DEEPSEEK_API_URL = "https://api.deepseek.com/v1/chat/completions"
-MODEL_REASONER = "deepseek-reasoner"
-MODEL_CHAT = "deepseek-chat"
+# Deux modes du meme modele (et non plus deux noms de modele) : DeepSeek a retire deepseek-chat et
+# deepseek-reasoner (voir deepseek_models.py). Le mode choisit le champ `thinking` de la requete.
+MODEL_REASONER = f"{DEEPSEEK_MODEL} (thinking)"
+MODEL_CHAT = f"{DEEPSEEK_MODEL} (non-thinking)"
+
+# Raison du dernier echec, sans secret (affichee et annotee si aucun article n'est produit).
+ECHEC = {"raison": "", "api": ""}
+_CLE = re.compile(r"(sk-|Bearer\s+|key[:=\s]+)\S+", re.IGNORECASE)
+
+
+def noter_echec(raison: str) -> None:
+    ECHEC["raison"] = _CLE.sub(r"\1***", re.sub(r"\s+", " ", raison)).strip()[:300]
+
+
+def annoncer_echec(raison: str) -> None:
+    """Ligne lisible dans le journal + annotation GitHub (lisible sans connexion par l'API publique)."""
+    print(f"\n[ECHEC] Aucun article produit : {raison}", flush=True)
+    if os.getenv("GITHUB_ACTIONS") == "true":
+        msg = raison.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+        print(f"::error title=Autoblog sans article::{msg}", flush=True)
 
 # Images : reserve/ (Artistly, pre-generee a la main) via scripts/image_reserve.py, sans reseau.
 
@@ -139,7 +159,9 @@ SCHEDULE_SLOTS_FALLBACK = {
     (19, 24): ("freebie", 1),     # Evening block
 }
 
-# 6 Personas (weighted)
+# 6 Personas (weighted). Decision du PDG (2026-11-28/29) : les 5 auteurs nommes sont fictifs et leurs
+# pages sont retirees ; le site ne signe que « Little Smart Genius ». Poids 0 : jamais choisis, pour
+# qu'aucun nouvel article n'ecrive au nom d'un auteur fictif ni ne cite ses titres.
 PERSONAS = [
     {
         "id": "LSG_Admin",
@@ -157,7 +179,7 @@ PERSONAS = [
         "expertise": "Classroom management, differentiated instruction, K-5 literacy & numeracy",
         "tone": "Warm, professional, evidence-based -- speaks from daily classroom experience",
         "img_style": "bright classroom, educational setting, 3D Pixar style",
-        "weight": 1
+        "weight": 0
     },
     {
         "id": "Dr_Emily_Carter",
@@ -166,7 +188,7 @@ PERSONAS = [
         "expertise": "Cognitive development, learning psychology, executive function, screen-time research",
         "tone": "Authoritative, research-driven, accessible -- translates science into parent-friendly language",
         "img_style": "modern office, professional setting, clean 3D",
-        "weight": 1
+        "weight": 0
     },
     {
         "id": "Rachel_Nguyen",
@@ -175,7 +197,7 @@ PERSONAS = [
         "expertise": "Montessori at home, child-led learning, hands-on sensory activities, nature play",
         "tone": "Friendly, encouraging, practical -- speaks parent-to-parent with Montessori wisdom",
         "img_style": "cozy home learning space, warm colors, 3D illustration",
-        "weight": 1
+        "weight": 0
     },
     {
         "id": "David_Moreau",
@@ -184,7 +206,7 @@ PERSONAS = [
         "expertise": "Instructional design, differentiated pedagogy, formative assessment, project-based learning",
         "tone": "Clear, structured, methodical -- explains teaching strategies with precision and care",
         "img_style": "organized classroom, anchor charts, structured learning environment, 3D illustration",
-        "weight": 1
+        "weight": 0
     },
     {
         "id": "Lina_Bautista",
@@ -193,7 +215,7 @@ PERSONAS = [
         "expertise": "Graphic design for education, worksheet UX, color psychology, visual scaffolding, gamification",
         "tone": "Creative, visual-thinking, enthusiastic -- sees learning through the lens of design and aesthetics",
         "img_style": "colorful design studio, art supplies, creative workspace, vibrant 3D illustration",
-        "weight": 1
+        "weight": 0
     },
 ]
 
@@ -370,20 +392,21 @@ class DetailedLogger:
 
 
 # ===================================================================
-# MODULE 3: ASYNC DEEPSEEK CLIENT (deepseek-reasoner default)
+# MODULE 3: ASYNC DEEPSEEK CLIENT (deepseek_models.DEEPSEEK_MODEL, thinking or non-thinking mode)
 # ===================================================================
 
 async def call_deepseek_async(session, system_prompt, user_prompt, agent_id=1,
                                temperature=0.3, require_json=False, logger=None):
     """
     Async DeepSeek API call with key rotation per agent.
-    Hybrid model strategy:
-      - Agent 1 (Architect) & Agent 7 (Validator): deepseek-reasoner (deep analysis)
-      - Agents 2-6 (Writers, Art, Assembler): deepseek-chat (speed + creativity)
-      - JSON mode always uses deepseek-chat (reasoner doesn't support response_format)
+    Hybrid mode strategy (one model, deepseek_models.DEEPSEEK_MODEL):
+      - Agent 1 (Architect) & Agent 7 (Validator): thinking mode (deep analysis)
+      - Agents 2-6 (Writers, Art, Assembler): non-thinking mode (speed + creativity)
+      - JSON mode always uses non-thinking mode (as with the former deepseek-chat)
     """
     all_keys = [DEEPSEEK_KEYS.get(i) for i in range(1, 8) if DEEPSEEK_KEYS.get(i)]
     if not all_keys:
+        ECHEC["api"] = "aucune cle DeepSeek (secrets DEEPSEEK_API_KEY_1 a 7 absents)"
         raise Exception("No DeepSeek API keys configured")
 
     # Hybrid model selection: reasoner for strategic agents, chat for creative/speed
@@ -401,6 +424,7 @@ async def call_deepseek_async(session, system_prompt, user_prompt, agent_id=1,
     start_idx = (agent_id - 1) % len(all_keys)
     max_retries = len(all_keys)
     last_error = None
+    last_public = None  # code et sens seulement, sans corps de reponse (publiable)
 
     for attempt in range(max_retries):
         current_key = all_keys[(start_idx + attempt) % len(all_keys)]
@@ -412,7 +436,7 @@ async def call_deepseek_async(session, system_prompt, user_prompt, agent_id=1,
         }
 
         payload = {
-            "model": model,
+            **payload_model(thinking=(model == MODEL_REASONER)),
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt}
@@ -433,6 +457,7 @@ async def call_deepseek_async(session, system_prompt, user_prompt, agent_id=1,
                 if response.status != 200:
                     text = await response.text()
                     last_error = f"HTTP {response.status}: {text[:100]}"
+                    last_public = resume_erreur_http(response.status)
                     if logger:
                         logger.api_call(model, f"Key#{key_num}", False)
                     print(f"   [API WARNING] Key {key_num} failed: {response.status}. Trying next...")
@@ -462,6 +487,7 @@ async def call_deepseek_async(session, system_prompt, user_prompt, agent_id=1,
                         return json.loads(content.strip())
                     except json.JSONDecodeError as e:
                         last_error = f"JSON Parse Error: {e}"
+                        last_public = "reponse JSON illisible"
                         print(f"   [API ERROR] JSON parse failed, retrying...")
                         continue
 
@@ -469,15 +495,18 @@ async def call_deepseek_async(session, system_prompt, user_prompt, agent_id=1,
 
         except asyncio.TimeoutError:
             last_error = "Timeout 300s"
+            last_public = "delai de 300 s depasse"
             if logger:
                 logger.api_call(model, f"Key#{key_num}", False)
             print(f"   [API WARNING] Timeout with Key {key_num}. Trying next...")
         except Exception as e:
             last_error = str(e)
+            last_public = f"exception {type(e).__name__}"
             if logger:
                 logger.api_call(model, f"Key#{key_num}", False)
             print(f"   [API WARNING] Exception with Key {key_num}: {e}. Trying next...")
 
+    ECHEC["api"] = f"DeepSeek : {last_public} sur {max_retries} cle(s), modele {DEEPSEEK_MODEL}"
     raise Exception(f"CRITICAL: All DeepSeek API keys failed. Last error: {last_error}")
 
 
@@ -497,7 +526,8 @@ def call_deepseek_sync(prompt: str, logger: DetailedLogger, prompt_type: str = "
                 logger.show_prompt(prompt_type, prompt)
 
             resp = requests.post(DEEPSEEK_API_URL, headers=headers,
-                                  json={"model": model, "messages": [{"role": "user", "content": prompt}]},
+                                  json={**payload_model(thinking=(model == MODEL_REASONER)),
+                                        "messages": [{"role": "user", "content": prompt}]},
                                   timeout=300)
             if resp.status_code == 200:
                 data = resp.json()
@@ -1850,7 +1880,18 @@ def generate_article_v6(slot: str, topic: dict, topic_selector: TopicSelector) -
         import traceback
         traceback.print_exc()
         logger.save()
+        msg = str(e)
+        if msg.startswith("CRITICAL: All DeepSeek API keys failed") or msg == "No DeepSeek API keys configured":
+            cause = ECHEC["api"] or "DeepSeek en echec"
+        else:
+            cause = f"{type(e).__name__} : {msg}"
+        noter_echec(f"creneau {slot}, sujet \"{topic['topic_name'][:60]}\" : {cause}")
         return None
+
+
+def article_bloque(result) -> bool:
+    """Article refuse en fin de chaine (doublon ou 0 mot) : ne compte pas comme publie."""
+    return bool(result) and (bool(result.get('skipped_duplicate')) or result.get('word_count', 0) == 0)
 
 
 def run_daily_batch():
@@ -1934,6 +1975,11 @@ def run_single(slot: str = None):
     topic = ts.get_next_topic(slot)
     if not topic:
         print(f"[ERROR] No available topics for slot '{slot}'")
+        if slot == "keyword":
+            noter_echec("creneau keyword : aucun mot-cle libre et non cannibale ; ajouter des mots-cles "
+                        "dans data/keywords.txt")
+        else:
+            noter_echec(f"creneau {slot} : aucun sujet disponible")
         return None
     print(f"[SINGLE] Selected topic: '{topic['topic_name'][:60]}' for slot '{slot}'")
     return generate_article_v6(slot, topic, ts)
@@ -2012,14 +2058,29 @@ def run_schedule(cron_expr=None):
 
     if not matched_slot:
         print(f"[SCHEDULE] No slot for hour {current_hour}. Skipping.")
-        return
+        return SCHEDULE_SKIPPED
 
     if current_week < matched_min_week:
         print(f"[SCHEDULE] Slot '{matched_slot}' requires week {matched_min_week}+, currently week {current_week}. Skipping.")
-        return
+        return SCHEDULE_SKIPPED
 
     print(f"[SCHEDULE] Running slot '{matched_slot}' (active from week {matched_min_week})")
-    run_single(matched_slot)
+    return run_single(matched_slot)
+
+
+# Creneau saute volontairement (heure ou semaine) : ce n'est pas un echec.
+SCHEDULE_SKIPPED = "schedule-skipped"
+
+
+def bilan(result) -> int:
+    """Code de sortie : 0 si un article a ete produit, sinon 1 avec la raison (journal + annotation)."""
+    if result and not article_bloque(result):
+        print(f"\n[OK] Article produit : {result.get('slug', '?')} ({result.get('word_count', 0)} mots)")
+        return 0
+    if result:
+        noter_echec(f"article bloque en fin de chaine (doublon ou 0 mot) : {result.get('slug', '?')}")
+    annoncer_echec(ECHEC["raison"] or "raison inconnue (voir le journal ci-dessus)")
+    return 1
 
 
 def main():
@@ -2054,26 +2115,33 @@ Examples:
         print("  " + "=" * 50)
         for key, val in stats.items():
             print(f"  {key}: {val}")
-        return
+        return 0
 
     if args.regenerate:
-        run_regenerate(args.regenerate)
-    elif args.schedule:
-        run_schedule(args.cron)
-    elif args.batch:
-        run_daily_batch()
-    elif args.slot:
-        run_single(args.slot)
-    else:
-        run_single()
+        return bilan(run_regenerate(args.regenerate))
+    if args.schedule:
+        result = run_schedule(args.cron)
+        return 0 if result == SCHEDULE_SKIPPED else bilan(result)
+    if args.batch:
+        results = run_daily_batch()
+        if results:
+            return 0
+        annoncer_echec(ECHEC["raison"] or "0 article sur le lot du jour")
+        return 1
+    return bilan(run_single(args.slot) if args.slot else run_single())
 
 
 if __name__ == "__main__":
     try:
-        main()
+        code = main()
     except KeyboardInterrupt:
         print("\n\nInterruption utilisateur")
+        code = 130
     except Exception as e:
         print(f"\n\nERREUR CRITIQUE: {str(e)}")
         import traceback
         traceback.print_exc()
+        noter_echec(f"erreur critique {type(e).__name__} : {e}")
+        annoncer_echec(ECHEC["raison"])
+        code = 1
+    sys.exit(code)

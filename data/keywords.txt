@@ -518,3 +518,78 @@ Encouraging independent learning in kids with printables
 How to use puzzles as rewards instead of screen time
 Parent tips for making homework time less stressful
 How to build a low cost learning toolkit at home for kids
+
+# --- Added 2026-12-04 (73 keywords): the 498 above are all used; each new one scores Jaccard < 0.30 (stricter than the robot 0.35) against the 848 published titles, the used keywords and each other ---
+picture comparison games for early finishers in second grade
+visual memory exercises for kids who forget instructions
+hidden detail puzzles for quiet time after school
+observation skills lesson plan for first grade science
+animal photo puzzles before a zoo field trip
+city and building photo puzzles for kids who love architecture
+kitchen and bedroom picture puzzles to teach household vocabulary
+street scene puzzles for teaching road safety
+word search strategies for kids who give up quickly
+missing vowel puzzles for phonics review in first grade
+cryptogram puzzles for upper elementary code breakers
+bilingual matching cards for spanish english families
+crossword clues kids can write themselves
+hangman alternatives for teaching spelling patterns
+alphabet path puzzles for letter order practice
+spelling error hunt activities for proofreading skills
+compound word activities for second grade centers
+calcudoku puzzles to practice addition facts
+range puzzles for logical thinking in fourth grade
+math puzzles for an advent calendar countdown
+hitori puzzles for strategic thinking practice
+battleship style logic puzzles on paper
+four in a row strategy tips for young kids
+pencil and paper games for restaurant waits
+coloring pages for kids waiting at the doctor office
+mindful coloring for kids after a busy school day
+coloring activities for kids learning color names
+printable sticker sheets for reward systems
+clip art for teachers making classroom labels
+kids cookbook recipes with simple measuring practice
+joke books for kids learning to read aloud
+activity book ideas for snow days
+winter break printable activity plan for families
+christmas eve quiet activities for excited kids
+new year goal setting worksheets for kids
+valentine's day puzzles for classroom parties
+spring break boredom busters with printables
+earth day printable activities for elementary classrooms
+halloween word games that are not scary
+sick day activities for kids stuck in bed
+airplane travel activity pack for kids
+hotel room activities for traveling families
+substitute teacher emergency puzzle packets
+early finisher activities for third grade classrooms
+brain break printables for classroom transitions
+summer camp printable activity ideas
+library story time activity printables
+growth mindset puzzles for kids who fear mistakes
+teaching kids to check their own work with puzzles
+activities for kids while parents work from home
+how to choose the right puzzle difficulty for your child
+how to make printable worksheets reusable with dry erase pockets
+fifth grade logic puzzles for test prep breaks
+quiet activities for kids during a new baby's nap
+activities for kids during a family move
+puzzles for kids practicing turn taking
+cooperative puzzles for siblings who argue
+printable scavenger hunt for a backyard campout
+nature journal pages for kids on hikes
+weather tracking worksheets for kindergarten science
+shape hunt activities around the house
+color mixing worksheets for young artists
+telling time puzzles for second graders
+measurement scavenger hunt for third graders
+fraction puzzles for visual learners
+even and odd number games for first grade
+handwriting warm ups before journal time
+letter formation practice with mazes
+following directions worksheets for listening skills
+world map puzzles for curious kids
+dinosaur themed puzzles for preschool learners
+bug and insect spot the difference for preschool
+transportation themed puzzles for toddlers who love trucks

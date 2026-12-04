@@ -38,7 +38,9 @@ load_dotenv(os.path.join(PROJECT_ROOT, '.env'))
 
 # ─── CONFIG ─────────────────────────────────────────────────────────
 DEEPSEEK_API_URL = "https://api.deepseek.com/v1/chat/completions"
-MODEL_CHAT = "deepseek-chat"
+# deepseek-chat est retire par DeepSeek : meme modele que l'autoblog, sans reflexion (deepseek_models.py).
+sys.path.insert(0, SCRIPT_DIR)
+from deepseek_models import payload_model  # noqa: E402
 
 # Load all DeepSeek keys for parallel processing
 DEEPSEEK_KEYS = []
@@ -183,7 +185,7 @@ def call_deepseek(system_prompt: str, user_prompt: str,
     }
 
     payload = {
-        "model": MODEL_CHAT,
+        **payload_model(thinking=False),
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt}

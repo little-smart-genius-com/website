@@ -21,6 +21,8 @@ DEEPSEEK_API_URL = "https://api.deepseek.com/v1/chat/completions"
 
 # Import strictly enforced AI detection phrases
 from prompt_templates import AI_DETECTION_PHRASES, TRANSITION_WORDS
+# deepseek-chat est retire par DeepSeek : meme modele que l'autoblog, sans reflexion.
+from deepseek_models import payload_model
 
 async def call_deepseek_rewrite(session, raw_html):
     sys_prompt = f"""You are an elite Educational Copywriter tasked with "Humanizing" an old article.
@@ -40,7 +42,7 @@ YOUR EXACT TASKS:
 9. RETURN ONLY THE HTML OUTPUT. No markdown code blocks surrounding it."""
 
     payload = {
-        "model": "deepseek-chat",
+        **payload_model(thinking=False),
         "messages": [
             {"role": "system", "content": sys_prompt},
             {"role": "user", "content": f"REWRITE THIS HTML:\n\n{raw_html}"}
