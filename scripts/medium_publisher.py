@@ -37,7 +37,7 @@ PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
 load_dotenv(os.path.join(PROJECT_ROOT, '.env'))
 
 # ─── CONFIG ─────────────────────────────────────────────────────────
-DEEPSEEK_API_URL = "https://api.deepseek.com/v1/chat/completions"
+DEEPSEEK_API_URL = "https://api.deepseek.com/chat/completions"
 # deepseek-chat est retire par DeepSeek : meme modele que l'autoblog, sans reflexion (deepseek_models.py).
 sys.path.insert(0, SCRIPT_DIR)
 from deepseek_models import payload_model  # noqa: E402

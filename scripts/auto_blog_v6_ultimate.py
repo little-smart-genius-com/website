@@ -73,7 +73,7 @@ if not DEEPSEEK_KEYS:
         for i in range(1, 8):
             DEEPSEEK_KEYS[i] = single_key
 
-DEEPSEEK_API_URL = "https://api.deepseek.com/v1/chat/completions"
+DEEPSEEK_API_URL = "https://api.deepseek.com/chat/completions"
 # Deux modes du meme modele (et non plus deux noms de modele) : DeepSeek a retire deepseek-chat et
 # deepseek-reasoner (voir deepseek_models.py). Le mode choisit le champ `thinking` de la requete.
 MODEL_REASONER = f"{DEEPSEEK_MODEL} (thinking)"

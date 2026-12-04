@@ -17,7 +17,7 @@ POSTS_DIR = os.path.join(PROJECT_ROOT, "posts")
 
 load_dotenv(os.path.join(PROJECT_ROOT, '.env'))
 ALL_DEEPSEEK_KEYS = [os.getenv(f"DEEPSEEK_API_KEY_{i}") for i in range(1, 8) if os.getenv(f"DEEPSEEK_API_KEY_{i}")]
-DEEPSEEK_API_URL = "https://api.deepseek.com/v1/chat/completions"
+DEEPSEEK_API_URL = "https://api.deepseek.com/chat/completions"
 
 # Import strictly enforced AI detection phrases
 from prompt_templates import AI_DETECTION_PHRASES, TRANSITION_WORDS
