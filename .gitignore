@@ -56,3 +56,7 @@ secrets.json
 workers/*/secrets.json
 .dev.vars
 workers/*/.dev.vars
+
+# Autotest de scripts/instagram_generator.py (__main__ : 6 images + 6 legendes a chaque passage du robot) :
+# jamais suivis ni deployes (artefact Pages de 2,86 Go > 1 Go ; purge du 2026-12-05)
+instagram/test-*-ig-*
