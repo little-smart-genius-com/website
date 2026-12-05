@@ -1,14 +1,10 @@
 # ============================================================
 # Little Smart Genius — Auto-Blog V6 Ultimate Pipeline
 # ============================================================
-# Hybrid DeepSeek model: reasoner for Architect+Validator,
-# chat for Writers/ArtDirector/Assembler
-#
-# Escalating schedule:
-#   Week 1-3:  3 articles/day (1 matin + 1 aprem + 1 soir)
-#   Week 4-6:  4 articles/day (1 matin + 2 aprem + 1 soir)
-#   Week 7-9:  5 articles/day (2 matin + 2 aprem + 1 soir)
-#   Week 10+:  6 articles/day (2 matin + 2 aprem + 2 soir)
+# 2026-12-05 (decision du PDG) : DeepSeek retire. Les articles sont ecrits par Claude dans
+# l'application de bureau (LSG\REPRISE_autoblog_claude.md, 1 par jour au plus).
+# Ce workflow ne tourne plus a heure fixe : lancement manuel seulement (construction,
+# images, maintenance, Medium sans IA).
 # ============================================================
 
 name: Daily Auto-Blog V6
@@ -19,20 +15,14 @@ on:
       action:
         description: 'Action to perform'
         required: false
-        default: 'generate-batch'
+        default: 'build-site'
         type: choice
         options:
-          - generate-batch
-          - generate-keyword
-          - generate-product
-          - generate-freebie
           - build-site
           - full-rebuild
           - fix-images
           - maintenance-scan
-          - regenerate-article
           - comprehensive-repair
-          - humanize
           - regen-all-images
           - instagram-batch
       slug:
@@ -40,21 +30,6 @@ on:
         required: false
         default: ''
         type: string
-  schedule:
-    # Matin slot 1  — always
-    - cron: '0 8 * * *'
-    # Matin slot 2  — week 7+
-    - cron: '30 9 * * *'
-    # Après-midi slot 1 — always
-    - cron: '0 14 * * *'
-    # Après-midi slot 2 — week 4+
-    - cron: '30 15 * * *'
-    # Soir slot 1 — always
-    - cron: '0 20 * * *'
-    # Soir slot 2 — week 10+
-    - cron: '30 21 * * *'
-    # FINAL HANDS-OFF TEST (Current time ~03:55 UTC) -> Trigger at 04:05 UTC
-    - cron: '5 4 * * *'
 
 permissions:
   contents: write
@@ -85,56 +60,13 @@ jobs:
       - name: Determine action
         id: action
         run: |
-          ACTION="${{ github.event.inputs.action || 'schedule' }}"
+          ACTION="${{ github.event.inputs.action || 'build-site' }}"
           SLUG="${{ github.event.inputs.slug || '' }}"
           CRON="${{ github.event.schedule || '' }}"
           echo "action=$ACTION" >> $GITHUB_OUTPUT
           echo "slug=$SLUG" >> $GITHUB_OUTPUT
           echo "cron=$CRON" >> $GITHUB_OUTPUT
           echo "Running action: $ACTION (slug: $SLUG, cron: $CRON)"
-
-      # ── GENERATE ARTICLES (V6 Ultimate) ──
-      - name: Generate articles
-        if: steps.action.outputs.action != 'build-site' && steps.action.outputs.action != 'full-rebuild' && steps.action.outputs.action != 'maintenance-scan' && steps.action.outputs.action != 'fix-images' && steps.action.outputs.action != 'regenerate-article'
-        env:
-          # DeepSeek Keys (7 keys for parallel agents)
-          DEEPSEEK_API_KEY_1: ${{ secrets.DEEPSEEK_API_KEY_1 }}
-          DEEPSEEK_API_KEY_2: ${{ secrets.DEEPSEEK_API_KEY_2 }}
-          DEEPSEEK_API_KEY_3: ${{ secrets.DEEPSEEK_API_KEY_3 }}
-          DEEPSEEK_API_KEY_4: ${{ secrets.DEEPSEEK_API_KEY_4 }}
-          DEEPSEEK_API_KEY_5: ${{ secrets.DEEPSEEK_API_KEY_5 }}
-          DEEPSEEK_API_KEY_6: ${{ secrets.DEEPSEEK_API_KEY_6 }}
-          DEEPSEEK_API_KEY_7: ${{ secrets.DEEPSEEK_API_KEY_7 }}
-          # Other
-          MAKECOM_WEBHOOK_URL: ${{ secrets.MAKECOM_WEBHOOK_URL }}
-          LAUNCH_DATE: '2026-03-10'
-          PYTHONIOENCODING: utf-8
-        run: |
-          ACTION="${{ steps.action.outputs.action }}"
-          case "$ACTION" in
-            generate-keyword)  python scripts/auto_blog_v6_ultimate.py --slot keyword ;;
-            generate-product)  python scripts/auto_blog_v6_ultimate.py --slot product ;;
-            generate-freebie)  python scripts/auto_blog_v6_ultimate.py --slot freebie ;;
-            generate-batch)    python scripts/auto_blog_v6_ultimate.py --batch ;;
-            schedule)          python scripts/auto_blog_v6_ultimate.py --schedule --cron "${{ steps.action.outputs.cron }}" ;;
-          esac
-
-      # ── REGENERATE SINGLE ARTICLE ──
-      - name: Regenerate single article
-        if: steps.action.outputs.action == 'regenerate-article' && steps.action.outputs.slug != ''
-        env:
-          DEEPSEEK_API_KEY_1: ${{ secrets.DEEPSEEK_API_KEY_1 }}
-          DEEPSEEK_API_KEY_2: ${{ secrets.DEEPSEEK_API_KEY_2 }}
-          DEEPSEEK_API_KEY_3: ${{ secrets.DEEPSEEK_API_KEY_3 }}
-          DEEPSEEK_API_KEY_4: ${{ secrets.DEEPSEEK_API_KEY_4 }}
-          DEEPSEEK_API_KEY_5: ${{ secrets.DEEPSEEK_API_KEY_5 }}
-          DEEPSEEK_API_KEY_6: ${{ secrets.DEEPSEEK_API_KEY_6 }}
-          DEEPSEEK_API_KEY_7: ${{ secrets.DEEPSEEK_API_KEY_7 }}
-          MAKECOM_WEBHOOK_URL: ${{ secrets.MAKECOM_WEBHOOK_URL }}
-          LAUNCH_DATE: '2026-03-10'
-          PYTHONIOENCODING: utf-8
-          SLUG: ${{ steps.action.outputs.slug }}
-        run: python scripts/auto_blog_v6_ultimate.py --regenerate "$SLUG"
 
       # ── FIX IMAGES ──
       - name: Fix missing images
@@ -198,23 +130,12 @@ jobs:
           PYTHONIOENCODING: utf-8
         run: python scripts/_inject_search.py
 
-      # ── MEDIUM SYNDICATION ──
-      - name: Publish to Medium (Summarizer & RSS)
+      # ── MEDIUM (pages et flux RSS pour Zapier, sans IA) ──
+      - name: Build Medium pages (RSS)
         if: steps.action.outputs.action != 'maintenance-scan' && steps.action.outputs.action != 'comprehensive-repair'
         env:
-          DEEPSEEK_API_KEY_1: ${{ secrets.DEEPSEEK_API_KEY_1 }}
-          DEEPSEEK_API_KEY_2: ${{ secrets.DEEPSEEK_API_KEY_2 }}
-          DEEPSEEK_API_KEY_3: ${{ secrets.DEEPSEEK_API_KEY_3 }}
-          DEEPSEEK_API_KEY_4: ${{ secrets.DEEPSEEK_API_KEY_4 }}
-          DEEPSEEK_API_KEY_5: ${{ secrets.DEEPSEEK_API_KEY_5 }}
-          DEEPSEEK_API_KEY_6: ${{ secrets.DEEPSEEK_API_KEY_6 }}
-          DEEPSEEK_API_KEY_7: ${{ secrets.DEEPSEEK_API_KEY_7 }}
           PYTHONIOENCODING: utf-8
-        run: |
-          echo "Generating new Medium abstracts via DeepSeek API..."
-          python scripts/medium_publisher.py
-          echo "Building Medium HTML pages and generating RSS payload for Zapier..."
-          python scripts/build_medium_pages.py
+        run: python scripts/build_medium_pages.py
 
       # ── COMPREHENSIVE REPAIR ──
       - name: Comprehensive SEO repair
@@ -222,13 +143,6 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
         run: python scripts/comprehensive_repair.py
-
-      # ── HUMANIZE ──
-      - name: Humanize articles (remove AI phrases)
-        if: steps.action.outputs.action == 'humanize'
-        env:
-          PYTHONIOENCODING: utf-8
-        run: python scripts/humanize_existing_posts.py
 
       # ── REGEN ALL IMAGES ──
       - name: Regenerate all article images

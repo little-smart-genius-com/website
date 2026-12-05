@@ -2,15 +2,15 @@
 """
 MAINTENANCE.PY — Little Smart Genius Blog Maintenance Tool
 ===========================================================
-Scans posts/archive/ for stale articles, optionally refreshes them via
-DeepSeek, and cleans old archived JSON files.
+Scans posts/archive/ for stale articles, optionally lists refresh
+candidates (refresh_queue.json, no AI call), and cleans old archived JSON files.
 
 Usage:
     python maintenance.py --scan                # Show stale articles (> 6 months)
     python maintenance.py --scan --days 90      # Show articles older than 90 days
     python maintenance.py --clean-archive 30    # Delete archived JSON > 30 days old
     python maintenance.py --clean-archive 30 --dry-run   # Preview deletions
-    python maintenance.py --refresh --limit 3   # Refresh top-3 oldest articles via API
+    python maintenance.py --refresh --limit 3   # List the top-3 oldest articles (refresh queue)
     python maintenance.py --refresh --dry-run   # Preview refresh candidates
     python maintenance.py --stats               # Show archive/article statistics
 """

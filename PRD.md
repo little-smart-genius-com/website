@@ -73,12 +73,12 @@
 ## 6. Non-Functional Requirements
 
 * **Performance Budget**: Initial load parameters for the landing `/index.html` must pass 95+ Mobile Lighthouse scoring.
-* **Security & Secrets**: Strictly 0 API keys parameterizing GitHub, DeepSeek, GoogleAnalytics, MailerLite, or Webhooks can exist inside the `scripts/` or `src/` UI files. All execution bounds remain on local ENV or Cloudflare.
+* **Security & Secrets**: Strictly 0 API keys parameterizing GitHub, GoogleAnalytics, MailerLite, or Webhooks can exist inside the `scripts/` or `src/` UI files. All execution bounds remain on local ENV or Cloudflare.
 * **Cross-Browser Compatibility**: Core JavaScript interactions (`exit-intent.js`, `blog-search.js`) map down fully to ES6 standards conforming for Chrome, Safari, and Firefox.
 * **Localization**: The platform strictly defaults to English (US) parameterization.
 
 ## 7. Open Questions (For QA / TestSprite Implementations)
 
-1. **Mocking External APIs**: Specifically for integration tests, should we implement a fast, native Mocking schema for DeepSeek / GitHub to decouple TestSprite workflow runs from exhausting paid remote credits or repository quotas?
+1. **Mocking External APIs**: Specifically for integration tests, should we implement a fast, native Mocking schema for GitHub to decouple TestSprite workflow runs from exhausting paid remote credits or repository quotas?
 2. **Worker Execution Frameworks**: Which proxy or emulation (e.g., Miniflare / Wrangler dev) will TestSprite attach over to execute E2E testing against Cloudflare backend routes securely locally before CI environments?
 3. **Database Generation Tests:** Specifically regarding file generation verification, should the end to end tests generate temporary `.json` payloads and trigger pipeline tests, ensuring it asserts removal hooks correctly?
