@@ -180,7 +180,8 @@ KNOWN = FREE | frozenset(HEADINGS) | frozenset(
 # Enveloppes toujours transparentes (build retire html/body ; article/main englobent l'article entier dans le corpus)
 WRAPPERS = frozenset("html body main article".split())
 WRAPPER_DIV = re.compile(r'<div style="margin: 2\.5rem 0;">', re.I)  # cadre d'image pose par build (redistribute_images)
-SPACER_DIV = re.compile(r'<div style="height: [\d.]+rem;"></div>$', re.I)  # espaceur pose par build (improve_text_spacing)
+# espaceurs de build : improve_text_spacing, et cadre d'image vide (image retiree par _dedup_inline_images)
+SPACER_DIV = re.compile(r'<div style="(?:height: [\d.]+rem;|margin: 2\.5rem 0;)"></div>$', re.I)
 INJECTED_LINK = re.compile(r'<a href="[^"]*" class="internal-link" style="color: #C2410C; text-decoration: underline; font-weight: 600;">')
 
 
