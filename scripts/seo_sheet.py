@@ -183,9 +183,18 @@ def verdict(avant: dict, apres: dict) -> dict:
     floor = max(MIN_WORDS, MIN_SHARE * avant["mots"])
     if apres["mots"] < floor:
         reasons.append(f"mots {apres['mots']} < {floor:.0f} (400 et 60 % de {avant['mots']})")
-    to_fix = [f"{n} ({c.get('valeur', c.get('h2') or c.get('h1') or '')})" for n, c in apres["controles"].items()
-              if c["fige"] and c["statut"] == "rouge"]
+    to_fix = [f"{n} ({_detail(c)})" for n, c in apres["controles"].items() if c["fige"] and c["statut"] == "rouge"]
     return {"vert": not reasons, "raisons": reasons, "a_corriger_seo": to_fix}
+
+
+def _detail(c: dict) -> str:
+    """Longueur, H1, ou part des mots du mot-cle presents (et H2 le plus proche)."""
+    if "valeur" in c:
+        return str(c["valeur"])
+    parts = [c.get("h2") or c.get("h1") or ""]
+    if c.get("part_mots") is not None:
+        parts.append(f"{c['part_mots']:.0%} des mots du mot-cle")
+    return " ; ".join(p for p in parts if p)
 
 
 def line(s: dict) -> str:

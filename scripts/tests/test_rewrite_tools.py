@@ -152,7 +152,7 @@ def test_standalone_image_moved_to_another_section_is_s_images():
 
 def test_bad_chars_flags_bidi_control_and_replacement():
     assert rc.bad_chars("plain text\nwith tab\t") == []
-    found = {b["car"] for b in rc.bad_chars("a‮b⁦c‏d�e\x07f\r\n")}
+    found = {b["car"] for b in rc.bad_chars("a\u202eb\u2066c\u200fd\ufffde\x07f\r\n")}
     assert found == {"bidi U+202E", "bidi U+2066", "bidi U+200F", "U+FFFD", "controle U+0007", "controle U+000D"}
 
 
@@ -217,7 +217,7 @@ def test_gate_ok_on_a_faithful_rewrite(site, tmp_path):
     (body(h2a="<h2>Paper Plate Crafts: Start Here</h2>"), "S_TITRES"),                          # titre H2 modifie
     (body(fig2_section=1), "S_BLOCS"),                                                          # figure deplacee de section
     (body(cta=None), "S_BLOCS"),                                                                # encadre CTA supprime
-    (rewritten().replace("cheap, fast", "cheap,‮ fast"), "CARS"),                          # caractere bidi
+    (rewritten().replace("cheap, fast", "cheap,\u202e fast"), "CARS"),                          # caractere bidi
     (rewritten().replace("Next, talk", "It's important to note that you should delve. Next, talk"), "C4"),
     (rewritten().replace("\n\n", ""), "S_LIGNES"),                                            # corps colle sur une ligne
 ])
