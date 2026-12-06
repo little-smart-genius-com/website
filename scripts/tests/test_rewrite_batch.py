@@ -73,6 +73,7 @@ def test_finish_injects_green_articles_and_holds_the_rest(tmp_path, monkeypatch,
     make_slug_dir(work, "refused", "<p>y</p>", "OK")
     make_slug_dir(work, "failed", "<p>z</p>", "ECHEC", ["C9"])
     make_slug_dir(work, "missing")
+    (work / "missing" / "attente.txt").write_text("source cassee\n", encoding="utf-8")
     (work / "liste.tsv").write_text("# entete\nok-one\tr\t1\t1\t\nrefused\tr\t1\t1\t\nfailed\tr\t1\t1\t\nmissing\tr\t1\t1\t\n",
                                     encoding="utf-8")
     calls = []
@@ -93,6 +94,7 @@ def test_finish_injects_green_articles_and_holds_the_rest(tmp_path, monkeypatch,
     assert (work / "injectes.txt").read_text(encoding="utf-8").split() == ["ok-one"]
     assert sorted(p.name for p in hold.iterdir()) == ["failed", "missing", "refused"]
     assert (hold / "failed" / "raison.txt").read_text(encoding="utf-8") == "ECHEC : C9\n"
+    assert (hold / "missing" / "raison.txt").read_text(encoding="utf-8") == "ABSENT : apres.html absent ; source cassee\n"
     assert (hold / "refused" / "raison.txt").read_text(encoding="utf-8").startswith("ECHEC : injection refusee")
     assert sorted(p.name for p in (hold / "failed").iterdir()) == ["apres.html", "portail.json", "raison.txt", "source.json"]
     assert calls[-1] == ["scripts/rewrite_derived.py", "--slugs", str(work / "injectes.txt"), "--apply"]

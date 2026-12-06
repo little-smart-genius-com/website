@@ -11,7 +11,7 @@ Usage (depuis la racine du site ; WORK = dossier de travail du lot, hors depot) 
         une ligne par article : OK (portail.json OK pour le apres.html exact), ECHEC <codes>, ABSENT
   python scripts/rewrite_batch.py finir --liste LISTE.tsv --work WORK [--apply]
         OK -> rewrite_inject.py --apply ; ECHEC ou ABSENT -> data/rewrite_hold/<slug>/ (apres.html, portail.json,
-        source.json, raison.txt) ; puis rewrite_derived.py --apply sur les articles injectes (WORK/injectes.txt)
+        source.json, raison.txt avec le motif de WORK/<slug>/attente.txt s'il existe) ; puis rewrite_derived.py --apply sur les articles injectes (WORK/injectes.txt)
 Sorties courtes : une ligne par article et une ligne de totaux ; code 1 si une etape echoue.
 """
 
@@ -138,6 +138,8 @@ def finir(args) -> int:
                 print(f"INJECTE {slug}" if args.apply else f"A INJECTER {slug}")
                 continue
         held.append(slug)
+        if (d / "attente.txt").is_file():  # motif d'une mise en attente decidee avant tout redacteur
+            why = f"{why} ; {(d / 'attente.txt').read_text(encoding='utf-8').strip()}"
         if args.apply:
             dest = HOLD / slug
             dest.mkdir(parents=True, exist_ok=True)
