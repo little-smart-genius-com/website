@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T18:36:03.515883",
+  "generated_at": "2026-12-06T18:59:23.124243",
   "total_articles": 848,
   "articles": [
     {
@@ -1079,7 +1079,7 @@
         "activities kids",
         "visual discrimination kids"
       ],
-      "word_count": 2030,
+      "word_count": 2018,
       "slot": "product"
     },
     {
@@ -1952,7 +1952,7 @@
       "author_name": "Little Smart Genius",
       "excerpt": "Download free printable logic challenge book for kids 6-10! Multi-sensory puzzles boost reasoning, memory & focus. Perfect for homeschool or classroom.",
       "image": "https://placehold.co/1200x675/F48C06/FFFFFF/png?text=Smart+Genius",
-      "reading_time": 25,
+      "reading_time": 24,
       "url": "articles/free-logic-challenge-for-kids-6-10-multi-sensory-puzzles.html",
       "keywords": [
         "logic challenge book",
@@ -1966,7 +1966,7 @@
         "printable logic",
         "kids ages"
       ],
-      "word_count": 5120,
+      "word_count": 4834,
       "slot": "keyword"
     },
     {
@@ -2411,7 +2411,7 @@
       "author_name": "Little Smart Genius",
       "excerpt": "Thanksgiving word search puzzles boost vocabulary & spelling! Get home & classroom tips plus our top worksheet. Download now!",
       "image": "https://placehold.co/1200x675/F48C06/FFFFFF/png?text=Smart+Genius",
-      "reading_time": 14,
+      "reading_time": 13,
       "url": "articles/how-thanksgiving-word-search-builds-kids-reading-confidence.html",
       "keywords": [
         "thanksgiving word search",
@@ -2425,7 +2425,7 @@
         "search activities build",
         "kids little smart"
       ],
-      "word_count": 2842,
+      "word_count": 2786,
       "slot": "product"
     },
     {
@@ -2479,7 +2479,7 @@
         "kids love",
         "older feels"
       ],
-      "word_count": 1430,
+      "word_count": 1400,
       "slot": "freebie"
     },
     {
@@ -3032,7 +3032,7 @@
       "author_name": "Little Smart Genius",
       "excerpt": "Boost vocabulary and focus with portable word search worksheets for car rides, restaurants, and waiting rooms. Get your top pick now!",
       "image": "https://placehold.co/1200x675/F48C06/FFFFFF/png?text=Smart+Genius",
-      "reading_time": 12,
+      "reading_time": 11,
       "url": "articles/how-word-search-worksheets-boost-reading-skills-on-the-go.html",
       "keywords": [
         "word search",
@@ -3046,7 +3046,7 @@
         "worksheet activities",
         "activities kids"
       ],
-      "word_count": 2447,
+      "word_count": 2373,
       "slot": "product"
     },
     {
@@ -4827,7 +4827,7 @@
         "foods nutrition",
         "little smart genius"
       ],
-      "word_count": 2798,
+      "word_count": 2785,
       "slot": "keyword"
     },
     {
@@ -4894,7 +4894,7 @@
       "author_name": "Little Smart Genius",
       "excerpt": "Discover the best fine motor centers for preschool classroom printable. Boost skills with worksheets, activities & downloadable PDFs. Start today!",
       "image": "images/fine-motor-centers-for-preschool-classroom-printable-ultimate-guide-cover-1783410860.webp",
-      "reading_time": 10,
+      "reading_time": 9,
       "url": "articles/printable-ultimate-guide-to-fine-motor-centers-for-preschool.html",
       "keywords": [
         "fine motor",
@@ -4908,7 +4908,7 @@
         "preschool classroom",
         "classroom printable"
       ],
-      "word_count": 2144,
+      "word_count": 1945,
       "slot": "keyword"
     },
     {
@@ -4948,7 +4948,7 @@
       "author_name": "Little Smart Genius",
       "excerpt": "Discover how dot to dot worksheets for kids build visual tracking skills. Includes adaptations for ADHD, dyslexia, and autism. Free sample inside.",
       "image": "images/dot-to-dot-worksheets-for-kids-to-build-visual-tracking-essential-guide-cover-1783360757.webp",
-      "reading_time": 8,
+      "reading_time": 7,
       "url": "articles/dot-to-dot-worksheets-for-kids-visual-tracking-guide.html",
       "keywords": [
         "dot dot worksheets",
@@ -4962,7 +4962,7 @@
         "build visual tracking",
         "little smart genius"
       ],
-      "word_count": 1684,
+      "word_count": 1532,
       "slot": "keyword"
     },
     {
@@ -5313,7 +5313,7 @@
         "exactly calcudoku",
         "paper around"
       ],
-      "word_count": 1783,
+      "word_count": 1708,
       "slot": "freebie"
     },
     {
@@ -6065,7 +6065,7 @@
         "numbers worksheets summer",
         "summer activities tracing"
       ],
-      "word_count": 2660,
+      "word_count": 2645,
       "slot": "keyword"
     },
     {
@@ -6119,7 +6119,7 @@
         "little smart",
         "smart genius"
       ],
-      "word_count": 2118,
+      "word_count": 2093,
       "slot": "keyword"
     },
     {
@@ -6578,7 +6578,7 @@
         "worksheets kids",
         "little smart genius"
       ],
-      "word_count": 2754,
+      "word_count": 2670,
       "slot": "keyword"
     },
     {
@@ -7050,7 +7050,7 @@
       "author_name": "Little Smart Genius",
       "excerpt": "Discover how visual perception worksheets with simple shapes boost cognitive skills, fine motor control, and learning readiness in kids aged 4-12.",
       "image": "images/visual-perception-worksheets-for-kids-with-simple-shapes-a-parents-guide-cover-1781951932.webp",
-      "reading_time": 14,
+      "reading_time": 13,
       "url": "articles/visual-perception-worksheets-for-kids-simple-shapes.html",
       "keywords": [
         "visual perception",
@@ -7064,7 +7064,7 @@
         "kids simple",
         "little smart genius"
       ],
-      "word_count": 2827,
+      "word_count": 2745,
       "slot": "keyword"
     },
     {
@@ -10541,7 +10541,7 @@
         "little smart genius",
         "fun word"
       ],
-      "word_count": 1729,
+      "word_count": 1618,
       "slot": "keyword"
     },
     {
@@ -10730,7 +10730,7 @@
         "difference photorealistic",
         "photorealistic activities"
       ],
-      "word_count": 2361,
+      "word_count": 2276,
       "slot": "product"
     },
     {
@@ -11148,7 +11148,7 @@
       "author_name": "Little Smart Genius",
       "excerpt": "Boost your child's reasoning skills with critical thinking riddles pdf with answers. Perfect for summer fun. Download logic puzzles ages 4-12 now.",
       "image": "images/critical-thinking-riddles-for-kids-with-answers-pdf-best-summer-brain-teasers-cover-1779955842.webp",
-      "reading_time": 15,
+      "reading_time": 14,
       "url": "articles/critical-thinking-riddles-for-kids-pdf-summer-brain-teasers.html",
       "keywords": [
         "critical thinking riddles",
@@ -11162,7 +11162,7 @@
         "answers pdf",
         "little smart genius"
       ],
-      "word_count": 3131,
+      "word_count": 2900,
       "slot": "keyword"
     },
     {
@@ -11337,7 +11337,7 @@
       "author_name": "Little Smart Genius",
       "excerpt": "Boost fine motor skills & creativity with fairy tale coloring pages! Track your child's growth in 4-6 weeks. Download now!",
       "image": "images/fairy-tale-coloring-pages-for-kids-with-simple-lines-top-5-progress-tracking-ben-cover-1779869485.webp",
-      "reading_time": 11,
+      "reading_time": 10,
       "url": "articles/fairy-tale-coloring-pages-top-5-progress-tracking-benefits.html",
       "keywords": [
         "fairy tale coloring",
@@ -11351,7 +11351,7 @@
         "simple lines",
         "pages kids"
       ],
-      "word_count": 2228,
+      "word_count": 2188,
       "slot": "keyword"
     },
     {
@@ -11729,7 +11729,7 @@
         "found kids",
         "kids who"
       ],
-      "word_count": 1537,
+      "word_count": 1519,
       "slot": "freebie"
     },
     {
@@ -12323,7 +12323,7 @@
         "smart genius best",
         "skills little smart"
       ],
-      "word_count": 1552,
+      "word_count": 1545,
       "slot": "keyword"
     },
     {
@@ -13133,7 +13133,7 @@
         "practice safe",
         "little smart genius"
       ],
-      "word_count": 2089,
+      "word_count": 2077,
       "slot": "keyword"
     },
     {
@@ -13712,7 +13712,7 @@
       "author_name": "Little Smart Genius",
       "excerpt": "Discover number line activities for kids learning addition and subtraction. Boost cognitive skills with hands-on games for ages 4-12. Start playing today!",
       "image": "images/number-line-activities-for-kids-learning-addition-and-subtraction-7-fun-games-cover-1778712342.webp",
-      "reading_time": 15,
+      "reading_time": 14,
       "url": "articles/number-line-activities-7-fun-addition-subtraction-games.html",
       "keywords": [
         "number line",
@@ -13726,7 +13726,7 @@
         "activities kids",
         "kids learning"
       ],
-      "word_count": 3189,
+      "word_count": 2963,
       "slot": "keyword"
     },
     {
@@ -14266,7 +14266,7 @@
         "hitori puzzles",
         "ten minutes"
       ],
-      "word_count": 1553,
+      "word_count": 1552,
       "slot": "freebie"
     },
     {
@@ -14387,7 +14387,7 @@
       "author_name": "Little Smart Genius",
       "excerpt": "Spot the Difference puzzles measure and celebrate your child's observation growth over 6 weeks. Free download with milestones for ages 4-12.",
       "image": "images/track-your-childs-progress-with-spot-the-difference-a-6-week-milestone-guide-cover-1778360138.webp",
-      "reading_time": 12,
+      "reading_time": 11,
       "url": "articles/spot-the-difference-a-6-week-milestone-guide.html",
       "keywords": [
         "spot difference",
@@ -14401,7 +14401,7 @@
         "happens clockwork",
         "week progress"
       ],
-      "word_count": 2452,
+      "word_count": 2213,
       "slot": "freebie"
     },
     {
@@ -14860,7 +14860,7 @@
         "screen time place",
         "worksheets premium resources"
       ],
-      "word_count": 1674,
+      "word_count": 1665,
       "slot": "keyword"
     },
     {
@@ -15130,7 +15130,7 @@
         "little smart genius",
         "difference photorealistic"
       ],
-      "word_count": 1723,
+      "word_count": 1672,
       "slot": "product"
     },
     {
@@ -15508,7 +15508,7 @@
         "worksheets premium resources",
         "fine motor"
       ],
-      "word_count": 3288,
+      "word_count": 3279,
       "slot": "keyword"
     },
     {
@@ -16209,7 +16209,7 @@
         "visual discrimination foundation",
         "little smart"
       ],
-      "word_count": 2662,
+      "word_count": 2653,
       "slot": "product"
     },
     {
@@ -16236,7 +16236,7 @@
         "pages year",
         "year olds"
       ],
-      "word_count": 3489,
+      "word_count": 3446,
       "slot": "product"
     },
     {
@@ -16479,7 +16479,7 @@
         "spelling vocabulary",
         "kitchen table"
       ],
-      "word_count": 883,
+      "word_count": 864,
       "slot": "freebie"
     },
     {
@@ -16991,7 +16991,7 @@
         "responsibility printable",
         "little smart genius"
       ],
-      "word_count": 3327,
+      "word_count": 3239,
       "slot": "keyword"
     },
     {

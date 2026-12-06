@@ -307,6 +307,8 @@ def main(argv: list[str]) -> int:
     mode.add_argument("--apply", action="store_true")
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--roundtrip", action="store_true")
+    ap.add_argument("--sans-medium", action="store_true",
+                    help="index et cartes seulement (corps repare sans reecriture : le resume Medium ne change pas)")
     args = ap.parse_args(argv)
     slugs = read_slugs(args.slugs)
     if args.roundtrip:
@@ -350,7 +352,7 @@ def main(argv: list[str]) -> int:
     feed_raw = read_tracked(FEED)
     feed = lf(feed_raw.decode("utf-8"))
     n_md = 0
-    for s in slugs:
+    for s in [] if args.sans_medium else slugs:
         old_md = lf(read_tracked(f"outputs/medium/{s}.md").decode("utf-8"))
         md = new_abstract(old_md, posts[s]["content"])
         page, item = render(mod, s, md)
