@@ -58,7 +58,7 @@ def test_too_short_is_refused_as_c0():
         ("It's important to note that crafts matter. In today's fast-paced world you should delve into them.", "C4"),
         ("In my classroom I tested this with my students for years and it always worked well.", "C6"),
         ("As a teacher with 27 years of experience I can promise this works for every child.", "C6"),
-        ("Our guide was reviewed by Dr. Smith and every tip is Fact-Checked by experts agree panels.", "C6"),
+        ("Our guide was reviewed by Dr. Smith and every tip is fact-checked by experts agree panels.", "C6"),
         ("Fact-checked tips: research proves that this is scientifically proven and guaranteed.", "C7"),
         ("A full 85% of children love this craft and 40% finish it in one sitting.", "C7"),
         ("Plates made of paper � are cheap and easy to find in every store near you today.", "C8"),
