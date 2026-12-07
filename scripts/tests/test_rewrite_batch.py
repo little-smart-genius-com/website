@@ -44,6 +44,11 @@ def test_selection_is_frozen_sorted_and_filtered(tmp_path, monkeypatch):
     assert rows[0] == {"slug": "two-links", "palier": "reecriture", "mots": "100", "liens_tpt": "2", "date": "2026-01-01"}
     args.n = 10  # moins de candidats que demandes : code 1
     assert rb.selection(args) == 1 and len(rb.read_list(out)) == 3
+    (tmp_path / "excl2.txt").write_text("two-links\n", encoding="utf-8")
+    argv = ["selection", "--inventaire", str(tmp_path / "inv.json"), "--n", "2", "--sortie", str(out),
+            "--exclure", str(tmp_path / "excl.txt"), "--exclure", str(tmp_path / "excl2.txt")]
+    assert rb.main(argv) == 0  # deux --exclure s'ajoutent : le second ne remplace pas le premier
+    assert [r["slug"] for r in rb.read_list(out)] == ["one-new", "one-old"]
 
 
 def make_slug_dir(work, slug, apres=None, verdict=None, codes=(), stale=False):

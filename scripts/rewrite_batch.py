@@ -164,7 +164,7 @@ def main(argv: list[str]) -> int:
     s.add_argument("--inventaire", required=True)
     s.add_argument("--n", type=int, default=50)
     s.add_argument("--sortie", required=True)
-    s.add_argument("--exclure", nargs="*")
+    s.add_argument("--exclure", nargs="+", action="extend")  # plusieurs --exclure s'ajoutent
     p = sub.add_parser("preparer")
     p.add_argument("--liste", required=True)
     p.add_argument("--work", required=True)
