@@ -1,8 +1,12 @@
 /**
- * BLOG SEARCH & FILTER ENGINE — V4.0
+ * BLOG SEARCH & FILTER ENGINE — V4.1
  * Client-side search, category filters, sort, and IntersectionObserver infinite scroll.
- * Loads search_index.json once, then filters/sorts/renders in-memory.
- * 
+ * Loads /search_index.json once, on demand (first interaction with the toolbar),
+ * then filters/sorts/renders in-memory.
+ * SEO A3 (2026-12-07): the index is no longer embedded in the 194 blog pages
+ * (842 KB each); the fallback path is absolute (/blog/search_index.json was a 404);
+ * server-rendered category options are kept and only completed from the index.
+ *
  * Behaviour:
  * - Default: static pagination (server-rendered cards visible)
  * - User types in search / picks category / changes sort → dynamic mode:
@@ -15,7 +19,7 @@
 
     // ─── CONFIG ────────────────────────────────────────
     const BATCH_SIZE = 12;
-    const INDEX_URL = 'search_index.json';
+    const INDEX_URL = '/search_index.json';
 
     // ─── STATE ─────────────────────────────────────────
     let allArticles = [];
@@ -125,14 +129,19 @@
         allArticles.forEach(a => {
             if (a.category) cats.add(a.category);
         });
+        if (!cats.size) return;
 
-        // Clear existing options except the first one ("All Categories")
-        while (categorySelect.options.length > 1) {
-            categorySelect.remove(1);
+        // Keep the server-rendered options (and the current selection): drop only the
+        // options without any article, then add the missing categories.
+        for (let i = categorySelect.options.length - 1; i >= 1; i--) {
+            const opt = categorySelect.options[i];
+            if (!cats.has(opt.value) && opt.value !== categorySelect.value) categorySelect.remove(i);
         }
+        const present = new Set([...categorySelect.options].map(o => o.value));
 
         const sorted = [...cats].sort();
         sorted.forEach(cat => {
+            if (present.has(cat)) return;
             const opt = document.createElement('option');
             opt.value = cat;
             opt.textContent = cat;
@@ -140,8 +149,19 @@
         });
     }
 
+    // Index loaded once, on demand (first interaction with the toolbar)
+    let indexPromise = null;
+    function ensureIndex() {
+        if (!indexPromise) indexPromise = loadIndex();
+        return indexPromise;
+    }
+
     // ─── FILTER / SORT ─────────────────────────────────
     function applyFilters() {
+        ensureIndex().then(runFilters);
+    }
+
+    function runFilters() {
         const query = searchInput.value.trim().toLowerCase();
         const category = categorySelect.value;
         const sortBy = sortSelect.value;
@@ -348,6 +368,12 @@
     }
 
     // ─── INIT ──────────────────────────────────────────
-    loadIndex();
+    // Embedded index (legacy pages): use it at once. Otherwise fetch it on the first
+    // interaction with the toolbar, so the blog pages stay light.
+    if (window.__SEARCH_INDEX__) ensureIndex();
+    const zone = toolbar || searchInput.parentElement || searchInput;
+    ['focusin', 'pointerdown', 'touchstart'].forEach(ev => {
+        zone.addEventListener(ev, ensureIndex, { once: true, passive: true });
+    });
 
 })();

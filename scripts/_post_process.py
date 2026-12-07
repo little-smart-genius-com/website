@@ -213,6 +213,7 @@ def generate_related_articles_html(related: List[Dict]) -> str:
                             alt="{esc(article.get('title', ''))}"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             loading="lazy"
+                            width="600" height="338"
                         >
                     </div>
                     <div class="p-4">

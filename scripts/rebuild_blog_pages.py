@@ -202,32 +202,43 @@ def rebuild_blog_pages():
     # We want EVERYTHING from </main> onwards, but we need to remove the existing <div class="dark:border-slate-700"... > footer
     footer_match = re.search(r'(</main>.*?)(<div class="dark:border-slate-700".*?)(<script src="exit-intent\.js"></script>|\s*</body>)', template, re.DOTALL)
     
-    search_inline = "" # Initialize search_inline
     if footer_match:
         # body_after is everything between </main> and the footer
         body_after = footer_match.group(1)
-        search_match = re.search(r'(<script>window\.__SEARCH_INDEX__.*?</script>)', body_after, re.DOTALL)
-        if search_match:
-            search_inline = search_match.group(1)
-            body_after = body_after.replace(search_inline, '')
     else:
         # Fallback if the footer regex fails
         footer_fallback = re.search(r'(</main>.*)</html>', template, re.DOTALL)
         body_after = footer_fallback.group(1) if footer_fallback else '</main>'
-        
+
+    # SEO A3 (2026-12-07): the search index is no longer embedded in the blog pages
+    # (842 KB per page, 194 pages); blog-search.js fetches /search_index.json on demand.
+    body_after = re.sub(r'<script>window\.__SEARCH_INDEX__=.*?</script>', '', body_after, flags=re.DOTALL)
+    search_inline = ""
+
     # Clean up recursive junk
     body_after = re.sub(r'</?(body|html)>', '', body_after, flags=re.IGNORECASE)
-    body_after = re.sub(r'<script src="[^"]*(exit-intent|blog-search)\.js"[^>]*></script>', '', body_after, flags=re.IGNORECASE)
+    body_after = re.sub(r'<script src="[^"]*(exit-intent|blog-search)\.js(\?[^"]*)?"[^>]*></script>', '', body_after, flags=re.IGNORECASE)
     body_after = body_after.replace('<!-- SOCIAL MEDIA & FOOTER -->', '')
 
-    
-    # Build search index inline data
-    search_index_path = os.path.join(PROJECT_ROOT, "search_index.json")
-    if os.path.exists(search_index_path):
-        with open(search_index_path, "r", encoding="utf-8") as f:
-            search_data = json.load(f)
-        search_inline = f'    <script>window.__SEARCH_INDEX__={json.dumps(search_data, ensure_ascii=False)};</script>\n'
-    
+    # SEO A3: category options rendered on the server (all categories of articles.json),
+    # so the filter works before the index is loaded and on the category pages.
+    categories = sorted({a.get("category", "") for a in articles if a.get("category")})
+
+    def _category_options(m):
+        indent = re.search(r'\n([ \t]*)<option', m.group(2))
+        indent = indent.group(1) if indent else "                    "
+        options = [f'{indent}<option value="">All Categories</option>']
+        options += [f'{indent}<option value="{esc(c)}">{esc(c)}</option>' for c in categories]
+        closing = re.search(r'\n([ \t]*)$', m.group(2))
+        return m.group(1) + "\n" + "\n".join(options) + "\n" + (closing.group(1) if closing else "") + m.group(3)
+
+    body_before = re.sub(r'(<select\b[^>]*\bid="blog-category-select"[^>]*>)(.*?)(</select>)',
+                         _category_options, body_before, count=1, flags=re.DOTALL)
+
+    # SEO A9 (2026-12-07): explicit size on the header logo (displayed at 45x45 by .logo-img)
+    body_before = re.sub(r'<img\b(?![^>]*\swidth=)([^>]*\bclass="logo-img"[^>]*?)(\s*/?>)',
+                         r'<img\1 width="45" height="45"\2', body_before, flags=re.DOTALL)
+
     # Generate each page (Main Blog)
     def create_pages(articles_list, base_name, category_title=None):
         cat_total_pages = max(1, math.ceil(len(articles_list) / ARTICLES_PER_PAGE))
@@ -379,7 +390,7 @@ def rebuild_blog_pages():
         }});
     </script>
 """
-            full_html += '    <script src="/blog-search.js" defer></script>\n' + script_add
+            full_html += '    <script src="/blog-search.js?v=2" defer></script>\n' + script_add
             
             # ADD STANDARD FOOTER
             full_html += """    <!-- SOCIAL MEDIA & FOOTER -->

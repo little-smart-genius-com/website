@@ -1,48 +1,34 @@
-"""Inject search_index.json data inline into all blog HTML pages."""
-import os
-import json
+"""Blog pages: make sure the search index is NOT embedded inline (SEO A3, 2026-12-07).
+
+Before: this step ("Inject search index" of autoblog.yml) copied search_index.json (~900 KB) into every
+blog listing page as window.__SEARCH_INDEX__ (194 pages of ~842 KB each). blog-search.js now fetches
+/search_index.json on demand (first interaction with the search toolbar), so this step only removes a
+leftover inline index from blog/*.html (and the legacy blog.html / blog-N.html at the root, if any).
+Files are rewritten only when they change; bytes and line endings are otherwise kept.
+"""
 import glob
+import os
 import re
 
 # Resolve project root (parent of scripts/)
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
 
-# Load search index
-search_index_path = os.path.join(PROJECT_ROOT, 'search_index.json')
-with open(search_index_path, 'r', encoding='utf-8') as f:
-    index = json.load(f)
+INLINE = re.compile(rb'[ \t]*<script>window\.__SEARCH_INDEX__=.*?;</script>[ \t]*\r?\n?', re.DOTALL)
 
-# Create the inline script tag
-inline_data = json.dumps(index, ensure_ascii=False)
-script_tag = '<script>window.__SEARCH_INDEX__=' + inline_data + ';</script>\n    <script src="blog-search.js" defer></script>'
-
-# Process all blog pages
-old_tag = '<script src="blog-search.js" defer></script>'
-
-blog_files = [os.path.join(PROJECT_ROOT, 'blog.html')] + sorted(glob.glob(os.path.join(PROJECT_ROOT, 'blog-[0-9]*.html')))
+blog_files = sorted(glob.glob(os.path.join(PROJECT_ROOT, 'blog', '*.html')))
+blog_files += [os.path.join(PROJECT_ROOT, 'blog.html')] + sorted(glob.glob(os.path.join(PROJECT_ROOT, 'blog-[0-9]*.html')))
+cleaned = 0
 for blog_file in blog_files:
     if not os.path.exists(blog_file):
         continue
-    with open(blog_file, 'r', encoding='utf-8') as f:
+    with open(blog_file, 'rb') as f:
         content = f.read()
-    
-    # Clean up any previous injection first
-    if 'window.__SEARCH_INDEX__=' in content:
-        # Remove old inline data
-        content = re.sub(
-            r'<script>window\.__SEARCH_INDEX__=.*?;</script>\s*\n\s*',
-            '',
-            content,
-            flags=re.DOTALL
-        )
-    
-    if old_tag in content:
-        content = content.replace(old_tag, script_tag)
-        with open(blog_file, 'w', encoding='utf-8') as f:
-            f.write(content)
-        print(f'[OK] {os.path.basename(blog_file)} updated with inline search data')
-    else:
-        print(f'[SKIP] {os.path.basename(blog_file)} - script tag not found')
+    new = INLINE.sub(b'', content)
+    if new != content:
+        with open(blog_file, 'wb') as f:
+            f.write(new)
+        cleaned += 1
+        print(f'[OK] {os.path.relpath(blog_file, PROJECT_ROOT)}: inline search index removed')
 
-print(f'\nIndex size: {len(inline_data)} chars ({len(index["articles"])} articles)')
+print(f'\nInline search index removed from {cleaned} page(s); blog-search.js loads /search_index.json on demand.')

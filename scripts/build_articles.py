@@ -55,6 +55,30 @@ def web_src(path):
     return '/' + path.lstrip('/')
 
 
+def thumb_candidate(image):
+    """SEO T2 (2026-12-07) : candidat mobile du srcset d'une couverture. "<couverture>-thumb.webp" manquait pour
+    654 articles sur 666 (couverture cassee sur mobile) : vignette images/thumbs/<couverture> (600 x 338) si le
+    fichier existe, sinon "<couverture>-thumb.webp" s'il existe (480 de large), sinon None (pas de srcset)."""
+    if not image or image.startswith(('http://', 'https://')) or not image.endswith('.webp'):
+        return None
+    rel = image.lstrip('/')
+    base = os.path.basename(rel)
+    if os.path.isfile(os.path.join(BASE_DIR, 'images', 'thumbs', base)):
+        return f"{web_src('images/thumbs/' + base)} 600w"
+    old = rel[:-len('.webp')] + '-thumb.webp'
+    if not rel.endswith('-thumb.webp') and os.path.isfile(os.path.join(BASE_DIR, *old.split('/'))):
+        return f"{web_src(old)} 480w"
+    return None
+
+
+def srcset_attrs(image, sizes, indent):
+    """Lignes srcset et sizes du gabarit (saut de ligne et indentation compris), ou rien sans candidat mobile."""
+    cand = thumb_candidate(image)
+    if not cand:
+        return ''
+    return f'\n{indent}srcset="{cand}, {web_src(image)} 1200w"\n{indent}sizes="{sizes}"'
+
+
 def normalize_image_path(path):
     """Convert absolute server paths to relative web paths and enforce .webp format."""
     if not path or path.startswith('http'):
@@ -435,7 +459,7 @@ ARTICLE_TEMPLATE = """<!DOCTYPE html>
     <header class="top-header px-5 md:px-10">
         <a href="/" class="flex items-center gap-3 no-underline">
             <img src="/images/logo.webp"
-                class="logo-img" alt="">
+                class="logo-img" alt="" width="45" height="45">
             <span class="text-lg md:text-xl font-extrabold block" style="color:var(--text)">Little Smart Genius<span
                     class="text-brand">.</span></span>
         </a>
@@ -533,9 +557,7 @@ ARTICLE_TEMPLATE = """<!DOCTYPE html>
 
             <div class="rounded-2xl overflow-hidden shadow-2xl mb-12 border" style="border-color: var(--bord); aspect-ratio: 1200/630;">
                 <img
-                    src="{image_src}"
-                    srcset="{thumb_src} 480w, {image_src} 1200w"
-                    sizes="(max-width: 768px) 480px, 1200px"
+                    src="{image_src}"{cover_srcset}
                     alt="{title}"
                     class="w-full h-auto object-cover"
                     fetchpriority="high"
@@ -2070,25 +2092,24 @@ def build_related_articles_html(current_slug, current_category, current_keywords
         title = art.get('title', 'Untitled')
         url = art.get('url', '#')
         image = art.get('image', '')
-        # Thumbnail path for srcset (mobile)
-        thumb_image = image.replace('.webp', '-thumb.webp') if image.endswith('.webp') and not image.endswith('-thumb.webp') else image
+        # Thumbnail for srcset (mobile), only when the file exists (SEO T2, 2026-12-07)
+        card_srcset = srcset_attrs(image, "(max-width: 768px) 480px, 800px", " " * 28)
         category = art.get('category', '')
         reading_time = art.get('reading_time', 5)
         date = art.get('date', '')
         excerpt = art.get('excerpt', '')[:120]
         if len(art.get('excerpt', '')) > 120:
             excerpt += '...'
-        
+
         cards.append(f'''<article class="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border" style="background: var(--card); border-color: var(--bord);">
                 <a href="/{url}" class="block">
                     <div class="aspect-video overflow-hidden">
                         <img
-                            src="{web_src(image)}"
-                            srcset="{web_src(thumb_image)} 480w, {web_src(image)} 1200w"
-                            sizes="(max-width: 768px) 480px, 800px"
+                            src="{web_src(image)}"{card_srcset}
                             alt="{title}"
                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                             loading="lazy"
+                            width="1200" height="630"
                         >
                     </div>
                     <div class="p-5">
@@ -2409,6 +2430,7 @@ def generate_article_html(json_data: dict, slug: str, all_articles=None, prev_ar
         image_src=web_src(image),
         page_title=(f"{title} | Little Smart Genius" if len(title) + 22 <= 60 else title),  # SEO-09
         thumb_src=web_src(thumb_image),
+        cover_srcset=srcset_attrs(image, "(max-width: 768px) 480px, 1200px", " " * 20),
         content=content,
 
         prev_nav_html=prev_html,
@@ -2455,10 +2477,41 @@ def _git_lastmod(rel_path):
         return None
 
 
+def _blog_lastmods(articles_list, per_page=9):
+    """SEO T2 (2026-12-07) : lastmod des pages blog/ = date la plus recente des articles qu'elles listent, avec la
+    pagination de rebuild_blog_pages.py (ordre d'articles.json, 9 par page ; pages de categorie dans le meme ordre).
+    Calcule depuis la liste et non depuis les fichiers : le robot ecrit le sitemap avant de refaire les pages."""
+    def pages(items, base):
+        res = {}
+        for start in range(0, len(items), per_page):
+            n = start // per_page + 1
+            dates = [d for d in ((a.get("iso_date") or "").split("T")[0] for a in items[start:start + per_page]) if d]
+            if base is None:
+                name = "blog/index.html" if n == 1 else f"blog/page-{n}.html"
+            else:
+                name = f"blog/{base}.html" if n == 1 else f"blog/{base}-{n}.html"
+            if dates:
+                res[name] = max(dates)
+        return res
+
+    out = pages(articles_list, None)
+    by_cat = {}
+    for a in articles_list:
+        if a.get("category"):
+            by_cat.setdefault(a["category"], []).append(a)
+    for cat, items in by_cat.items():
+        cat_slug = re.sub(r'[^a-z0-9]+', '-', cat.lower()).strip('-')
+        if cat_slug:
+            out.update(pages(items, cat_slug))
+    return out
+
+
 def write_sitemap(articles_list):
     """SEO-11 (2026-11-28) : sitemap sans changefreq ni priority (ignores par Google), lastmod reel ou absent,
-    sans URL non canonique (CANONICAL_MAP), sans URL dont le fichier manque, sans doublon."""
+    sans URL non canonique (CANONICAL_MAP), sans URL dont le fichier manque, sans doublon.
+    SEO T2 (2026-12-07) : lastmod des pages blog/ par _blog_lastmods."""
     entries, seen = [], set()
+    blog_lastmod = _blog_lastmods(articles_list)
 
     def add(rel_path, lastmod=None):
         if not os.path.isfile(os.path.join(BASE_DIR, rel_path.replace("/", os.sep) or "index.html")):
@@ -2472,7 +2525,7 @@ def write_sitemap(articles_list):
 
     for page in ["index.html", "blog/index.html", "products.html", "freebies.html", "about.html", "contact.html",
                  "terms.html", "privacy.html", "education.html", "legal.html"]:
-        add(page, _git_lastmod(page))
+        add(page, blog_lastmod.get(page) or _git_lastmod(page))
     for article in articles_list:
         url = article.get("url", "")
         slug = os.path.splitext(os.path.basename(url))[0]
@@ -2483,7 +2536,7 @@ def write_sitemap(articles_list):
     if os.path.isdir(blog_dir):
         for blog_file in sorted(os.listdir(blog_dir)):
             if blog_file.endswith(".html") and blog_file != "index.html":
-                add(f"blog/{blog_file}")
+                add(f"blog/{blog_file}", blog_lastmod.get(f"blog/{blog_file}"))
     sitemap_xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                    + "\n".join(entries) + "\n</urlset>")

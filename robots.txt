@@ -10,7 +10,6 @@ Disallow: /scripts/
 Disallow: /_legacy/
 Disallow: /data/
 Disallow: /instagram/
-Disallow: /medium/
 Disallow: /outputs/
 Disallow: /testsprite_tests/
 
