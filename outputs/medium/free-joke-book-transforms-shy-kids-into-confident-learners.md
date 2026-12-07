@@ -18,7 +18,7 @@ To keep the momentum going, we share creative variations that multiply the benef
 
 Ready to see that before-and-after moment in your own home? We’ve put everything you need into one free, downloadable joke book designed specifically for this purpose. It’s packed with age-appropriate, clean humor that kids love. **Start by printing two copies**—one for practice, one for pride. Then, **spend just 10 minutes modeling a joke with silly voices** to break the ice. Finally, **celebrate every attempt, not just the perfect delivery**. The goal is the effort and the shared joy.
 
-The full article dives much deeper into the "why" behind the laughter, with more detailed steps, age-specific strategies, and insights from learning experts like Dr. Emily Carter on how joke-telling builds executive function and social skills. If you’re looking for a joyful, low-pressure way to help your child find their voice, you’ll find the complete roadmap and your free download waiting for you. Let’s turn those hesitant whispers into confident, joyful laughter.
+The full article dives much deeper into the "why" behind the laughter, with more detailed steps, age-specific strategies, and insights into how joke-telling builds executive function and social skills. If you’re looking for a joyful, low-pressure way to help your child find their voice, you’ll find the complete roadmap and your free download waiting for you. Let’s turn those hesitant whispers into confident, joyful laughter.
 
 ---
 

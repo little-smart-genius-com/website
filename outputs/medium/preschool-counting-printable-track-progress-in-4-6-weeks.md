@@ -18,7 +18,7 @@ Of course, worksheets work best when paired with other hands-on educational acti
 
 The most inspiring part? Seeing it all come together in a simple 6-week celebration system. One family was overwhelmed by completed sheets until they started using a progress tracker. Over six weeks, they could visually map their son’s journey from struggling with number sequences to counting confidently. They celebrated not with a vague “good job,” but with specific praise tied to the clear milestones he had hit, which made him beam with pride.
 
-If you’re ready to move beyond the busywork and start seeing real, measurable growth in your preschooler’s counting skills, the full article is your next step. Lina Bautista breaks down exactly which downloadable resources have these built-in trackers and provides a straightforward framework to implement them at home or in the classroom. You’ll walk away with a clear plan to turn activity time into documented progress, and finally have the evidence you need to celebrate every single leap forward.
+If you’re ready to move beyond the busywork and start seeing real, measurable growth in your preschooler’s counting skills, the full article is your next step. The full article breaks down exactly which downloadable resources have these built-in trackers and provides a straightforward framework to implement them at home or in the classroom. You’ll walk away with a clear plan to turn activity time into documented progress, and finally have the evidence you need to celebrate every single leap forward.
 
 ---
 

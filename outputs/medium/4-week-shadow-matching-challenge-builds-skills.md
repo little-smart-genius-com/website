@@ -18,7 +18,7 @@ You’ll also get a helpful guide on **age-specific milestones to watch for**, f
 
 Here are a few actionable takeaways you can use right away: First, **focus on the process, not the product**. Praise the effort and strategy your child uses. Second, **use that second printed copy as a master board**—it’s a game-changer for smooth sessions. Finally, **make notes each week**, even just a word or two about their approach. These notes will reveal the incredible story of their cognitive growth over the month.
 
-If you’re looking for an activity that’s both deeply engaging for your child and genuinely insightful for you, this challenge is it. It transforms a simple printable into a meaningful developmental tool. The full article with Dr. Emily Carter walks you through every detail—from the pedagogical reasons it works so well to the exact phrases that encourage a growth mindset. You’ll get the free printable, the complete tracking sheets, and the confidence to turn playtime into a window into your child’s amazing, growing mind. Ready to see their skills blossom? The full guide is waiting for you.
+If you’re looking for an activity that’s both deeply engaging for your child and genuinely insightful for you, this challenge is it. It transforms a simple printable into a meaningful developmental tool. The full article walks you through every detail—from the pedagogical reasons it works so well to the exact phrases that encourage a growth mindset. You’ll get the free printable, the complete tracking sheets, and the confidence to turn playtime into a window into your child’s amazing, growing mind. Ready to see their skills blossom? The full guide is waiting for you.
 
 ---
 

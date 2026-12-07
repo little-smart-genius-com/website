@@ -18,7 +18,7 @@ The secret sauce is consistency without pressure. One problem, every day, at the
 
 You want to see your five-year-old light up with that “aha!” moment. You want them to beg for the next puzzle. And you want to avoid the tears and frustration that come from hitting the wrong worksheet at the wrong time. That’s exactly what the full article covers — the exact problem types that work, the common traps to skip, and how to make daily problem-solving a joy instead of a battle.
 
-**Ready to turn that endless “why?” into a superpower?** Click through to read the complete guide from Dr. Emily Carter. Your little genius is waiting.
+**Ready to turn that endless “why?” into a superpower? Click through to read the complete guide. Your little genius is waiting.
 
 ---
 

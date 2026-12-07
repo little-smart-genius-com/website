@@ -14,7 +14,7 @@ So, what does that look like in practice? It starts with getting tactile. Think 
 
 But we don’t stop at touch. We have to move up the sensory ladder to sound and rhythm. I know this sounds a little out there, but think about how easily your kid remembers the lyrics to a song they heard *once*. Music is a memory hack. Instead of drilling multiplication facts through flashcards, try setting them to a simple beat. Clap the numbers, stomp the answers, or chant them to a nursery rhyme melody. Your child’s brain is a pattern-seeking machine, and **rhythm gives those math facts a structure they can hold onto**. It turns rote memorization into a physical, auditory experience that actually sticks.
 
-If this sounds like a lot of work for you as a parent, I promise it isn’t. It is about swapping the *medium*, not the effort. You don’t need to create elaborate lesson plans; you just need to change the delivery. The next time your child brings home a packet, look at the skill they need to practice and ask yourself: *how can we build this, sing this, or move this?*
+If this sounds like a lot of work for a parent, it really isn’t. It is about swapping the *medium*, not the effort. You don’t need to create elaborate lesson plans; you just need to change the delivery. The next time your child brings home a packet, look at the skill they need to practice and ask yourself: *how can we build this, sing this, or move this?*
 
 These are the exact strategies we break down in our full guide, **Homework Alternatives for Kids That Still Teach: 7 Pro Ideas**. We walk you through specific, multi-sensory activities that target fine motor skills, auditory processing, and gross motor movement—all designed to keep your child engaged without the daily battle.
 

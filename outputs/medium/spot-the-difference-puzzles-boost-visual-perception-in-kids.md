@@ -14,7 +14,7 @@ Now, once you’ve done a few rounds, the novelty can wear off. That’s when yo
 
 Here are two actionable tips you can use right now: First, pair the puzzle with a simple reward system — not for getting them all right, but for staying focused the whole time. A sticker or a high-five works wonders. Second, try the “one-minute swap” where you and your child each look at one picture for 60 seconds, then switch. This forces them to hold details in memory, which is a fantastic brain workout.
 
-If you’re ready to turn puzzle time into a powerful learning moment that boosts visual perception, focus, and even self-talk skills, the full article has everything you need — including printable variations and classroom-tested strategies. Click through to read the complete guide from Rachel Nguyen, and grab your next screen-free activity that actually makes your kid smarter.
+If you’re ready to turn puzzle time into a powerful learning moment that boosts visual perception, focus, and even self-talk skills, the full article has everything you need — including printable variations and classroom-tested strategies. Click through to read the complete guide, and grab your next screen-free activity that actually makes your kid smarter.
 
 ---
 

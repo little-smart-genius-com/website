@@ -6,7 +6,7 @@
 
 ![Featured Image](https://littlesmartgenius.com/images/og/real-life-problem-solving-for-kids-printable-activities.jpg)
 
-I’ve watched too many kids memorize facts they can’t actually use. A student who nails a spelling test but freezes when they need to ask a friend for help? That’s not learning. That’s just filling in blanks. That’s why I started using **real life problem solving scenarios** in my classroom. And honestly? It changed everything.
+I’ve watched too many kids memorize facts they can’t actually use. A student who nails a spelling test but freezes when they need to ask a friend for help? That’s not learning. That’s just filling in blanks. That’s why it helps to use real life problem solving scenarios in a classroom. And honestly? It changed everything.
 
 When you hand a child a printable scenario — like finding a lost backpack or figuring out how to share limited supplies — something clicks. They stop waiting for the “right answer” and start thinking. One quiet second-grader in Ms. Chen’s class raised his hand for the first time ever during a lost-backpack activity. He had a solution. He just needed the right setup to share it.
 

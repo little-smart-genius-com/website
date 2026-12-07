@@ -6,7 +6,7 @@
 
 ![Featured Image](https://littlesmartgenius.com/images/og/girl-mastered-math-with-equation-game-free-printable.jpg)
 
-If you’ve ever watched your child push away a math worksheet with a sigh or, worse, slide under the table to avoid it, you know the feeling. I’ve been there too. One of my students, Lila, was convinced math wasn’t for her. She’d hide during number time, and it broke my heart. But here’s what I discovered: sometimes the problem isn’t the math itself—it’s the way we present it. The moment I swapped worksheets for a simple, playful game, everything changed.
+If you’ve ever watched your child push away a math worksheet with a sigh or, worse, slide under the table to avoid it, you know the feeling. I’ve been there too. Some students are convinced math isn’t for them. She’d hide during number time, and it broke my heart. But here’s what I discovered: sometimes the problem isn’t the math itself—it’s the way we present it. The moment I swapped worksheets for a simple, playful game, everything changed.
 
 That game is called **Kids Math Equations**, and it’s built around a tiny dry-erase board covered in scribbled equations. In the center sits a golden circle for the answer. The goal? Clear the board by solving each equation correctly and erasing the box. Sounds simple, right? But underneath that simplicity, something powerful is brewing. While kids race to erase boxes, they’re actually building **number fluency, working memory, and pattern recognition**—all without realizing they’re learning. They’re practicing focus, patience, and the quiet confidence that comes from solving problems on their own.
 

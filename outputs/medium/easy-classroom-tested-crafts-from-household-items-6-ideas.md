@@ -6,7 +6,7 @@
 
 ![Featured Image](https://littlesmartgenius.com/images/og/easy-classroom-tested-crafts-from-household-items-6-ideas.jpg)
 
-There’s a special kind of magic that happens when a child picks up an empty yogurt cup and sees a castle tower. It’s not just a craft—it’s a tiny spark of imagination that no store-bought kit can match. As a teacher, I’ve watched that spark turn into focused, joyful learning time. And the best part? You already have everything you need in your recycling bin.
+There’s a special kind of magic that happens when a child picks up an empty yogurt cup and sees a castle tower. It’s not just a craft—it’s a tiny spark of imagination that no store-bought kit can match. That spark can turn into focused, joyful learning time. And the best part? You already have everything you need in your recycling bin.
 
 Why do household items work so well for classroom crafts? Honestly, because they remove the pressure. When kids use egg cartons, bottle caps, and cardboard tubes, there’s no fear of “messing up” an expensive kit. They feel free to experiment, to glue things sideways, to change their minds. That freedom is where the real creativity lives. Plus, the act of transforming something ordinary—like a clean yogurt cup into a rocket ship—builds problem-solving skills and fine motor control without a single worksheet.
 

@@ -20,7 +20,7 @@ Finally, math shouldn’t be a solo activity. When we make it a shared explorati
 
 So, what can you do today? First, **lead with play.** Open our math pack and play a game together before any pencil hits paper. Second, **embrace the pause.** When your child makes a mistake, take a breath and turn it into a conversation. Third, **forget the timer.** Focus on engaging with one concept deeply.
 
-These simple shifts are how we build resilient, confident thinkers. In the full article, I walk you through each of these five common mistakes in detail, sharing more stories from my classroom and home, and explain exactly how to use our free Math Pack download to sidestep these pitfalls from the start. You’ll get the step-by-step guide on transitioning from games to practice seamlessly, ensuring math time strengthens your child’s number sense and your connection. Let’s make math a highlight of your day.
+These simple shifts are how we build resilient, confident thinkers. The full article walks you through each of these five common mistakes in detail and explains exactly how to use our free Math Pack download to sidestep these pitfalls from the start. You’ll get the step-by-step guide on transitioning from games to practice seamlessly, ensuring math time strengthens your child’s number sense and your connection. Let’s make math a highlight of your day.
 
 ---
 

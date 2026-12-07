@@ -8,7 +8,7 @@
 
 If you’ve ever watched your child breeze through a puzzle while you’re still hunting for the missing piece, you know that little brain is working overtime. But here’s the thing: those quiet moments of concentration are doing more than just passing the time. Spot the difference activities are secretly one of the most powerful tools we have for building **visual perception**—the foundational skill that helps kids recognize letters, navigate playgrounds, and eventually read fluently.
 
-As a parent, I used to default to flashcards for everything. I figured repetition was the only way to lock in learning. But here’s what I discovered: rote memorization often turns kids into passive receivers of information. They might recognize a shape or a number, but they haven't truly learned how to *see* it. Visual perception isn’t about memorizing; it’s about analyzing, comparing, and interpreting the world around you. That’s exactly where spot the difference shines.
+It’s easy to default to flashcards for everything. I figured repetition was the only way to lock in learning. But here’s what I discovered: rote memorization often turns kids into passive receivers of information. They might recognize a shape or a number, but they haven't truly learned how to *see* it. Visual perception isn’t about memorizing; it’s about analyzing, comparing, and interpreting the world around you. That’s exactly where spot the difference shines.
 
 **Why It Beats the Old-School Way**
 

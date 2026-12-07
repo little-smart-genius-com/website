@@ -18,7 +18,7 @@ Here’s the trick I learned from that teacher: start with just one puzzle, and 
 
 **Five creative variations to keep puzzle time fresh**
 
-Do your students zone out after three rounds? That happened in my classroom last fall. I had printed a stack of photorealistic spot the difference activities, and within a week, they were gathering dust. Here’s what fixed it: **variation**. Try these five twists to keep the magic alive:
+Do your students zone out after three rounds? That can happen in any classroom. I had printed a stack of photorealistic spot the difference activities, and within a week, they were gathering dust. Here’s what fixed it: **variation**. Try these five twists to keep the magic alive:
 
 1. **Timed challenges** – Give each child a stopwatch and see who can find all differences in under two minutes.
 2. **Partner puzzles** – One child describes the differences aloud while the other points them out. Great for listening skills.

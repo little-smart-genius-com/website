@@ -16,7 +16,7 @@ And the learning doesn’t have to stop with the basic puzzle. The full article 
 
 Ready to turn math time into puzzle time? **Start by downloading our free CalcuDoku printable—it’s your instant ticket to this adventure.** Then, remember you don’t need to be a math expert to facilitate this; you’re just the guide introducing a fun new game. **Finally, pair the puzzle with physical objects like beads or cereal pieces at first.** This concrete-to-abstract approach is a cornerstone of Montessori math and makes the concepts so much clearer for young learners.
 
-For all the step-by-step instructions, a deeper look into the Montessori principles at play, and more expert tips from our team (including that great cardstock advice from Rachel Nguyen), you’ll want to read the full article. We’ll walk you through every stage, from that first, tentative pencil mark to the confident smile of a puzzle solved, giving you everything you need to foster a genuine love for logical thinking in your child.
+For all the step-by-step instructions, a deeper look into the Montessori principles at play, and more tips, including advice on cardstock, you’ll want to read the full article. We’ll walk you through every stage, from that first, tentative pencil mark to the confident smile of a puzzle solved, giving you everything you need to foster a genuine love for logical thinking in your child.
 
 ---
 

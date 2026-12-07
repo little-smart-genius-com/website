@@ -6,7 +6,7 @@
 
 ![Featured Image](https://littlesmartgenius.com/images/og/how-spot-the-difference-puzzles-build-visual-tracking-ski.jpg)
 
-A 6-year-old named Mia squinted at two elephants, then jumped up: “The trunk! It’s curved on this one!” That moment of discovery is pure cognitive gold. I saw it firsthand in my classroom. The kid would beam, and I’d know—something clicked. But here’s what surprised me most: **spot the difference puzzles are doing way more than keeping kids busy**. They’re quietly building a skill that affects everything from reading fluency to handwriting: visual tracking.
+A 6-year-old named Mia squinted at two elephants, then jumped up: “The trunk! It’s curved on this one!” That moment of discovery is pure cognitive gold. You can see it firsthand in a classroom. The kid would beam, and I’d know—something clicked. But here’s what surprised me most: **spot the difference puzzles are doing way more than keeping kids busy**. They’re quietly building a skill that affects everything from reading fluency to handwriting: visual tracking.
 
 Let’s be real—on paper it looks simple. Two pictures, spot the mismatch. But what’s happening inside a child’s brain? That’s where things get interesting. Pattern recognition fires away. Memory loops jump in to hold the original image. Then the eyes learn to scan left to right, top to bottom, in a controlled, deliberate path. That’s visual tracking in action, and it’s the same skill your child uses when following a sentence across a page or copying a shape onto paper. **It’s not just a game. It’s a workout for the brain’s visual system.**
 

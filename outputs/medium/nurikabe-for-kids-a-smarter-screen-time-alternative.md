@@ -22,7 +22,7 @@ And the learning doesn’t stop when the puzzle is solved. The **creative extens
 
 Here are a few actionable tips to try right away: First, **always use two distinct colors**—it makes the logic visual and prevents frustration. Second, **start much smaller than you think**. A quick win on a 4x4 grid builds the confidence needed for bigger challenges. Third, **sit with them for the first puzzle**, not to give answers, but to ask guiding questions like, “What can you figure out about this number ‘1’?”
 
-If you’re looking for an activity that cuts through the noise, builds real cognitive muscles, and actually earns a place in your quiet-time rotation, the full article is your roadmap. Sarah Mitchell provides all the templates and detailed guidance you need to turn this simple printable into a powerhouse learning session. Discover how to make focus fun and download your free puzzles to start the adventure today.
+If you’re looking for an activity that cuts through the noise, builds real cognitive muscles, and actually earns a place in your quiet-time rotation, the full article is your roadmap. The full article provides all the templates and detailed guidance you need to turn this simple printable into a powerhouse learning session. Discover how to make focus fun and download your free puzzles to start the adventure today.
 
 ---
 

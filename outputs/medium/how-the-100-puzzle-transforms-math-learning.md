@@ -6,7 +6,7 @@
 
 ![Featured Image](https://littlesmartgenius.com/images/og/how-the-100-puzzle-transforms-math-learning.jpg)
 
-Ever watch a child count to 100 like they’re singing a song, but when you point to 37, they have no idea why it comes after 36? That’s the moment I realized rote counting isn’t enough. As a Montessori teacher, I’ve seen how the **One Hundred Puzzle** changes everything. It’s not another worksheet—it’s a hands-on tool that builds real number sense. In my classroom, this single activity transformed how kids see patterns, sequences, and relationships between numbers. And yes, it works for ages 4 all the way up to 12.
+Ever watch a child count to 100 like they’re singing a song, but when you point to 37, they have no idea why it comes after 36? That’s the moment I realized rote counting isn’t enough. As a Montessori teacher, I’ve seen how the **One Hundred Puzzle** changes everything. It’s not another worksheet—it’s a hands-on tool that builds real number sense. In a classroom, this single activity can change how kids see patterns, sequences, and relationships between numbers. And yes, it works for ages 4 all the way up to 12.
 
 Let me tell you about Leo. He was six, in my mixed-age class, and could chant to 100 perfectly. But numbers like 27, 28, and 29 meant nothing to him in relation to 30. We started with the puzzle, placing each piece into its spot on the hundred board. Within two weeks, he wasn’t just counting—he was **predicting** what number came next. That’s the magic. The puzzle forces kids to slow down, look at the grid, and connect each numeral to its place in the sequence. It’s a small shift that creates huge leaps in understanding.
 

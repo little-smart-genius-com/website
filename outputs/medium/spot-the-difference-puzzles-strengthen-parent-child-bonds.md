@@ -22,7 +22,7 @@ But here’s the secret most people miss: **spot-the-difference puzzles are quie
 2. **The Story Twist:** After finding a difference, ask your child to invent a one-sentence story about why it changed. “The cat moved the flower pot because it wanted a better view.” This builds creativity and connection.
 3. **The Five-Minute Reset:** Use a puzzle as a brain break between homework tasks. Set a timer for five minutes. When the timer goes off, you both take a deep breath and move on. It’s a gentle reset that lowers everyone’s stress.
 
-**Why read the full article?** Because Dr. Emily Carter has spent years studying how these quiet moments reshape family dynamics. She’s cracked the code on turning a simple visual puzzle into a powerful bonding tool that works for ages 4-12. In the full piece, she shares four creative ways to make these puzzles a ritual, not just an activity. You’ll walk away with a simple, repeatable routine that strengthens your connection without adding more to your plate.
+Why read the full article? Because it explores how these quiet moments reshape family dynamics. She’s cracked the code on turning a simple visual puzzle into a powerful bonding tool that works for ages 4-12. In the full piece, she shares four creative ways to make these puzzles a ritual, not just an activity. You’ll walk away with a simple, repeatable routine that strengthens your connection without adding more to your plate.
 
 **Click through to discover how a five-minute puzzle can become your favorite parenting shortcut.** Your child won’t remember the worksheets. They’ll remember the moments you leaned in together.
 

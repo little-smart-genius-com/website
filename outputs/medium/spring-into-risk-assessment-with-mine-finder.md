@@ -18,7 +18,7 @@ One of the best parts of Mine Finder is its flexibility. **Age-Appropriate Sprin
 
 Don’t let the fun stop when the game ends. **Creative Spring Sprouts** is full of ideas to extend the learning. Maybe your child draws a story about the "gardener" who navigated the minefield, or perhaps you take the logical reasoning outside, making predictions about which flowers in your yard will bloom next. These connections deepen the experience.
 
-The full article is packed with these practical insights and more. You’ll get specific phrases to use that encourage strategic thought, learn how to turn mistakes into "learning blooms," and discover the simple way to keep the game fresh all season long. Lina Bautista shares personal anecdotes, like how her nephew Leo started with wild guesses but quickly learned to pause and reason, showing the real progress you can witness.
+The full article is packed with these practical insights and more. You’ll get specific phrases to use that encourage strategic thought, learn how to turn mistakes into "learning blooms," and discover the simple way to keep the game fresh all season long. The article shares a relatable example of a child who starts with wild guesses but quickly learns to pause and reason, showing the real progress you can witness.
 
 To start your own spring learning adventure, the article provides your **FREE Spring Learning Resource**. You can download the themed Mine Finder grid and get blooming today. If you're looking for a screen-free activity that turns spring’s vibrant energy into a genuine brain-building session, you’ll find the complete guide, all the adaptable tips, and your free download waiting in the full post. It’s everything you need to cultivate a little more critical thinking this season.
 

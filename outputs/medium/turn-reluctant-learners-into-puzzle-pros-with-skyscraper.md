@@ -21,7 +21,7 @@ Skyscraper is a clever twist on Sudoku that feels like a game, not a lesson. No 
 
 **One actionable tip you can use today:** Start with only three numbers visible. Let your child fill in the rest using logic alone. This builds confidence without overwhelming them. My own daughter went from “I can’t” to “Can we do one more?” in just two rounds.
 
-The full article breaks down the exact step-by-step script I use with my own kids—including what to say when they get stuck and how to turn frustration into focus. Dr. Emily Carter walks you through every nuance, from setup to advanced variations.
+The full article breaks down the exact step-by-step script I use with my own kids—including what to say when they get stuck and how to turn frustration into focus. The full guide walks you through every nuance, from setup to advanced variations.
 
 **Ready to watch your reluctant learner become a puzzle pro?** Click through to read the complete guide and download your free Skyscraper printable. Your child might just beg for “learning time” tomorrow.
 

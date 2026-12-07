@@ -18,7 +18,7 @@ In the full article, I walk through the neuroscience of pattern and rhythm — w
 
 **The bottom line:** Thanksgiving coloring pages aren’t just a holiday activity. They’re a secret weapon for parents who want to help their kids build focus, creativity, and calm — without a screen in sight.
 
-Ready to see the exact setup that transformed my classroom? Click through to read the full guide, including the top-rated Turkey Vol. 3 pages that my students beg for. Your child’s brain will thank you.
+Ready to see the exact setup that can transform a classroom? Click through to read the full guide, including the top-rated Turkey Vol. 3 pages that students ask for again and again. Your child’s brain will thank you.
 
 ---
 
