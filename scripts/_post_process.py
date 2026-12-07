@@ -57,6 +57,111 @@ def load_tpt_products() -> List[Dict]:
 
 
 # ═══════════════════════════════════════════════════════════════
+# 1b. ONE TPT PRODUCT PER ARTICLE FAMILY (SEO A2, 2026-12-07)
+# ═══════════════════════════════════════════════════════════════
+# The card must point to a product on the article's subject. The family is read in the article's
+# title and slug, then, only when they name no family, in its category; the first rule that matches wins. A product is taken from products_tpt.js
+# when the store scraper has listed it (live price and rating), otherwise from TPT_FAMILY_PRODUCTS.
+# "spot" keeps the legacy scoring, limited to the Spot the Difference products. No rule: store card.
+
+def _tpt(title: str, path: str, price: str = "$3.00") -> dict:
+    return {"title": title, "url": "https://www.teacherspayteachers.com/Product/" + path, "image": "",
+            "price": price, "category": "", "rating": "New", "reviews": ""}
+
+TPT_FAMILY_PRODUCTS = {
+    "coloring": _tpt("Christmas and Winter Coloring Pages for Kids | 39 Cute Sheets | PreK-2",
+                     "Christmas-and-Winter-Coloring-Pages-for-Kids-39-Cute-Sheets-PreK-2-18667079"),
+    "coloring_thanksgiving": _tpt("Happy Thanksgiving Coloring Page | Coloring Pages Thanksgiving | Turkey Vol.1",
+                                  "Happy-Thanksgiving-Coloring-Page-Coloring-Pages-Thanksgiving-Turkey-Vol1-10533959", "$1.00"),
+    "word_search": _tpt("Winter Word Search Puzzles with Answer Keys | January Activity | Grades 2-5",
+                        "Winter-Word-Search-Puzzles-with-Answer-Keys-January-Activity-Grades-2-5-18665967"),
+    "word_search_christmas": _tpt("Christmas Word Search Puzzles with Answer Keys | 3 Levels | Grades 2-5",
+                                  "Christmas-Word-Search-Puzzles-with-Answer-Keys-3-Levels-Grades-2-5-18665906"),
+    "word_search_thanksgiving": _tpt("Thanksgiving Word Search Adventure | Fun Activity Worksheet Collection | Vol.1",
+                                     "Thanksgiving-Word-Search-Adventure-Fun-Activity-Worksheet-Collection-Vol1-10511265", "$2.00"),
+    "mazes": _tpt("Winter Mazes for Kids | 24 Maze Puzzles in 3 Levels with Answer Keys | PreK-2",
+                  "Winter-Mazes-for-Kids-24-Maze-Puzzles-in-3-Levels-with-Answer-Keys-PreK-2-18666702"),
+    "kakuro": _tpt("Winter Kakuro Puzzles for Kids | Cross Sums Math Logic + Answer Keys | Gr. 4-8",
+                   "Winter-Kakuro-Puzzles-for-Kids-Cross-Sums-Math-Logic-Answer-Keys-Gr-4-8-18665490"),
+    "sudoku": _tpt("Winter Sudoku for Kids | 4x4 and 6x6 Logic Puzzles with Answer Keys | Gr. 1-4",
+                   "Winter-Sudoku-for-Kids-4x4-and-6x6-Logic-Puzzles-with-Answer-Keys-Gr-1-4-18666654"),
+    "nonograms": _tpt("Winter Nonograms | Mystery Picture Logic Puzzles + Answer Keys | Grades 3-8",
+                      "Winter-Nonograms-Mystery-Picture-Logic-Puzzles-Answer-Keys-Grades-3-8-18665876"),
+    "logic": _tpt("Winter Logic Puzzles | Skyscraper and Calcudoku with Answer Keys | Grades 3-6",
+                  "Winter-Logic-Puzzles-Skyscraper-and-Calcudoku-with-Answer-Keys-Grades-3-6-18666829"),
+    "word_puzzles": _tpt("Christmas Word Puzzles | Word Scramble, Crossword and Cryptogram | Grades 3-6",
+                         "Christmas-Word-Puzzles-Word-Scramble-Crossword-and-Cryptogram-Grades-3-6-18666003"),
+    "scissor": _tpt("Winter Scissor Skills | 30 Cutting Practice Worksheets | Fine Motor | PreK-K",
+                    "Winter-Scissor-Skills-30-Cutting-Practice-Worksheets-Fine-Motor-PreK-K-18666742"),
+    "multiplication": _tpt("Winter Multiplication Facts Practice | Times Tables 2-12 | Grades 3-4",
+                           "Winter-Multiplication-Facts-Practice-Times-Tables-2-12-Grades-3-4-18666123"),
+    "fractions": _tpt("Winter Fractions Worksheets | Shaded Circles and Bars + Answer Keys | Gr. 2-4",
+                      "Winter-Fractions-Worksheets-Shaded-Circles-and-Bars-Answer-Keys-Gr-2-4-18665807"),
+    "telling_time": _tpt("Winter Telling Time Worksheets | Read and Draw Clocks + Answer Keys | Gr. 1-3",
+                         "Winter-Telling-Time-Worksheets-Read-and-Draw-Clocks-Answer-Keys-Gr-1-3-18666937"),
+    "addition": _tpt("Winter Addition and Subtraction | Math Facts and 2-3 Digit Regrouping | Gr. 1-3",
+                     "Winter-Addition-and-Subtraction-Math-Facts-and-2-3-Digit-Regrouping-Gr-1-3-18666882"),
+    "math_logic": _tpt("Winter Math Logic Puzzles | Magic Squares and Number Pyramids | Grades 2-4",
+                       "Winter-Math-Logic-Puzzles-Magic-Squares-and-Number-Pyramids-Grades-2-4-18666066"),
+    "sampler": _tpt("FREE Winter Activity Sampler | Word Search, Puzzles, Math and Coloring | PreK-5",
+                    "FREE-Winter-Activity-Sampler-Word-Search-Puzzles-Math-and-Coloring-PreK-5-18669713", "FREE"),
+}
+
+_THANKS = r"thanksgiving|turkey"
+_XMAS = r"christmas|xmas|santa|holiday"
+# (family pattern, [(sub-pattern or None, product key)]) : first family, then first sub-rule that matches
+TPT_FAMILY_RULES = [
+    (r"spot[- ]the[- ]difference|spot[- ]difference|find the difference", [(None, "spot")]),
+    (r"colou?ring|color by|bookmark", [(_THANKS, "coloring_thanksgiving"), (None, "coloring")]),
+    (r"word[- ]search", [(_THANKS, "word_search_thanksgiving"), (_XMAS, "word_search_christmas"), (None, "word_search")]),
+    (r"\bmazes?\b", [(None, "mazes")]),
+    (r"sudoku|calcudoku|kenken|kakuro", [(r"kakuro", "kakuro"), (r"calcudoku|kenken|skyscraper", "logic"), (None, "sudoku")]),
+    (r"logic|deduction|riddle|brain teaser|critical thinking|problem[- ]solving|nonogram",
+     [(r"nonogram|picross|mystery picture", "nonograms"), (None, "logic")]),
+    (r"crossword|word game|spelling|vocabulary|sight word|phonics|word scramble|reading|esl|english",
+     [(r"crossword|word game|spelling|vocabulary|word scramble|cryptogram", "word_puzzles"), (None, "word_search")]),
+    (r"matching|shadow|visual (?:perception|discrimination)|hidden picture|i spy|observation|focus", [(None, "spot")]),
+    (r"craft|scissor|cutting|fine motor|tracing|recycled|cardboard|art\b|sensory|bracelet", [(None, "scissor")]),
+    (r"math|addition|subtraction|multiplication|times table|fraction|counting|number|telling time|geometry|place value",
+     [(r"multiplication|times table", "multiplication"), (r"fraction", "fractions"), (r"telling time|clock", "telling_time"),
+      (r"addition|subtraction|counting|number", "addition"), (None, "math_logic")]),
+    (r"screen[- ]free|brain game|boredom|rainy day|travel|road trip|sibling|grandparent|family|homework|morning|routine",
+     [(None, "sampler")]),
+    # articles outside the families above
+    (r"word (?:puzzle|activit|building|pack)|compound word|synonym|antonym|hangman|missing vowel|prefix|rhyming", [(None, "word_puzzles")]),
+    (r"nurikabe|mine finder|warships|pattern recognition|sequencing", [(None, "logic")]),
+    (r"dot[- ]to[- ]dot|pencil (?:control|grip)|playdough|pegboard", [(None, "scissor")]),
+    (r"freebie|\bpacks?\b|activity book|printables?\b", [(None, "sampler")]),
+]
+
+
+def tpt_family_key(title: str, slug: str = "", category: str = "") -> str:
+    """Product key of the article's family ("spot", a key of TPT_FAMILY_PRODUCTS, or "" when no family matches)."""
+    for text in (" ".join((title or "", (slug or "").replace("-", " "))), category or ""):
+        for pattern, subs in TPT_FAMILY_RULES:
+            if re.search(pattern, text, re.IGNORECASE):
+                for sub, key in subs:
+                    if sub is None or re.search(sub, text, re.IGNORECASE):
+                        return key
+    return ""
+
+
+def _tpt_id(url: str) -> str:
+    m = re.search(r"-(\d{5,9})(?:$|[?#])", url or "")
+    return m.group(1) if m else ""
+
+
+def is_spot_product(product: dict) -> bool:
+    return "spot the difference" in (product.get("title", "") + " " + product.get("category", "")).lower()
+
+
+def tpt_store_card() -> dict:
+    """Card used when no product fits the article: the store itself."""
+    return {"title": "Printable Puzzles and Worksheets for Kids | Little Smart Genius on TPT", "url": TPT_STORE_URL,
+            "image": "", "price": "", "category": "", "rating": "", "reviews": "", "store": True}
+
+
+# ═══════════════════════════════════════════════════════════════
 # 2. SCORING ENGINE
 # ═══════════════════════════════════════════════════════════════
 
@@ -124,8 +229,25 @@ def find_related_articles(current_slug: str, current_category: str,
     return results
 
 def find_matching_tpt_product(article_category: str, article_title: str,
-                               products: List[Dict]) -> Dict:
-    """Find the best matching TPT product for an article."""
+                               products: list[dict], slug: str = "") -> dict:
+    """TPT product of the article's family (SEO A2) ; store card when no family matches."""
+    key = tpt_family_key(article_title, slug, article_category)
+    if not key:
+        return tpt_store_card()
+    if key != "spot":
+        fallback = TPT_FAMILY_PRODUCTS[key]
+        wanted = _tpt_id(fallback["url"])
+        for product in products:
+            if _tpt_id(product.get("url", "")) == wanted:
+                return product
+        return fallback
+    spot = [p for p in products if is_spot_product(p)]
+    return _score_tpt_product(article_category, article_title, spot) or tpt_store_card()
+
+
+def _score_tpt_product(article_category: str, article_title: str,
+                       products: list[dict]) -> dict:
+    """Best product of a list by category and title overlap (legacy scoring)."""
     cat_lower = article_category.lower()
     title_words = extract_words(article_title)
     
@@ -255,6 +377,26 @@ def generate_tpt_product_html(product: Dict) -> str:
             rating_html += f' <span class="text-xs text-slate-400">({esc(reviews)} reviews)</span>'
     
     price_class = "text-green-600 dark:text-green-400" if price == "FREE" else "text-brand"
+
+    if product.get("store"):
+        # No product on the article's subject : one link, to the store
+        return f"""
+        <!-- ═══ TPT PRODUCT RECOMMENDATION & SCHEMA ═══ -->
+        <div class="mt-10 rounded-2xl overflow-hidden border-2 border-brand/30 hover:border-brand/60 transition-all duration-300" style="background: linear-gradient(135deg, rgba(251, 146, 60, 0.05), rgba(99, 102, 241, 0.05));">
+            <div class="p-6 md:p-8">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="text-xl">🛍️</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand">Recommended Resource</span>
+                </div>
+                <h4 class="font-extrabold text-lg mb-3" style="color: var(--text);">{esc(product.get('title', ''))}</h4>
+                <div class="flex gap-3 flex-wrap">
+                    <a href="{TPT_STORE_URL}" target="_blank" rel="noopener" class="inline-block px-6 py-3 bg-brand text-white font-bold rounded-xl shadow-lg hover:shadow-brand/50 hover:scale-105 transition-all duration-200">
+                        Browse All Products →
+                    </a>
+                </div>
+            </div>
+        </div>
+"""
     
     # SEO-03 (2026-11-28) : pas de JSON-LD de produit, d'offre ni de note agregee sur un article de blog (produit non principal, note empruntee a TPT). Le bloc visible suffit.
     return f"""
@@ -411,7 +553,7 @@ def inject_into_article(filepath: str, all_articles: List[Dict], tpt_products: L
     related_html = generate_related_articles_html(related)
     
     # 2. Find matching TPT product
-    tpt_product = find_matching_tpt_product(category, title, tpt_products)
+    tpt_product = find_matching_tpt_product(category, title, tpt_products, slug)
     tpt_html = generate_tpt_product_html(tpt_product)
     
     # 3. Internal links
@@ -494,7 +636,7 @@ if __name__ == "__main__":
                                                  all_articles, 3)
                 tpt = find_matching_tpt_product(meta.get("category", ""), 
                                                  meta.get("title", ""), 
-                                                 tpt_products)
+                                                 tpt_products, slug)
                 
                 print(f"  [{i:2d}/24] OK  {filename[:60]}")
                 print(f"          -> {len(related)} related articles, TPT: {'Yes' if tpt else 'No'}")
