@@ -1,4 +1,4 @@
-# Range Puzzle That Saved Toddler's Airplane Meltdown — Free
+# Range Puzzle for Kids: Free Printable for Calm Travel
 
 *By Little Smart Genius*
 

@@ -1,4 +1,4 @@
-# How Our Free Activity Book Helped Mia Beat Boredom
+# Free Activity Book for Kids: Beat Rainy-Day Boredom
 
 *By Little Smart Genius · Little Smart Genius*
 

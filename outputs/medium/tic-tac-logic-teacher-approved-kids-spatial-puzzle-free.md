@@ -1,4 +1,4 @@
-# Tic Tac Logic: Teacher-Approved Kids' Spatial Puzzle (Free)
+# Tic Tac Logic for Kids: Free Printable Spatial Puzzle
 
 *By Little Smart Genius · Little Smart Genius*
 

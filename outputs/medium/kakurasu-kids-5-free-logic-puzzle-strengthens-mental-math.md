@@ -1,4 +1,4 @@
-# Kakurasu Kids 5: Free Logic Puzzle Strengthens Mental Math
+# Kakurasu for Kids Age 5: Free Mental Math Logic Puzzle
 
 *By Little Smart Genius · Little Smart Genius*
 

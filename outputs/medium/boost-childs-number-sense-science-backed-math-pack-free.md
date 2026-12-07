@@ -1,4 +1,4 @@
-# Boost Child's Number Sense: Science-Backed Math Pack (Free)
+# Math Pack for Kids: Build Number Sense with Free Puzzles
 
 *By Little Smart Genius · Little Smart Genius*
 

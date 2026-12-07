@@ -1,4 +1,4 @@
-# Stop Boring Worksheets! Free Clip Art Beats Games & Kits
+# Free Clip Art Set for Kids: Hands-On Fun Beyond Worksheets
 
 *By Little Smart Genius*
 

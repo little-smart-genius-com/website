@@ -1,4 +1,4 @@
-# Crafts for bored kids: 15 classroom-tested activities
+# Indoor Craft Ideas for Bored Kids: 15 Hands-On Activities
 
 *By Little Smart Genius*
 

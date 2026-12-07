@@ -1,4 +1,4 @@
-# Logic puzzles for kids ESL: 6 fun challenges
+# Logic Puzzles for Kids Learning English: 6 Fun Challenges
 
 *By Little Smart Genius · Little Smart Genius*
 

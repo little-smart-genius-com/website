@@ -1,4 +1,4 @@
-# Logic Puzzle Workbook 4th & 5th Graders: Bonding Activities
+# Logic Puzzle Workbook for 4th and 5th Graders: Bonding Time
 
 *By Little Smart Genius*
 

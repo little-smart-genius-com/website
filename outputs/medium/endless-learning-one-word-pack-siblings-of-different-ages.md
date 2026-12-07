@@ -1,4 +1,4 @@
-# Endless Learning: One Word Pack Siblings of Different Ages
+# Word Pack for Kids: One Game for Siblings of Different Ages
 
 *By Little Smart Genius*
 

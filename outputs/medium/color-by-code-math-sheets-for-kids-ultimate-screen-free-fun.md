@@ -1,4 +1,4 @@
-# Color by code math sheets for kids: Ultimate screen-free fun
+# Color by Code Math Worksheets for Kids: Screen-Free Fun
 
 *By Little Smart Genius*
 

@@ -1,4 +1,4 @@
-# Kids' Holiday Crafts: Science-Backed Fine Motor Activities
+# Holiday Crafts for Kids: Christmas and Halloween Ideas
 
 *By Little Smart Genius*
 

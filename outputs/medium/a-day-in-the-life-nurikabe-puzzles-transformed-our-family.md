@@ -1,4 +1,4 @@
-# A Day in the Life: Nurikabe Puzzles Transformed Our Family
+# Nurikabe for Kids: A Calm, Screen-Free Family Puzzle Day
 
 *By Little Smart Genius · Little Smart Genius*
 

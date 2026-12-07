@@ -1,4 +1,4 @@
-# Seasonal coloring worksheets: 7 screen-free activities
+# Seasonal Coloring Worksheets for Preschoolers: 7 Activities
 
 *By Little Smart Genius · Little Smart Genius*
 

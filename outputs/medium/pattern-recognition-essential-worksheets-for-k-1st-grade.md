@@ -1,4 +1,4 @@
-# Pattern Recognition: Essential Worksheets for K-1st Grade
+# Pattern Recognition Worksheets for Kindergarten and Grade 1
 
 *By Little Smart Genius*
 

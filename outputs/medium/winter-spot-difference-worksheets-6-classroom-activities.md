@@ -1,4 +1,4 @@
-# Winter Spot Difference Worksheets: 6 Classroom Activities
+# Winter Spot the Difference Worksheets for Kids
 
 *By Little Smart Genius*
 

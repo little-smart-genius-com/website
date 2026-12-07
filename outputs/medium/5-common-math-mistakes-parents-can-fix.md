@@ -1,4 +1,4 @@
-# 5 Common Math Mistakes Parents Can Fix
+# Math Pack for Kids: 5 Mistakes Parents Can Fix
 
 *By Little Smart Genius*
 

@@ -1,4 +1,4 @@
-# Reading Comprehension: Best Animal Printables for Kids
+# Reading Comprehension Worksheets for Kids Who Love Animals
 
 *By Little Smart Genius*
 

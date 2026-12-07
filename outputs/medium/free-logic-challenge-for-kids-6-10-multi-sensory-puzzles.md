@@ -1,4 +1,4 @@
-# Free logic challenge for kids 6-10: Multi-sensory puzzles
+# Free Logic Challenge Book for Kids 6-10: Printable Puzzles
 
 *By Little Smart Genius · Little Smart Genius*
 

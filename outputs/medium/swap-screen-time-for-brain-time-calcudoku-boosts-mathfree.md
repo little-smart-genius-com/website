@@ -1,4 +1,4 @@
-# Swap Screen Time for Brain Time: CalcuDoku Boosts Math(Free)
+# CalcuDoku for Kids: Swap Screen Time for Math Logic (Free)
 
 *By Little Smart Genius · Little Smart Genius*
 

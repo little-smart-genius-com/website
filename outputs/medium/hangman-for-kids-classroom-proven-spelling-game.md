@@ -1,4 +1,4 @@
-# Hangman for Kids: Classroom-Proven Spelling Game
+# Hangman for Kids: Rules, Variations and Spelling Practice
 
 *By Little Smart Genius · Little Smart Genius*
 

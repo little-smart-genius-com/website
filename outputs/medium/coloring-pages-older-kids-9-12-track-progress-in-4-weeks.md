@@ -1,4 +1,4 @@
-# Coloring Pages Older Kids 9-12: Track Progress in 4 Weeks
+# Detailed Coloring Pages for Older Kids 9-12: Track Progress
 
 *By Little Smart Genius*
 

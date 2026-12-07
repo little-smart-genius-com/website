@@ -1,4 +1,4 @@
-# How to Use Sudoku in Class: Teacher's Guide Logic & Learning
+# Sudoku for Kids in Class: A Step-by-Step Teacher Guide
 
 *By Little Smart Genius*
 
