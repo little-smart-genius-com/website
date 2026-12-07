@@ -18,8 +18,9 @@ Medium (outputs/medium/<slug>.md, medium/<slug>.html, entree de medium-feed.xml)
 corps, extrait sans ajout (introduction, puis pour chaque H2 hors FAQ la ou les premieres phrases de la section) ;
 signature « Little Smart Genius » (les auteurs du site sont fictifs) ; pied sans titre professionnel ni « expert » ;
 page et entree construites par les fonctions de build_medium_pages.py ; date de l'entree gardee (pas de nouvelle
-diffusion), lastBuildDate du flux a l'heure UTC. Fichiers hors de l'extraction partielle (skip-worktree) : ecrits dans
-l'index git (objet + update-index, bit skip-worktree remis), en LF comme les objets suivis.
+diffusion), lastBuildDate du flux a l'heure UTC. Un slug sans resume Medium (ni sur le disque ni suivi) est signale et
+saute. Fichiers hors de l'extraction partielle (skip-worktree) : ecrits dans l'index git (objet + update-index, bit
+skip-worktree remis), en LF comme les objets suivis.
 """
 
 from __future__ import annotations
@@ -82,6 +83,12 @@ def tracked(pathspec: str) -> dict[str, str]:
 def read_tracked(rel: str) -> bytes:
     p = ROOT / rel
     return p.read_bytes() if p.exists() else git("show", f":{rel}")
+
+
+def has_medium_abstract(slug: str) -> bool:
+    """Vrai si outputs/medium/<slug>.md existe sur le disque ou est suivi (meme hors extraction)."""
+    rel = f"outputs/medium/{slug}.md"
+    return (ROOT / rel).exists() or rel in tracked(rel)
 
 
 def write_tracked(rel: str, data: bytes) -> str:
@@ -289,6 +296,9 @@ def read_slugs(path: str) -> list[str]:
 def roundtrip(slugs: list[str]) -> int:
     mod, feed, bad = builder(), lf(read_tracked(FEED).decode("utf-8")), 0
     for s in slugs:
+        if not has_medium_abstract(s):
+            print(f"ROUNDTRIP {s} : pas de resume Medium suivi ; saute")
+            continue
         md = read_tracked(f"outputs/medium/{s}.md").decode("utf-8")
         page, item = render(mod, s, lf(md))
         old_item = feed_item(feed, s).group(0)
@@ -353,6 +363,9 @@ def main(argv: list[str]) -> int:
     feed = lf(feed_raw.decode("utf-8"))
     n_md = 0
     for s in [] if args.sans_medium else slugs:
+        if not has_medium_abstract(s):
+            print(f"MEDIUM {s} : pas de resume Medium suivi ; rien a regenerer")
+            continue
         old_md = lf(read_tracked(f"outputs/medium/{s}.md").decode("utf-8"))
         md = new_abstract(old_md, posts[s]["content"])
         page, item = render(mod, s, md)

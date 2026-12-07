@@ -119,3 +119,15 @@ def test_index_with_unknown_serialisation_is_refused(tmp_path, monkeypatch):
     monkeypatch.setattr(rd, "ROOT", tmp_path)
     with pytest.raises(RuntimeError):
         rd.plan_index("articles.json", {}, "S")
+
+
+def test_slug_without_medium_abstract_is_skipped(tmp_path, monkeypatch):
+    monkeypatch.setattr(rd, "ROOT", tmp_path)
+    monkeypatch.setattr(rd, "tracked", lambda spec: {})
+    assert not rd.has_medium_abstract("a-b")
+    monkeypatch.setattr(rd, "tracked", lambda spec: {"outputs/medium/a-b.md": "S"})
+    assert rd.has_medium_abstract("a-b")
+    monkeypatch.setattr(rd, "tracked", lambda spec: {})
+    (tmp_path / "outputs" / "medium").mkdir(parents=True)
+    (tmp_path / "outputs" / "medium" / "a-b.md").write_text("# T\n", encoding="utf-8")
+    assert rd.has_medium_abstract("a-b") and not rd.has_medium_abstract("x-y")
