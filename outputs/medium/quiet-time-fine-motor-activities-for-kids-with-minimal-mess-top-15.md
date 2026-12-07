@@ -1,4 +1,4 @@
-# Quiet Time Fine Motor Activities for Kids with Minimal Mess: Top 15
+# Quiet Time Fine Motor Activities for Kids: 15 Low-Mess Ideas
 
 *By Little Smart Genius · Little Smart Genius*
 

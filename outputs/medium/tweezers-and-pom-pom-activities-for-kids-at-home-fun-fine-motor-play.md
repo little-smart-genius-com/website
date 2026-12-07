@@ -1,4 +1,4 @@
-# Tweezers and pom pom activities for kids at home: Fun fine motor play
+# Tweezers and pom pom activities for kids: fine motor play
 
 *By Little Smart Genius · Little Smart Genius*
 

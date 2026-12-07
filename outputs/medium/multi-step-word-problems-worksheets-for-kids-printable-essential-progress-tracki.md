@@ -1,4 +1,4 @@
-# Multi step word problems worksheets for kids printable: Essential progress tracking guide
+# Multi-step word problems worksheets for kids: track progress
 
 *By Little Smart Genius · Little Smart Genius*
 

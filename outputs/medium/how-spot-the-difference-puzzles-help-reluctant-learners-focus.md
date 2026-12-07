@@ -1,4 +1,4 @@
-# How Spot the Difference Puzzles Help Reluctant Learners Focus
+# Spot the Difference Puzzles Help Reluctant Learners Focus
 
 *By Little Smart Genius*
 

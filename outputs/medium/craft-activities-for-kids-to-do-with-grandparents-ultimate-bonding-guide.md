@@ -1,4 +1,4 @@
-# Craft activities for kids to do with grandparents: Ultimate bonding guide
+# Craft activities for kids and grandparents: challenge ideas
 
 *By Little Smart Genius · Little Smart Genius*
 

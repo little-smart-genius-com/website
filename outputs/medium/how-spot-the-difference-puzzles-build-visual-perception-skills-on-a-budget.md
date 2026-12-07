@@ -1,4 +1,4 @@
-# How Spot the Difference Puzzles Build Visual Perception Skills on a Budget
+# Free Spot the Difference Puzzles for Visual Perception
 
 *By Little Smart Genius*
 

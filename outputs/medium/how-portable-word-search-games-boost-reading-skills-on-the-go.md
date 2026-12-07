@@ -1,4 +1,4 @@
-# How Portable Word Search Games Boost Reading Skills on the Go
+# Portable Word Search Games Boost Reading Skills on the Go
 
 *By Little Smart Genius · Little Smart Genius*
 

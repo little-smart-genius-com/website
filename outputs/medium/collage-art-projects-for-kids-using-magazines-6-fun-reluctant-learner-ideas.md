@@ -1,4 +1,4 @@
-# Collage art projects for kids using magazines: 6 fun reluctant learner ideas
+# Collage art projects for kids using magazines: 6 ideas
 
 *By Little Smart Genius · Little Smart Genius*
 

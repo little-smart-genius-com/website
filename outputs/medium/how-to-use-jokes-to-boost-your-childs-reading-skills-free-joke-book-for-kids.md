@@ -1,4 +1,4 @@
-# How to Use Jokes to Boost Your Child's Reading Skills (Free Joke Book for Kids)
+# Joke Book for Kids: Use Jokes to Boost Reading Skills
 
 *By Little Smart Genius · Little Smart Genius*
 

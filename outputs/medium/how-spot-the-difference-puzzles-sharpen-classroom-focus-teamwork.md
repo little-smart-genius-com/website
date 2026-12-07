@@ -1,4 +1,4 @@
-# How Spot the Difference Puzzles Sharpen Classroom Focus & Teamwork
+# Spot the Difference Classroom Activities: Focus & Teamwork
 
 *By Little Smart Genius*
 

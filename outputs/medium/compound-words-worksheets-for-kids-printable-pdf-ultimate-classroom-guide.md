@@ -1,4 +1,4 @@
-# Compound words worksheets for kids printable PDF: Ultimate classroom guide
+# Compound words worksheets for kids: printable PDF guide
 
 *By Little Smart Genius · Little Smart Genius*
 

@@ -1,4 +1,4 @@
-# Printable puzzle challenge pack for kids who love brain games: Ultimate guide
+# Printable puzzle pack for kids who love brain games
 
 *By Little Smart Genius · Little Smart Genius*
 
