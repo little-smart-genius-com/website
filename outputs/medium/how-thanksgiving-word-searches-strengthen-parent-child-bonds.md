@@ -22,7 +22,7 @@ Here’s the real magic: don’t just find the words. That’s table stakes. The
 
 Last year, my seven-year-old hit a wall with his word search. His face looked bored. A chore. I stopped, leaned in, and changed the game. That small pivot turned a frustrated kid back into a curious one. We spent another twenty minutes laughing and searching.
 
-The biggest lesson from nine years of teaching and parenting? Connection doesn’t need a big production. It just needs a shared page, a quiet moment, and a little creativity. This Thanksgiving, skip the elaborate craft projects. Grab a word search. Sit down. And watch what happens when you stop trying so hard.
+The biggest lesson here? Connection doesn’t need a big production. It just needs a shared page, a quiet moment, and a little creativity. This Thanksgiving, skip the elaborate craft projects. Grab a word search. Sit down. And watch what happens when you stop trying so hard.
 
 The full article walks you through how to make this a lasting family tradition — with specific prompts, variations for different ages, and the one simple rule that keeps kids coming back for more. **Read the full story to discover how a single puzzle can become your family’s most meaningful Thanksgiving ritual.**
 

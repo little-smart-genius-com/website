@@ -1,4 +1,4 @@
-# Free Clip Art from My Classroom Transforms Group Learning
+# Free Clip Art for the Classroom Transforms Group Learning
 
 *By Little Smart Genius · Little Smart Genius*
 

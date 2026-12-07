@@ -16,7 +16,7 @@ But here's where it gets really good: the variations. Once kids master the class
 
 The best part? You can start today. We've created a **free printable Four In A Row board** that's perfect for centers, homework folders, or rainy-day family time. Just print, laminate, and you're ready. Teachers love using it as a fast-finisher activity or a Friday reward. Parents tell me it's the only "game night" request that never gets old. And because it's screen-free and requires only two players, it builds social skills naturally—taking turns, handling wins and losses gracefully, and celebrating someone else's smart move.
 
-If you're tired of worksheets that feel like a chore and games that lose their charm after one round, this is your answer. The full article walks you through every variation, troubleshooting tip, and classroom-tested strategy I've gathered over years of teaching. Click through to grab your printable and see why this simple game has become a staple in so many classrooms. Your kids will thank you—and you'll wonder why you didn't start sooner.
+If you're tired of worksheets that feel like a chore and games that lose their charm after one round, this is your answer. The full article walks you through every variation, troubleshooting tip, and classroom-tested strategy you need. Click through to grab your printable and see why this simple game has become a staple in so many classrooms. Your kids will thank you—and you'll wonder why you didn't start sooner.
 
 ---
 

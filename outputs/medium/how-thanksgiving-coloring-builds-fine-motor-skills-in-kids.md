@@ -6,7 +6,7 @@
 
 ![Featured Image](https://littlesmartgenius.com/images/og/how-thanksgiving-coloring-builds-fine-motor-skills-in-kids.jpg)
 
-If you’ve ever handed your child a Thanksgiving coloring page and a box of crayons, you might think you’re just buying yourself ten minutes of quiet. But here’s what I’ve learned after years of teaching and watching little hands at work: that simple act is doing something incredible for their development.
+If you’ve ever handed your child a Thanksgiving coloring page and a box of crayons, you might think you’re just buying yourself ten minutes of quiet. But here’s the thing about little hands at work: that simple act is doing something incredible for their development.
 
 On the surface, coloring looks easy. A kid, a crayon, a page. But neurologically, it’s a complex dance between the brain and body. The gripping action required to hold a crayon activates **52 different muscles** in the hand, wrist, and forearm. Fifty-two! That’s not doodling—that’s a full-body workout for fine motor skills. And those skills are the foundation for everything from buttoning a coat to writing their name with confidence.
 
