@@ -12,6 +12,8 @@
 
 **Tips and Creative Variations for Word Search Puzzles.** A few small changes keep word searches interesting week after week. Use a timer for a friendly race against yesterday's time, or let two children work as a pair.
 
+**Make Your Own Word Search Worksheet.** Making a custom word search is easier than it sounds. Draw a grid of 10 by 10 squares on plain paper, or print a blank one.
+
 ---
 
 ## 📖 Read the Full Article
