@@ -1,6 +1,6 @@
 # Missing Vowels: Phonics from Morning to Night
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

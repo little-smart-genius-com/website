@@ -1,6 +1,6 @@
 # Best Addition & Subtraction Worksheets Grade 1 Gift Guide
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Language arts workbook 7-10: Best free & budget picks
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

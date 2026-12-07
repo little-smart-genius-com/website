@@ -1,6 +1,6 @@
 # Free ABC Path Activity Boosts Child's Brainpower
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

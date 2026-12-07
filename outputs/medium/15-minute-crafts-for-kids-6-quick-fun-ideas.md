@@ -1,6 +1,6 @@
 # 15-Minute Crafts for Kids: 6 Quick & Fun Ideas
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

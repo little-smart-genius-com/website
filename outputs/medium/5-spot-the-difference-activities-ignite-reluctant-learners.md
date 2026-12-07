@@ -1,6 +1,6 @@
 # 5 Spot the Difference Activities Ignite Reluctant Learners
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

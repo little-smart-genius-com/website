@@ -1,6 +1,6 @@
 # Science Reading Comprehension Worksheets: Ultimate Guide
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

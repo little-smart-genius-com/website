@@ -1,6 +1,6 @@
 # Spot Difference Puzzles Boost Visual Discrimination in Kids
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

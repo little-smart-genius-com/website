@@ -1,6 +1,6 @@
 # Best Holiday Card Making Crafts for Kids Printable Templates
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

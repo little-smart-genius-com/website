@@ -1,6 +1,6 @@
 # Free Maze Activity Boosts Problem-Solving Skills
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

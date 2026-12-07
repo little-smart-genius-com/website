@@ -1,6 +1,6 @@
 # Crafts to Reinforce School Topics: Multi-Sensory Guide
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

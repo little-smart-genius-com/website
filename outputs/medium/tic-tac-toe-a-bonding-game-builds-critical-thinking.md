@@ -1,6 +1,6 @@
 # Tic Tac Toe: A Bonding Game Builds Critical Thinking
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Word Pack: A Fun Spelling & Vocabulary Adventure for Kids
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Story-Based Crafts: 6 Activities for Child Development
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

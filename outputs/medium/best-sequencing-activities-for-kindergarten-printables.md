@@ -1,6 +1,6 @@
 # Best Sequencing Activities for Kindergarten Printables
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

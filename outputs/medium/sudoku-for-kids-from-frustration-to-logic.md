@@ -1,6 +1,6 @@
 # Sudoku for Kids: From Frustration to Logic
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

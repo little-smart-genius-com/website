@@ -1,6 +1,6 @@
 # Best Age Appropriate Painting Activities for Preschoolers
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

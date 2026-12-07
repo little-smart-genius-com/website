@@ -1,6 +1,6 @@
 # Fractions worksheets: pizza & food, 6 proven activities
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

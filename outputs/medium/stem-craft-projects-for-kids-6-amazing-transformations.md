@@ -1,6 +1,6 @@
 # STEM Craft Projects for Kids: 6 Amazing Transformations
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

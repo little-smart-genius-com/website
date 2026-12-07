@@ -1,6 +1,6 @@
 # Thanksgiving Word Searches Build Student Vocabulary
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Best Visual Memory Matching Games for Kids Printable PDF
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # 15 Minute Crafts for Kids: Bonding Through Creativity
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Ultimate Animal Mask Crafts with Printables
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Best Free DIY Multiplication Worksheets for Kids PDF
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

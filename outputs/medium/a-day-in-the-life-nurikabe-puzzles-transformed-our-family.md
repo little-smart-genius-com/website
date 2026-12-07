@@ -1,6 +1,6 @@
 # A Day in the Life: Nurikabe Puzzles Transformed Our Family
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

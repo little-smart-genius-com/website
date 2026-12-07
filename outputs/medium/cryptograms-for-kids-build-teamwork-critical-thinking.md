@@ -1,6 +1,6 @@
 # Cryptograms for Kids: Build Teamwork & Critical Thinking
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

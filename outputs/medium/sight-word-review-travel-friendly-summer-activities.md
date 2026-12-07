@@ -1,6 +1,6 @@
 # Sight Word Review: Travel-Friendly Summer Activities
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

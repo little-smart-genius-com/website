@@ -1,6 +1,6 @@
 # Tracing Worksheets for Toddlers: Pre-Writing Skills Guide
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

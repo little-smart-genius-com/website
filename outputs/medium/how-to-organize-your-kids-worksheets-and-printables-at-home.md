@@ -1,6 +1,6 @@
 # How to organize your kids worksheets and printables at home
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

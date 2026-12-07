@@ -1,6 +1,6 @@
 # Craft activities for kids to do with grandparents: Ultimate bonding guide
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Spring Math Worksheets for Kids: Track Progress in 6 Weeks
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

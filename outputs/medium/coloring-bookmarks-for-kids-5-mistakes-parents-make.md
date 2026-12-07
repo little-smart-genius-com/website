@@ -1,6 +1,6 @@
 # Coloring Bookmarks for Kids: 5 Mistakes Parents Make
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

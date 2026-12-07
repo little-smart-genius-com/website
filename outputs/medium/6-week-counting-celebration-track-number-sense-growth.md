@@ -1,6 +1,6 @@
 # 6-Week Counting Celebration: Track Number Sense Growth
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

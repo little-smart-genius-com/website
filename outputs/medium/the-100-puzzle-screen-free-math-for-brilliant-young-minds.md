@@ -1,6 +1,6 @@
 # The 100 Puzzle: Screen-Free Math for Brilliant Young Minds
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

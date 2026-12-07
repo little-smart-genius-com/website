@@ -1,6 +1,6 @@
 # Visual Scanning for Kids: 6-Week Progress Tracker
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Sports Coloring: 6 Creative Challenges for Active Kids
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

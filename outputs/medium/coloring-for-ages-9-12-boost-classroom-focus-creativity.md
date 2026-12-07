@@ -1,6 +1,6 @@
 # Coloring for Ages 9-12: Boost Classroom Focus & Creativity
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

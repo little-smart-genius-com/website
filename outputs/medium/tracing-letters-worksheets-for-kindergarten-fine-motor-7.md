@@ -1,6 +1,6 @@
 # Tracing Letters Worksheets for Kindergarten Fine Motor: 7
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

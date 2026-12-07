@@ -1,6 +1,6 @@
 # Spot the Difference Builds Kids' Visual Processing
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

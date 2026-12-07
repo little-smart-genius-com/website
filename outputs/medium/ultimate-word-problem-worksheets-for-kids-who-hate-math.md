@@ -1,6 +1,6 @@
 # Ultimate Word Problem Worksheets for Kids Who Hate Math
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

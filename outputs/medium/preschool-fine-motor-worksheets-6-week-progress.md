@@ -1,6 +1,6 @@
 # Preschool Fine Motor Worksheets: 6-Week Progress
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

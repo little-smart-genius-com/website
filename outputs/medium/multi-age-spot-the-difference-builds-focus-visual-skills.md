@@ -1,6 +1,6 @@
 # Multi-Age Spot the Difference Builds Focus & Visual Skills
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

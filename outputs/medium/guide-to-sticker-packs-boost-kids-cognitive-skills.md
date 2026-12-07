@@ -1,6 +1,6 @@
 # Guide to Sticker Packs: Boost Kids' Cognitive Skills
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

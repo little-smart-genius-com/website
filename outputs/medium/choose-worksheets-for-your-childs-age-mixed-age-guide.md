@@ -1,6 +1,6 @@
 # Choose Worksheets for Your Child's Age: Mixed-Age Guide
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

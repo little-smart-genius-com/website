@@ -1,6 +1,6 @@
 # Number Coloring Worksheets: Creative Gift Ideas for Counting
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

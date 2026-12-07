@@ -1,6 +1,6 @@
 # 15 Min Crafts for Kids: Quick Hands-On Beats Slow Projects
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

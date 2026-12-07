@@ -1,6 +1,6 @@
 # Coloring Bookmarks for Kids: Best Fun Activity
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

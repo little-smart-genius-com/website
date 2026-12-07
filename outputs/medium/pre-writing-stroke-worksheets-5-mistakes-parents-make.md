@@ -1,6 +1,6 @@
 # Pre-Writing Stroke Worksheets: 5 Mistakes Parents Make
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

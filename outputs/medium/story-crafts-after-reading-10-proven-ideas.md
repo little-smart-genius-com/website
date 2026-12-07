@@ -1,6 +1,6 @@
 # Story Crafts After Reading: 10 Proven Ideas
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

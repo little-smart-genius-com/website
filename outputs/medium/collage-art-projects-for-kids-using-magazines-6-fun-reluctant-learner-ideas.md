@@ -1,6 +1,6 @@
 # Collage art projects for kids using magazines: 6 fun reluctant learner ideas
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

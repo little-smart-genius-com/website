@@ -1,6 +1,6 @@
 # Best Math Fact Fluency Games for 3rd Graders at Home
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

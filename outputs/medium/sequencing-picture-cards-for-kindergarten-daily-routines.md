@@ -1,6 +1,6 @@
 # Sequencing Picture Cards for Kindergarten: Daily Routines
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

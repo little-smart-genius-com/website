@@ -1,6 +1,6 @@
 # Best Craft Projects for Kids to Learn Colors and Shapes
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

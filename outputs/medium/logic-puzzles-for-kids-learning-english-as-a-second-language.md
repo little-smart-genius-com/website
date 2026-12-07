@@ -1,6 +1,6 @@
 # Logic Puzzles for Kids Learning English as a Second Language
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

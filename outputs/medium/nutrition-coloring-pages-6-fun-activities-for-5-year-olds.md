@@ -1,6 +1,6 @@
 # Nutrition Coloring Pages: 6 Fun Activities for 5-Year-Olds
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

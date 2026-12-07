@@ -1,6 +1,6 @@
 # STEM craft stick challenges for kids: 6 screen-free projects
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

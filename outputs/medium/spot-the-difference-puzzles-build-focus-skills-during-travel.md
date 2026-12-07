@@ -1,6 +1,6 @@
 # Spot the Difference Puzzles Build Focus Skills During Travel
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

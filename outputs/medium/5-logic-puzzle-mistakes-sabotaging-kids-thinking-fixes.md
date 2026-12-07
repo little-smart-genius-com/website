@@ -1,6 +1,6 @@
 # 5 Logic Puzzle Mistakes Sabotaging Kids' Thinking & Fixes
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

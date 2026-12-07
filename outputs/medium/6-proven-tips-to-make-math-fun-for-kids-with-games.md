@@ -1,6 +1,6 @@
 # 6 proven tips to make math fun for kids with games
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

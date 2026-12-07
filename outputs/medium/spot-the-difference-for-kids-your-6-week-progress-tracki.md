@@ -1,6 +1,6 @@
 # Spot the Difference for Kids: Your 6-Week Progress Tracki
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Weather Crafts for Kids: 6 Hands-On Activities about Seasons
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

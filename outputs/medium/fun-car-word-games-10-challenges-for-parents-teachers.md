@@ -1,6 +1,6 @@
 # Fun car word games: 10 challenges for parents & teachers
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

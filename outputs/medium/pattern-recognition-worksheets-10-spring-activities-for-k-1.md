@@ -1,6 +1,6 @@
 # Pattern Recognition Worksheets: 10 Spring Activities for K-1
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

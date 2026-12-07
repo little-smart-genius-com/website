@@ -1,6 +1,6 @@
 # Wrap Up a Free CalcuDoku Puzzle for Your Child
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # 15-Min Kids Crafts: 5 Biggest Mistakes
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

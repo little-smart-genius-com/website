@@ -1,6 +1,6 @@
 # Spring Logic Puzzles for Kids Ages 6-10
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

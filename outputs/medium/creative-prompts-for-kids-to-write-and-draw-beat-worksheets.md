@@ -1,6 +1,6 @@
 # Creative Prompts for Kids to Write and Draw: Beat Worksheets
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

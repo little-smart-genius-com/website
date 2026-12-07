@@ -1,6 +1,6 @@
 # Brain Teasers Worksheets for Elementary: Ultimate Guide
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

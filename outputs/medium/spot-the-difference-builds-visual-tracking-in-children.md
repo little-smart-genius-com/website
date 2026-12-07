@@ -1,6 +1,6 @@
 # Spot the Difference Builds Visual Tracking in Children
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

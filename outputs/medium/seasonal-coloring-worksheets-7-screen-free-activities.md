@@ -1,6 +1,6 @@
 # Seasonal coloring worksheets: 7 screen-free activities
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # How to Help Anxious Kids with Calming Coloring Routines
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

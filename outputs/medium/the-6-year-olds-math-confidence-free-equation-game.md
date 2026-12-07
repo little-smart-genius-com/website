@@ -1,6 +1,6 @@
 # The 6-Year-Old’s Math Confidence: Free Equation Game
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

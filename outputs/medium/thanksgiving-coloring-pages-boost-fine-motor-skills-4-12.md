@@ -1,6 +1,6 @@
 # Thanksgiving Coloring Pages Boost Fine Motor Skills 4-12
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

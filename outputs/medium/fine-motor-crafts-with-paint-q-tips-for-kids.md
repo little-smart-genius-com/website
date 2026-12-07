@@ -1,6 +1,6 @@
 # Fine Motor Crafts with Paint & Q-tips for Kids
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

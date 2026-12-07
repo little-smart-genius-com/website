@@ -1,6 +1,6 @@
 # Printable Logic Puzzles: 6 Multi-Sensory Morning Benefits
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Skyscraper Beats Traditional Puzzles for Kids
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 
@@ -18,7 +18,7 @@ One of my favorite parts is the creative variations. The core game is fantastic,
 
 Here are a few actionable tips you can try right from the article: First, **start by solving a puzzle yourself and talking through your reasoning out loud**. This models the logical process for your child. Second, **for younger children, use physical blocks or even stacked cups instead of pencil and paper** to emphasize the hands-on, building aspect. Third, **if your child gets frustrated, flip the script and let them be the puzzle master**, creating a simple layout for you to figure out. This builds confidence and reinforces their understanding.
 
-The full article by David Moreau dives into all this and more, including a direct comparison with activities like Sudoku and building blocks, detailed age-specific strategies, and several creative twists to prevent the game from ever getting stale. It also explains exactly how this single activity efficiently targets critical thinking, spatial reasoning, and patience in a way that feels like pure play. If you’re looking for an engaging, screen-free challenge that will genuinely stretch your child’s mind without a mountain of materials, you’ll find the complete guide and a link to get your free downloadable worksheet in the full post. See how building a skyline can build a sharper thinker.
+The full article dives into all this and more, including a direct comparison with activities like Sudoku and building blocks, detailed age-specific strategies, and several creative twists to prevent the game from ever getting stale. It also explains exactly how this single activity efficiently targets critical thinking, spatial reasoning, and patience in a way that feels like pure play. If you’re looking for an engaging, screen-free challenge that will genuinely stretch your child’s mind without a mountain of materials, you’ll find the complete guide and a link to get your free downloadable worksheet in the full post. See how building a skyline can build a sharper thinker.
 
 ---
 

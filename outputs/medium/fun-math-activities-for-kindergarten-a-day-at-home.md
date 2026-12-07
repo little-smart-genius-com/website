@@ -1,6 +1,6 @@
 # Fun Math Activities for Kindergarten: A Day at Home
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

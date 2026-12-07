@@ -1,6 +1,6 @@
 # Coloring Bookmarks: Seasonal Art to Boost Kids' Creativity
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

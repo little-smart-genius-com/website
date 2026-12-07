@@ -1,6 +1,6 @@
 # Tic Tac Toe for Reluctant Learners: Sparks Critical Thinking
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

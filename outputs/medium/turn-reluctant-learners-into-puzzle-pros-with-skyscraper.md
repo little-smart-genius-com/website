@@ -1,6 +1,6 @@
 # Turn Reluctant Learners into Puzzle Pros with Skyscraper
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

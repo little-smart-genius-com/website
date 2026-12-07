@@ -1,6 +1,6 @@
 # Printable Ultimate Guide to Fine Motor Centers for Preschool
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

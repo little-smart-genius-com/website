@@ -1,6 +1,6 @@
 # Fine Motor Line & Path Mazes: A Day in the Life
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

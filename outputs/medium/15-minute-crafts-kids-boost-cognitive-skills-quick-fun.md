@@ -1,6 +1,6 @@
 # 15 Minute Crafts Kids Boost Cognitive Skills – Quick & Fun!
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

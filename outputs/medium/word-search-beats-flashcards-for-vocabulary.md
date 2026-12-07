@@ -1,6 +1,6 @@
 # Word Search Beats Flashcards for Vocabulary
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

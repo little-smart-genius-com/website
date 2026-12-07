@@ -1,6 +1,6 @@
 # Visual scanning puzzles for kids: 5 games for 6-year-olds
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

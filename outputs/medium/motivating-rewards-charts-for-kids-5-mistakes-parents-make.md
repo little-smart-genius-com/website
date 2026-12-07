@@ -1,6 +1,6 @@
 # Motivating Rewards Charts for Kids: 5 Mistakes Parents Make
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

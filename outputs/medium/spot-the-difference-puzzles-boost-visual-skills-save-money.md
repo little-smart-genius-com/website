@@ -1,6 +1,6 @@
 # Spot the Difference Puzzles Boost Visual Skills, Save Money
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

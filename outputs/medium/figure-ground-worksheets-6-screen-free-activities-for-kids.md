@@ -1,6 +1,6 @@
 # Figure-ground worksheets: 6 screen-free activities for kids
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

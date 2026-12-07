@@ -1,6 +1,6 @@
 # Cut & Glue Crafts for Kindergarten: 6 Proven Activities
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

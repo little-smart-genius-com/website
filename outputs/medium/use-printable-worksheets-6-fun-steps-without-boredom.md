@@ -1,6 +1,6 @@
 # Use printable worksheets: 6 fun steps without boredom
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

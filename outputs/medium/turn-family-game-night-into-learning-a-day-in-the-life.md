@@ -1,6 +1,6 @@
 # Turn Family Game Night into Learning: A Day in the Life
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

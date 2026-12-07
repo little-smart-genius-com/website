@@ -1,6 +1,6 @@
 # Craft ideas for kids with yarn and string: 6 activities
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Under Sea Color by Number Pages: 6 Teacher-Tested Activities
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

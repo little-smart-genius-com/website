@@ -1,6 +1,6 @@
 # How Thanksgiving Coloring Builds Fine Motor Skills in Kids
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

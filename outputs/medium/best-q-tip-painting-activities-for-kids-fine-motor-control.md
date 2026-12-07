@@ -1,6 +1,6 @@
 # Best Q-tip Painting Activities for Kids Fine Motor Control
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

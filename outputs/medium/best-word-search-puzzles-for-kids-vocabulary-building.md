@@ -1,6 +1,6 @@
 # Best Word Search Puzzles for Kids Vocabulary Building
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 
@@ -16,7 +16,7 @@ So, how do we make these tools work for every learner? The author shares brillia
 
 The article also dives into phonics enhancement, showing how finding a word like “CHIMP” can reinforce the “CH” and “MP” sounds in a way that feels like a discovery, not a lesson. The process of scanning, identifying, and circling words naturally builds the visual discrimination skills that are the bedrock of fluent reading. It’s a stealthy way to develop focus and pattern recognition, skills that benefit all kids, particularly those with ADHD who thrive on targeted, engaging tasks.
 
-The full article by Lina Bautista is packed with these kinds of insights. It walks you through specific techniques for designing inclusive puzzles and selecting the right ones for your child’s age and needs. You’ll find proven methods to turn a simple activity into a powerful tool for building confidence alongside vocabulary. If you’re looking for a way to support your child’s reading journey that feels more like play and less like pressure, you’ll discover a wealth of practical, compassionate strategies waiting for you. See how our specially designed **Little Smart Genius Vocabulary Builders** can be the perfect starting point for this adventure.
+The full article is packed with these kinds of insights. It walks you through specific techniques for designing inclusive puzzles and selecting the right ones for your child’s age and needs. You’ll find proven methods to turn a simple activity into a powerful tool for building confidence alongside vocabulary. If you’re looking for a way to support your child’s reading journey that feels more like play and less like pressure, you’ll discover a wealth of practical, compassionate strategies waiting for you. See how our specially designed **Little Smart Genius Vocabulary Builders** can be the perfect starting point for this adventure.
 
 ---
 

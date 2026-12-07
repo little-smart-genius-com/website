@@ -1,6 +1,6 @@
 # Streets-Themed Spot Difference Boosts Perception 6-Year-Olds
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

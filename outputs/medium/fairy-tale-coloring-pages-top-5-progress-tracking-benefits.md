@@ -1,6 +1,6 @@
 # Fairy Tale Coloring Pages: Top 5 Progress Tracking Benefits
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

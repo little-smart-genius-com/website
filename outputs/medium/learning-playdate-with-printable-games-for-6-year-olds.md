@@ -1,6 +1,6 @@
 # Learning Playdate with Printable Games for 6-Year-Olds
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

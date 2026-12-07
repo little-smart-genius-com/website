@@ -1,6 +1,6 @@
 # Stop Boring Worksheets! Free Clip Art Beats Games & Kits
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

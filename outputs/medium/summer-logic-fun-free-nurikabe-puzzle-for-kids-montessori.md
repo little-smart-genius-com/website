@@ -1,6 +1,6 @@
 # Summer Logic Fun: Free Nurikabe Puzzle for Kids (Montessori)
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

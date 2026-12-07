@@ -1,6 +1,6 @@
 # Sentence Building Worksheets for Kids Learning Grammar
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

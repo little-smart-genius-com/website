@@ -1,6 +1,6 @@
 # Spring into Risk Assessment with Mine Finder
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

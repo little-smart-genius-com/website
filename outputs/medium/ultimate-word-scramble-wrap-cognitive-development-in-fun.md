@@ -1,6 +1,6 @@
 # Ultimate Word Scramble: Wrap Cognitive Development in Fun
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

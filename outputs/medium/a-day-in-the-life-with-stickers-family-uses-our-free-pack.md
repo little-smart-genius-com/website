@@ -1,6 +1,6 @@
 # A Day in the Life with Stickers: Family Uses Our Free Pack
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

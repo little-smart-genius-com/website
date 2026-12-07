@@ -1,6 +1,6 @@
 # Best Math Fact Practice Worksheets for Kids with Answer Keys
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

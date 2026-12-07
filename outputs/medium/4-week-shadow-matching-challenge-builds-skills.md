@@ -1,6 +1,6 @@
 # 4-Week Shadow Matching Challenge Builds Skills
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

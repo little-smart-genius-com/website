@@ -1,6 +1,6 @@
 # Word Search Puzzles Boost Spelling Skills This Thanksgiving
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

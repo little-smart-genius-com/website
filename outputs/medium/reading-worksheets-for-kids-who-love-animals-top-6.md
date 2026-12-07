@@ -1,6 +1,6 @@
 # Reading Worksheets for Kids Who Love Animals: Top 6
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Multi-Sensory Puzzles to Improve Attention in Children
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

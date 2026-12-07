@@ -1,6 +1,6 @@
 # Parent guide: Mazes & logic puzzles for learning
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

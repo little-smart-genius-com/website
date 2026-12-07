@@ -1,6 +1,6 @@
 # Logic activities for STEM learning: 6 proven ways
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

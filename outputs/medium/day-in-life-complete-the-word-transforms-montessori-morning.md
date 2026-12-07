@@ -1,6 +1,6 @@
 # Day in Life: Complete the Word Transforms Montessori Morning
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

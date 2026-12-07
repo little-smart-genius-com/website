@@ -1,6 +1,6 @@
 # How Word Search Worksheets Boost Reading Skills on the Go
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

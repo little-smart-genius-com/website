@@ -1,6 +1,6 @@
 # How the 100 Puzzle Transforms Math Learning
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

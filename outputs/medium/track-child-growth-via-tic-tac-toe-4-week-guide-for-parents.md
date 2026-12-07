@@ -1,6 +1,6 @@
 # Track Child Growth via Tic Tac Toe: 4-Week Guide for Parents
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

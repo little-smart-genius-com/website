@@ -1,6 +1,6 @@
 # Best Picture Matching Worksheets for 6-Year-Olds Printable
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

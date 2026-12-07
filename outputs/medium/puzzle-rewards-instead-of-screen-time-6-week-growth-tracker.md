@@ -1,6 +1,6 @@
 # Puzzle Rewards Instead of Screen Time: 6-Week Growth Tracker
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

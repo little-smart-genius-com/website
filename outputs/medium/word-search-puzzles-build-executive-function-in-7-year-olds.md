@@ -1,6 +1,6 @@
 # Word Search Puzzles Build Executive Function in 7-Year-Olds
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

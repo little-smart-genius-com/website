@@ -1,6 +1,6 @@
 # Mine Finder for Kids: A Day in the Life of Logical Thinking
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

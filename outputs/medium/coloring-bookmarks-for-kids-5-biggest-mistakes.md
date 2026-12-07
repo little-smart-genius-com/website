@@ -1,6 +1,6 @@
 # Coloring Bookmarks for Kids: 5 Biggest Mistakes
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

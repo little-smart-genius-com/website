@@ -1,6 +1,6 @@
 # Best Fun Problem Solving Games for Children at Home
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

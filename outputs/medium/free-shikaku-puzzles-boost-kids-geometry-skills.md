@@ -1,6 +1,6 @@
 # Free Shikaku Puzzles Boost Kids' Geometry Skills
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

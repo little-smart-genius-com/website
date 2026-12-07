@@ -1,6 +1,6 @@
 # How Thanksgiving Word Searches Strengthen Parent-Child Bonds
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

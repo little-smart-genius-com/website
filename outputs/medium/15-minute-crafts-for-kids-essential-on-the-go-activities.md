@@ -1,6 +1,6 @@
 # 15-Minute Crafts for Kids: Essential On-the-Go Activities
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

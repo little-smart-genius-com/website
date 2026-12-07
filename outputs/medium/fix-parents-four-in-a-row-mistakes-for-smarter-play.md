@@ -1,6 +1,6 @@
 # Fix Parents' Four in a Row Mistakes for Smarter Play
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

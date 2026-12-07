@@ -1,6 +1,6 @@
 # Seasonal Spring & Easter Crafts for Kids: Learning Growth
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Visual Perception Worksheets for Kids: Simple Shapes
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

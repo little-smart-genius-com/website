@@ -1,6 +1,6 @@
 # Kids' Holiday Crafts: Science-Backed Fine Motor Activities
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

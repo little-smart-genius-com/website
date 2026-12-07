@@ -1,6 +1,6 @@
 # Bi-Lingual Matching: Turning Kids into Word Wizards
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

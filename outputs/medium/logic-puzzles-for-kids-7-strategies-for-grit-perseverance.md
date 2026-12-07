@@ -1,6 +1,6 @@
 # Logic Puzzles for Kids: 7 Strategies for Grit & Perseverance
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

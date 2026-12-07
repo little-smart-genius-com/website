@@ -1,6 +1,6 @@
 # 10 Science-Backed Craft Ideas for Kids (Minimal Supplies)
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

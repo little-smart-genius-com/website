@@ -1,6 +1,6 @@
 # Word Puzzles Boost Multi-Sensory Reading for Ages 4-12
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

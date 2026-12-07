@@ -1,6 +1,6 @@
 # Reading Response Worksheets After Storytime: 6 Free Ideas
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Logic Puzzle PDFs for Kids Road Trips: Creative Gift Guide
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

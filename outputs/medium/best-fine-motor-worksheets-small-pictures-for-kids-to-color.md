@@ -1,6 +1,6 @@
 # Best Fine Motor Worksheets: Small Pictures for Kids to Color
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Writing Prompts: Adventures & Superheroes - 6-Week Guide
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

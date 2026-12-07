@@ -1,6 +1,6 @@
 # How Picture Puzzles Strengthen Parent-Child Bonds
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

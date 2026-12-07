@@ -1,6 +1,6 @@
 # Unlock Your Child's Brain Power with Logic Puzzle (Adult)
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

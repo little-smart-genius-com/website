@@ -1,6 +1,6 @@
 # From Frustration to Focus: Word Search Boosts Reading Skills
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

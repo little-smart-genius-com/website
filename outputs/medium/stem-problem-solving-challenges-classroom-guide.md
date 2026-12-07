@@ -1,6 +1,6 @@
 # STEM Problem Solving Challenges: Classroom Guide
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

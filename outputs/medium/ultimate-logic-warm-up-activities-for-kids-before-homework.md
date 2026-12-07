@@ -1,6 +1,6 @@
 # Ultimate Logic Warm Up Activities for Kids Before Homework
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

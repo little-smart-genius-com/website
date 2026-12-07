@@ -1,6 +1,6 @@
 # Grandparent-Child Craft: 6 Multi-Sensory Adventures
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

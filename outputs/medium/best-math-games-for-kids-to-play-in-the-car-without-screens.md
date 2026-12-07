@@ -1,6 +1,6 @@
 # Best Math Games for Kids to Play in the Car Without Screens
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

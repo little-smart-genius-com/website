@@ -1,6 +1,6 @@
 # How Word Search Boost Reading Skills Without Screens
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

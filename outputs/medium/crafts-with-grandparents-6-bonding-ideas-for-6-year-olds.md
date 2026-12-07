@@ -1,6 +1,6 @@
 # Crafts with Grandparents: 6 Bonding Ideas for 6-Year-Olds
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

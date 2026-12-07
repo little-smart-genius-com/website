@@ -1,6 +1,6 @@
 # Preschool Counting Printable: Track Progress in 4-6 Weeks
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

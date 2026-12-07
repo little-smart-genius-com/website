@@ -1,6 +1,6 @@
 # Hidden Pictures in Busy Scenes: Boost Kids Cognitive Skills
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

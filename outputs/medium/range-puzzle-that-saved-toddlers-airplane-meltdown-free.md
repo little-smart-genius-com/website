@@ -1,6 +1,6 @@
 # Range Puzzle That Saved Toddler's Airplane Meltdown — Free
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

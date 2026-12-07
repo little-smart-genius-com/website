@@ -1,6 +1,6 @@
 # The Brain-Building Power of Logic Puzzles for Kids
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

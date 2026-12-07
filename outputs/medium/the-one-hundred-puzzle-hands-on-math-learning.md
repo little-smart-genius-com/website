@@ -1,6 +1,6 @@
 # The One Hundred Puzzle: Hands-On Math Learning
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Thanksgiving Coloring Pages: Motor Skills & Creativity(4-12)
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

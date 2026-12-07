@@ -1,6 +1,6 @@
 # Craft ideas for kids: 6 sensory learning activities
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

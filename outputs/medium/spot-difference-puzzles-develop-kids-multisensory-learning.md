@@ -1,6 +1,6 @@
 # Spot Difference Puzzles Develop Kids' Multisensory Learning
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

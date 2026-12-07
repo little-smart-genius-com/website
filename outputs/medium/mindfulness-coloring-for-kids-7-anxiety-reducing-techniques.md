@@ -1,6 +1,6 @@
 # Mindfulness Coloring for Kids: 7 Anxiety-Reducing Techniques
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

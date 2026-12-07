@@ -1,6 +1,6 @@
 # Boost Child's Number Sense: Science-Backed Math Pack (Free)
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

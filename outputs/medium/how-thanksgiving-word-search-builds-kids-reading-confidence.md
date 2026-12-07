@@ -1,6 +1,6 @@
 # How Thanksgiving Word Search Builds Kids' Reading Confidence
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

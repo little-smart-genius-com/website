@@ -1,6 +1,6 @@
 # How Thanksgiving Word Search Games Build Vocabulary Throu
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

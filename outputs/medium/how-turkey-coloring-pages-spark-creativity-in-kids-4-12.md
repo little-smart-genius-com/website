@@ -1,6 +1,6 @@
 # How Turkey Coloring Pages Spark Creativity in Kids 4-12
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

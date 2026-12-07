@@ -1,6 +1,6 @@
 # Logic puzzle worksheets: read clues, 7 portable activities
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

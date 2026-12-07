@@ -1,6 +1,6 @@
 # How Spot the Difference Builds Focus in Reluctant Learners
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

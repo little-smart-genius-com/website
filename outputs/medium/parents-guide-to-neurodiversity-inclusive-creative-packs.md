@@ -1,6 +1,6 @@
 # Parents' Guide to Neurodiversity-Inclusive Creative Packs
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

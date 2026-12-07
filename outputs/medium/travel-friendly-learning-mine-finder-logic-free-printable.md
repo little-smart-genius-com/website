@@ -1,6 +1,6 @@
 # Travel-Friendly Learning: Mine Finder Logic (Free Printable)
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

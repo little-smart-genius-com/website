@@ -1,6 +1,6 @@
 # Classroom Craft Centers: Printable Patterns & Strategies
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

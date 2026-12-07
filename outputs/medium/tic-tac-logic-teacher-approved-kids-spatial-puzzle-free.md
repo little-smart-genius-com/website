@@ -1,6 +1,6 @@
 # Tic Tac Logic: Teacher-Approved Kids' Spatial Puzzle (Free)
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

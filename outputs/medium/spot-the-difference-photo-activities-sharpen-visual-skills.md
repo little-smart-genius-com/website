@@ -1,6 +1,6 @@
 # Spot the Difference (Photo) Activities Sharpen Visual Skills
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

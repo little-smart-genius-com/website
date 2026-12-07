@@ -1,6 +1,6 @@
 # Best Word Puzzle Packets for Kids Who Finish Work Early
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

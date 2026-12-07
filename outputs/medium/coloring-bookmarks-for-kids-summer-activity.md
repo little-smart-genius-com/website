@@ -1,6 +1,6 @@
 # Coloring Bookmarks for Kids: Summer Activity
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

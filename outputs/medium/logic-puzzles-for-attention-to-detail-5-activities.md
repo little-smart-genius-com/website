@@ -1,6 +1,6 @@
 # Logic Puzzles for Attention to Detail: 5 Activities
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Nature Mandala Coloring for Kids & Parents: Bonding Activity
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

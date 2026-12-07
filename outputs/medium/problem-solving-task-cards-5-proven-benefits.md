@@ -1,6 +1,6 @@
 # Problem Solving Task Cards: 5 Proven Benefits
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

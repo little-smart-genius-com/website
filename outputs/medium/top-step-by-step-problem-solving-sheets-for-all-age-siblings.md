@@ -1,6 +1,6 @@
 # Top Step-by-Step Problem Solving Sheets for All-Age Siblings
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

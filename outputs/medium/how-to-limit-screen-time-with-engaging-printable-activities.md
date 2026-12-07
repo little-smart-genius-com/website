@@ -1,6 +1,6 @@
 # How to Limit Screen Time with Engaging Printable Activities
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

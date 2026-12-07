@@ -1,6 +1,6 @@
 # Thanksgiving Word Search: Top 5 Mistakes Parents Make
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

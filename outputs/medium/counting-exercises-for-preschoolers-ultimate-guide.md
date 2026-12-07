@@ -1,6 +1,6 @@
 # Counting Exercises for Preschoolers: Ultimate Guide
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

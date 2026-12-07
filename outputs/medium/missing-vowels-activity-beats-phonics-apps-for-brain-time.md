@@ -1,6 +1,6 @@
 # Missing Vowels Activity Beats Phonics Apps for Brain Time
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

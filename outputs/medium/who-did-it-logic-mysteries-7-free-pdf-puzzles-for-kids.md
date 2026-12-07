@@ -1,6 +1,6 @@
 # Who Did It Logic Mysteries: 7 Free PDF Puzzles for Kids
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Quiet Time Fine Motor Activities for Kids with Minimal Mess: Top 15
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

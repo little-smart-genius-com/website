@@ -1,6 +1,6 @@
 # Laugh Your Way to Learning: Age 6 Joke Book for Kids
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

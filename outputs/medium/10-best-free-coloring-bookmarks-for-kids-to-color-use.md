@@ -1,6 +1,6 @@
 # 10 Best Free Coloring Bookmarks for Kids to Color & Use
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

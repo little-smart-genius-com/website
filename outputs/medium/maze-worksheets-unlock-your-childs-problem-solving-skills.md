@@ -1,6 +1,6 @@
 # Maze Worksheets: Unlock Your Child's Problem-Solving Skills
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

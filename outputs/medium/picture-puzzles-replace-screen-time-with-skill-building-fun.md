@@ -1,6 +1,6 @@
 # Picture Puzzles Replace Screen Time with Skill-Building Fun
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

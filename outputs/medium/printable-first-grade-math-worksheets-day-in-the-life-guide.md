@@ -1,6 +1,6 @@
 # Printable First Grade Math Worksheets: Day in the Life Guide
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # How Spot the Difference Puzzles Build Focus in 7-Year-Olds
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

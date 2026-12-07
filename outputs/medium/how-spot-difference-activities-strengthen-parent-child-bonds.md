@@ -1,6 +1,6 @@
 # How Spot Difference Activities Strengthen Parent-Child Bonds
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

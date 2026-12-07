@@ -1,6 +1,6 @@
 # Beyond Screens: Mazes for Kids Beat Digital Games
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

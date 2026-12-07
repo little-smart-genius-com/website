@@ -1,6 +1,6 @@
 # How Word Search Puzzles Transform Reading Skills in Children
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

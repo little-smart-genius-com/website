@@ -1,6 +1,6 @@
 # Swap Screen Time for Tic Tac Logic: Brain-Boosting Kids Game
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

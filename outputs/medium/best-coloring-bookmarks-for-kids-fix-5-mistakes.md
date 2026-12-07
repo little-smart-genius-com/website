@@ -1,6 +1,6 @@
 # Best Coloring Bookmarks for Kids: Fix 5 Mistakes
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

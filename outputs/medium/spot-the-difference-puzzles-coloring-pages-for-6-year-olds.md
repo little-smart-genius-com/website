@@ -1,6 +1,6 @@
 # Spot the Difference Puzzles & Coloring Pages for 6-Year-Olds
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

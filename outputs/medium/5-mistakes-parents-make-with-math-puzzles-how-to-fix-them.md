@@ -1,6 +1,6 @@
 # 5 Mistakes Parents Make with Math Puzzles & How to Fix Them
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

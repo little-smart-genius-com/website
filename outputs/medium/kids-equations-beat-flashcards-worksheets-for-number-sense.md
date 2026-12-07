@@ -1,6 +1,6 @@
 # Kids' Equations Beat Flashcards, Worksheets for Number Sense
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

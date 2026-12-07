@@ -1,6 +1,6 @@
 # Free Printable Sudoku for Kids: Budget Logic Brain Fun
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

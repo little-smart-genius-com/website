@@ -1,6 +1,6 @@
 # Multiplication Games for 3rd Graders: 6 Fun Activities
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

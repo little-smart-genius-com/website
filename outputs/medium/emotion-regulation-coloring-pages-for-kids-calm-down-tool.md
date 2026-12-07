@@ -1,6 +1,6 @@
 # Emotion Regulation Coloring Pages for Kids: Calm Down Tool
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

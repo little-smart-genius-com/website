@@ -1,6 +1,6 @@
 # Alphabet worksheets for preschoolers: Ultimate guide
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

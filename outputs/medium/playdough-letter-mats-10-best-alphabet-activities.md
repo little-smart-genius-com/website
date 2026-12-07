@@ -1,6 +1,6 @@
 # Playdough Letter Mats: 10 Best Alphabet Activities
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

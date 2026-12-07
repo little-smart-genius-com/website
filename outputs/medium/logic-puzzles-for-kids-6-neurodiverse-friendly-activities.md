@@ -1,6 +1,6 @@
 # Logic puzzles for kids: 6 neurodiverse-friendly activities
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

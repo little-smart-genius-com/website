@@ -1,6 +1,6 @@
 # 15 Min Crafts for Kids: 6 Budget Ideas Boost Development
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

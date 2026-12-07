@@ -1,6 +1,6 @@
 # Best Hands-On Math Activities for Visual Learners
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

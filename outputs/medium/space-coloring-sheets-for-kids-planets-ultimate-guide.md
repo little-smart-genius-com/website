@@ -1,6 +1,6 @@
 # Space coloring sheets for kids planets: Ultimate guide
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

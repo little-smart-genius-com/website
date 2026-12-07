@@ -1,6 +1,6 @@
 # How Spot the Difference Builds Focus Without Screens
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

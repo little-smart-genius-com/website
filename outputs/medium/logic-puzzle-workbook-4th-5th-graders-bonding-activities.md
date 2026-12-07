@@ -1,6 +1,6 @@
 # Logic Puzzle Workbook 4th & 5th Graders: Bonding Activities
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

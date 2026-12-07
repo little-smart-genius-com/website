@@ -1,6 +1,6 @@
 # Space Coloring Sheets: Fun for Reluctant Learners
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Replace Screen Time with Spot the Difference Puzzles
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

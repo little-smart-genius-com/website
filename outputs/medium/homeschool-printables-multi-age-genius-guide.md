@@ -1,6 +1,6 @@
 # Homeschool Printables: Multi-Age Genius Guide
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Motivating Reward Charts for Kids: 7 Proven Designs
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

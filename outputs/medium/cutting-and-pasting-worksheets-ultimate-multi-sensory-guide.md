@@ -1,6 +1,6 @@
 # Cutting and Pasting Worksheets: Ultimate Multi-Sensory Guide
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

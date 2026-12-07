@@ -1,6 +1,6 @@
 # Hangman for Kids: Classroom-Proven Spelling Game
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

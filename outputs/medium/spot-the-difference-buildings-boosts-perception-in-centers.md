@@ -1,6 +1,6 @@
 # Spot the Difference (Buildings) Boosts Perception in Centers
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

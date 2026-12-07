@@ -1,6 +1,6 @@
 # Best Number Puzzles for Kids to Improve Math Skills
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

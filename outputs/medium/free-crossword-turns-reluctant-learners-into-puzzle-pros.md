@@ -1,6 +1,6 @@
 # Free Crossword Turns Reluctant Learners into Puzzle Pros
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

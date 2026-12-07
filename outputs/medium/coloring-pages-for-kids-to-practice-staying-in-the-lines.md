@@ -1,6 +1,6 @@
 # Coloring Pages for Kids to Practice Staying in the Lines
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

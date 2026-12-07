@@ -1,6 +1,6 @@
 # How Portable Word Search Games Boost Reading Skills on the Go
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

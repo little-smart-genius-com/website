@@ -1,6 +1,6 @@
 # Beat Winter Blues: Free Tic Tac Toe Games for Kids
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

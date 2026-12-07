@@ -1,6 +1,6 @@
 # Vehicles Color by Number Worksheets for Kids: Top 7 Benefits
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

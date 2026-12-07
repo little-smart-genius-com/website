@@ -1,6 +1,6 @@
 # Cryptogram for Kids: Brain-Boosting Puzzle vs. Word Searches
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

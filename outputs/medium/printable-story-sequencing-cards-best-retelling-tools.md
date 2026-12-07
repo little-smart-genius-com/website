@@ -1,6 +1,6 @@
 # Printable Story Sequencing Cards: Best Retelling Tools
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Logic Puzzles for Kids Learning ESL: 7 Fun Ideas
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

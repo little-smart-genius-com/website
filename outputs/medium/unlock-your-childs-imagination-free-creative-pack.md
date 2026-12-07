@@ -1,6 +1,6 @@
 # Unlock Your Child's Imagination: Free Creative Pack
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Free logic challenge for kids 6-10: Multi-sensory puzzles
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

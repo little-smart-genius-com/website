@@ -1,6 +1,6 @@
 # Track Your Child's 6-Week Learning Milestones with Free Pack
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # How to Teach Critical Thinking to Kids with Puzzles
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

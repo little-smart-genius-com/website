@@ -1,6 +1,6 @@
 # 15 Minute Crafts for Kids: 6 Fun Challenges to Boost Skills
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

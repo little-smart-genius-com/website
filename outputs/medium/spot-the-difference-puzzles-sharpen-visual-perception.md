@@ -1,6 +1,6 @@
 # Spot the Difference Puzzles Sharpen Visual Perception
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

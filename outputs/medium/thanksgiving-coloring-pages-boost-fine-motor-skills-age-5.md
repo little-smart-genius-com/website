@@ -1,6 +1,6 @@
 # Thanksgiving Coloring Pages Boost Fine Motor Skills (Age 5)
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

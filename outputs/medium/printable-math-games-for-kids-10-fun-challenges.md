@@ -1,6 +1,6 @@
 # Printable Math Games for Kids: 10 Fun Challenges
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

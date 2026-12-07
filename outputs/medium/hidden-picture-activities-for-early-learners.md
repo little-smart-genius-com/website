@@ -1,6 +1,6 @@
 # Hidden Picture Activities for Early Learners
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

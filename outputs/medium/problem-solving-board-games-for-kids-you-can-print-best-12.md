@@ -1,6 +1,6 @@
 # Problem Solving Board Games for Kids You Can Print – Best 12
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

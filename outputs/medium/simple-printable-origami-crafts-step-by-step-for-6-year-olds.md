@@ -1,6 +1,6 @@
 # Simple printable origami crafts step by step for 6-year-olds
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

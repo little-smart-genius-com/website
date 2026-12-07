@@ -1,6 +1,6 @@
 # Four in a Row for Kids: Bonding That Builds Sharp Minds
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

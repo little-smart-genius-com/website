@@ -1,6 +1,6 @@
 # Holiday Logic Puzzles for Kids: 7 Printable PDF Activities
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

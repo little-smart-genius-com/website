@@ -1,6 +1,6 @@
 # Fine motor crafts to build hand strength: 30+ fun ideas
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

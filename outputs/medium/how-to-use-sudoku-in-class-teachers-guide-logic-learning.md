@@ -1,6 +1,6 @@
 # How to Use Sudoku in Class: Teacher's Guide Logic & Learning
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

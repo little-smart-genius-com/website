@@ -1,6 +1,6 @@
 # Dot to dot worksheets for kids: 5 bonding activities
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

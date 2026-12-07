@@ -1,6 +1,6 @@
 # Free Montessori Kids Cookbook Transforms Family Meals
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

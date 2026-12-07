@@ -1,6 +1,6 @@
 # Creative writing story starters for kids: 7 visual prompts
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

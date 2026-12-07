@@ -1,6 +1,6 @@
 # Best Therapeutic Coloring Pages for Anxious Children
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

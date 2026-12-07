@@ -1,6 +1,6 @@
 # Ultimate Rainy Day Creative Challenges for Kids at Home
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

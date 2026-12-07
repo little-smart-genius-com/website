@@ -1,6 +1,6 @@
 # Spot the Difference Puzzles Boost Visual Perception in Kids
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

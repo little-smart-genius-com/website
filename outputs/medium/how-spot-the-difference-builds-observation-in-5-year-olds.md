@@ -1,6 +1,6 @@
 # How Spot the Difference Builds Observation in 5-Year-Olds
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

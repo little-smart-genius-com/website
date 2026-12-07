@@ -1,6 +1,6 @@
 # Free Printable Logic Challenge Book for Kids Ages 6-10
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

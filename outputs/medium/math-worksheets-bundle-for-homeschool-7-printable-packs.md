@@ -1,6 +1,6 @@
 # Math Worksheets Bundle for Homeschool: 7 Printable Packs
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # One Family's Day Transformed by Logic Pack
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

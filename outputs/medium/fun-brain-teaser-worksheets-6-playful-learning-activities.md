@@ -1,6 +1,6 @@
 # Fun brain teaser worksheets: 6 playful learning activities
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

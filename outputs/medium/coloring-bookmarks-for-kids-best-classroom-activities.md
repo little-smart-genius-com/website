@@ -1,6 +1,6 @@
 # Coloring bookmarks for kids: Best classroom activities
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

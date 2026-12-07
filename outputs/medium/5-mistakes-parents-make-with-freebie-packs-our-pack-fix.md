@@ -1,6 +1,6 @@
 # 5 Mistakes Parents Make with Freebie Packs & Our Pack Fix
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

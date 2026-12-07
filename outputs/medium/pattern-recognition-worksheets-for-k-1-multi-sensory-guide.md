@@ -1,6 +1,6 @@
 # Pattern Recognition Worksheets for K-1: Multi-Sensory Guide
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

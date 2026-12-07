@@ -1,6 +1,6 @@
 # Homework alternatives: 6 science-backed activities
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Printable Logic Puzzles for 1st and 2nd Graders
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

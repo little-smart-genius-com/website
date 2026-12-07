@@ -1,6 +1,6 @@
 # Best How to Create a Learning Routine for Kids at Home
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 
@@ -18,7 +18,7 @@ Another key takeaway is the **focus on scoring and tracking**. This isn’t abou
 
 The ultimate goal is weaving these challenges into a seamless **daily routine structure**. The article provides a blueprint for turning your existing educational resources—from flashcards to storybooks—into parts of a cohesive adventure. It outlines how to structure a day where learning feels like play, moving from one engaging "level" to the next without the dreaded battle of wills.
 
-Ready to transform your home learning experience? The full article by Rachel Nguyen dives deep into each of these sections, offering the complete "how-to" you need. You’ll get detailed examples of cognitive skill challenges, a step-by-step guide to building your own gamified routine, and the psychological insights behind why this method works so well. If you’re tired of the daily tug-of-war and want to see your child genuinely excited about learning, this is your next read. Discover how to turn everyday lessons into an achievement journey they’ll ask to play again tomorrow.
+Ready to transform your home learning experience? The full article dives deep into each of these sections, offering the complete "how-to" you need. You’ll get detailed examples of cognitive skill challenges, a step-by-step guide to building your own gamified routine, and the psychological insights behind why this method works so well. If you’re tired of the daily tug-of-war and want to see your child genuinely excited about learning, this is your next read. Discover how to turn everyday lessons into an achievement journey they’ll ask to play again tomorrow.
 
 ---
 

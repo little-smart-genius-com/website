@@ -1,6 +1,6 @@
 # Crafts for kids in 15 min: 6 science-backed activities
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Free Vocabulary Games Boost Child’s Brain Development
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

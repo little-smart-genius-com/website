@@ -1,6 +1,6 @@
 # One Hundred Puzzle: Portable Brain Game for Kids on the Go
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

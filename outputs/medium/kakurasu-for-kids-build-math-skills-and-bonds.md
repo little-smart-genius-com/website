@@ -1,6 +1,6 @@
 # Kakurasu for Kids: Build Math Skills and Bonds
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

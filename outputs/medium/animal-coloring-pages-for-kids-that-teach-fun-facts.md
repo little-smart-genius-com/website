@@ -1,6 +1,6 @@
 # Animal coloring pages for kids that teach fun facts
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

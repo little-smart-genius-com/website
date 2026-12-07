@@ -1,6 +1,6 @@
 # Cutting Practice for Kids PDF: 6 Creative Learning Gifts
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

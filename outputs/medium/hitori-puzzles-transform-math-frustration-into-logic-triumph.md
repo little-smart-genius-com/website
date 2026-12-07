@@ -1,6 +1,6 @@
 # Hitori Puzzles Transform Math Frustration into Logic Triumph
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

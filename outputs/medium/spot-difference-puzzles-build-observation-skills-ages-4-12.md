@@ -1,6 +1,6 @@
 # Spot Difference Puzzles Build Observation Skills (Ages 4-12)
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

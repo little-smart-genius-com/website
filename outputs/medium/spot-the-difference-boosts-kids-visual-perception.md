@@ -1,6 +1,6 @@
 # Spot the Difference Boosts Kids' Visual Perception
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

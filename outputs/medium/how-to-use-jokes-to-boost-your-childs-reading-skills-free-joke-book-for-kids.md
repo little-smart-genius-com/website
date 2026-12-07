@@ -1,6 +1,6 @@
 # How to Use Jokes to Boost Your Child's Reading Skills (Free Joke Book for Kids)
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

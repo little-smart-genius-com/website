@@ -1,6 +1,6 @@
 # Spot the difference puzzle: Boost parent-teacher bonds
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

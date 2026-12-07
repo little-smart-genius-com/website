@@ -1,6 +1,6 @@
 # Best Printable Coloring Pages for Kids Educational
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

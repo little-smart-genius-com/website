@@ -1,6 +1,6 @@
 # Science-Backed Preschool Coloring Worksheets
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

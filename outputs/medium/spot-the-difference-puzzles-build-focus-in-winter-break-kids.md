@@ -1,6 +1,6 @@
 # Spot-the-Difference Puzzles Build Focus in Winter-Break Kids
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Back to school coloring pages - portable fun
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

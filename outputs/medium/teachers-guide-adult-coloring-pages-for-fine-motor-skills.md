@@ -1,6 +1,6 @@
 # Teacher's Guide: Adult Coloring Pages for Fine Motor Skills
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

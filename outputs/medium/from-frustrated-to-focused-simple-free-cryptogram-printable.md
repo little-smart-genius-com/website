@@ -1,6 +1,6 @@
 # From Frustrated to Focused: Simple Free Cryptogram Printable
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # From Frustrated to Focused: A Math Puzzle Breakthrough
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

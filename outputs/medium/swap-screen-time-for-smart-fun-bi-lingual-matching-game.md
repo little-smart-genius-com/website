@@ -1,6 +1,6 @@
 # Swap Screen Time for Smart Fun: Bi-Lingual Matching Game
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

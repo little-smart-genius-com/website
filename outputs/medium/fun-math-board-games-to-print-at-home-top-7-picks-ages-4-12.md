@@ -1,6 +1,6 @@
 # Fun math board games to print at home: Top 7 picks ages 4-12
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

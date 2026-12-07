@@ -1,6 +1,6 @@
 # Rainy Day Art Challenge Cards for Kids: 6 Ideas
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

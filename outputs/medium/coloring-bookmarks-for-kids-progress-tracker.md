@@ -1,6 +1,6 @@
 # Coloring Bookmarks for Kids: Progress Tracker
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

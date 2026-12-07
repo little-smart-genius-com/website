@@ -1,6 +1,6 @@
 # Back to school math review worksheets - creative gifts
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

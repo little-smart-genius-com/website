@@ -1,6 +1,6 @@
 # Calm Down Corner Visual Puzzles: 6 Calming Activities
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

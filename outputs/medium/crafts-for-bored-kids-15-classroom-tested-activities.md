@@ -1,6 +1,6 @@
 # Crafts for bored kids: 15 classroom-tested activities
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

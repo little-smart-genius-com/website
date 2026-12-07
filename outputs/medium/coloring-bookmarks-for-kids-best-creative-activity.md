@@ -1,6 +1,6 @@
 # Coloring Bookmarks for Kids: Best Creative Activity
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

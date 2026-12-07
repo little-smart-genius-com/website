@@ -1,6 +1,6 @@
 # Craft activities for kids: Following directions family day
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

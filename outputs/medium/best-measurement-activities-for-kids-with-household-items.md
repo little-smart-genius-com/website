@@ -1,6 +1,6 @@
 # Best Measurement Activities for Kids with Household Items
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

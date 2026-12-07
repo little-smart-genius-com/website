@@ -1,6 +1,6 @@
 # Math Journal Prompts: Neurodiversity-Inclusive Tools
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

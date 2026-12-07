@@ -1,6 +1,6 @@
 # Free addition worksheets for 1st: 6 screen-free activities
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

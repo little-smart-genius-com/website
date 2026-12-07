@@ -1,6 +1,6 @@
 # Visual Perception Workbook Kids Ages 4-8: Top 6 Activities
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

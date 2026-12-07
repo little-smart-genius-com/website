@@ -1,6 +1,6 @@
 # Preschool Counting Mats: 6 Screen-Free Activities
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

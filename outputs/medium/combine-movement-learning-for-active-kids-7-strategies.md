@@ -1,6 +1,6 @@
 # Combine movement & learning for active kids: 7 strategies
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

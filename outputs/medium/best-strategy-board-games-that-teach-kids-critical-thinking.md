@@ -1,6 +1,6 @@
 # Best Strategy Board Games That Teach Kids Critical Thinking
 
-*By Rachel Nguyen · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

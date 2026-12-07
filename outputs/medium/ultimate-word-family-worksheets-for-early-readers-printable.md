@@ -1,6 +1,6 @@
 # Ultimate Word Family Worksheets for Early Readers Printable
 
-*By Lina Bautista · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

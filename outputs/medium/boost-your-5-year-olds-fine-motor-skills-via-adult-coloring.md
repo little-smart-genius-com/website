@@ -1,6 +1,6 @@
 # Boost Your 5-Year-Old's Fine Motor Skills via Adult Coloring
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Daily Math Warm Up Worksheets for Elementary: 10 Ideas
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

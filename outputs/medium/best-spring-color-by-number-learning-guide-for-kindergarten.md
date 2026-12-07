@@ -1,6 +1,6 @@
 # Best Spring Color by Number Learning Guide for Kindergarten
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

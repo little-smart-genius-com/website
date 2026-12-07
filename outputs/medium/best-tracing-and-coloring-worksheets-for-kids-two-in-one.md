@@ -1,6 +1,6 @@
 # Best Tracing and Coloring Worksheets for Kids Two in One
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

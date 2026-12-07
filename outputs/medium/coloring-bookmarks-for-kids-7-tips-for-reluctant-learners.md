@@ -1,6 +1,6 @@
 # Coloring bookmarks for kids: 7 tips for reluctant learners
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

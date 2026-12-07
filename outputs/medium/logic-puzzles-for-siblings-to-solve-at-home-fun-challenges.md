@@ -1,6 +1,6 @@
 # Logic Puzzles for Siblings to Solve at Home: Fun Challenges
 
-*By Sarah Mitchell · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

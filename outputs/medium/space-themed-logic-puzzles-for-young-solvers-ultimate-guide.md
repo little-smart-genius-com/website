@@ -1,6 +1,6 @@
 # Space-Themed Logic Puzzles for Young Solvers: Ultimate Guide
 
-*By David Moreau · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 

@@ -1,6 +1,6 @@
 # Problem of the Day: 7 Best Age-5 Activities
 
-*By Dr. Emily Carter · Little Smart Genius*
+*By Little Smart Genius · Little Smart Genius*
 
 ---
 
