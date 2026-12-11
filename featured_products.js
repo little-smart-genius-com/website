@@ -1,45 +1,38 @@
 window.importedProducts = [
     {
-        "name": "Thanksgiving Word Search Adventure | Fun Activity Worksheet Collection | Vol.1",
-        "url": "https://www.teacherspayteachers.com/Product/Thanksgiving-Word-Search-Adventure-Fun-Activity-Worksheet-Collection-Vol1-10511265",
-        "img": "images/products-thumbs/10511265.webp",
-        "price": "$2.00",
-        "category": "Word Search Activity Worksheet"
-    },
-    {
-        "name": "Spot the Difference | Picture Puzzles & Brain Games | School Classroom Vol.2",
-        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzles-Brain-Games-School-Classroom-Vol2-15413090",
-        "img": "images/products-thumbs/15413090.webp",
-        "price": "$3.00",
-        "category": "Spot the Difference for Kids"
-    },
-    {
-        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Streets Vol.3",
-        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Streets-Vol3-10478040",
-        "img": "images/products-thumbs/10478040.webp",
+        "name": "Spot the Difference | Picture Puzzle Visual Perception | Buildings Vol.3",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Buildings-Vol3-10464355",
+        "img": "images/products-thumbs/10464355.webp",
         "price": "$3.00",
         "category": "Spot the Difference (Photorealistic)"
     },
     {
-        "name": "Christmas and Winter Coloring Pages for Kids | 39 Cute Sheets | PreK-2",
-        "url": "https://www.teacherspayteachers.com/Product/Christmas-and-Winter-Coloring-Pages-for-Kids-39-Cute-Sheets-PreK-2-18667079",
-        "img": "images/products-thumbs/18667079.webp",
-        "price": "$3.00",
-        "category": "Coloring Book"
-    },
-    {
-        "name": "Winter Scissor Skills | 30 Cutting Practice Worksheets | Fine Motor | PreK-K",
-        "url": "https://www.teacherspayteachers.com/Product/Winter-Scissor-Skills-30-Cutting-Practice-Worksheets-Fine-Motor-PreK-K-18666742",
-        "img": "images/products-thumbs/18666742.webp",
+        "name": "Winter Math Logic Puzzles | Magic Squares and Number Pyramids | Grades 2-4",
+        "url": "https://www.teacherspayteachers.com/Product/Winter-Math-Logic-Puzzles-Magic-Squares-and-Number-Pyramids-Grades-2-4-18666066",
+        "img": "images/products-thumbs/18666066.webp",
         "price": "$3.00",
         "category": "Other Resources"
     },
     {
-        "name": "Happy Thanksgiving Coloring Page | Coloring Pages Thanksgiving | Turkey Vol.4",
-        "url": "https://www.teacherspayteachers.com/Product/Happy-Thanksgiving-Coloring-Page-Coloring-Pages-Thanksgiving-Turkey-Vol4-10540761",
-        "img": "images/products-thumbs/10540761.webp",
-        "price": "$1.00",
-        "category": "Coloring Book"
+        "name": "Thanksgiving Word Search Adventure | Fun Activity Worksheet Collection | Vol.6",
+        "url": "https://www.teacherspayteachers.com/Product/Thanksgiving-Word-Search-Adventure-Fun-Activity-Worksheet-Collection-Vol6-10522227",
+        "img": "images/products-thumbs/10522227.webp",
+        "price": "$2.00",
+        "category": "Word Search Activity Worksheet"
+    },
+    {
+        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Rooms Vol.1",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Rooms-Vol1-10561567",
+        "img": "images/products-thumbs/10561567.webp",
+        "price": "$3.00",
+        "category": "Spot the Difference (Photorealistic)"
+    },
+    {
+        "name": "Thanksgiving Word Search Adventure | Fun Activity Worksheet Collection",
+        "url": "https://www.teacherspayteachers.com/Product/Thanksgiving-Word-Search-Adventure-Fun-Activity-Worksheet-Collection-10534022",
+        "img": "images/products-thumbs/10534022.webp",
+        "price": "$12.00",
+        "category": "Word Search Activity Worksheet"
     },
     {
         "name": "Christmas Word Search Puzzles with Answer Keys | 3 Levels | Grades 2-5",
@@ -49,11 +42,18 @@ window.importedProducts = [
         "category": "Word Search Activity Worksheet"
     },
     {
-        "name": "Winter Kakuro Puzzles for Kids | Cross Sums Math Logic + Answer Keys | Gr. 4-8",
-        "url": "https://www.teacherspayteachers.com/Product/Winter-Kakuro-Puzzles-for-Kids-Cross-Sums-Math-Logic-Answer-Keys-Gr-4-8-18665490",
-        "img": "images/products-thumbs/18665490.webp",
+        "name": "Thanksgiving Word Search Adventure | Fun Activity Worksheet Collection | Vol.5",
+        "url": "https://www.teacherspayteachers.com/Product/Thanksgiving-Word-Search-Adventure-Fun-Activity-Worksheet-Collection-Vol5-10520863",
+        "img": "images/products-thumbs/10520863.webp",
+        "price": "$2.00",
+        "category": "Word Search Activity Worksheet"
+    },
+    {
+        "name": "Spot the Difference | Picture Puzzles & Brain Games | School Classroom Vol.3",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzles-Brain-Games-School-Classroom-Vol3-15413117",
+        "img": "images/products-thumbs/15413117.webp",
         "price": "$3.00",
-        "category": "Other Resources"
+        "category": "Spot the Difference for Kids"
     }
 ];
 
@@ -69,19 +69,14 @@ window.importedFreebies = [
         "category": "creative"
     },
     {
+        "name": "Logic Puzzle (Adult)",
+        "icon": "💡",
+        "category": "logic"
+    },
+    {
         "name": "Tic Tac Logic",
         "icon": "🧠",
         "category": "logic"
-    },
-    {
-        "name": "Skyscrapper",
-        "icon": "🏙️",
-        "category": "logic"
-    },
-    {
-        "name": "Kids Math Equations",
-        "icon": "➗",
-        "category": "math"
     },
     {
         "name": "CalcuDoku",
@@ -89,23 +84,28 @@ window.importedFreebies = [
         "category": "math"
     },
     {
-        "name": "Word Search",
-        "icon": "🔍",
+        "name": "Kids Math Equations",
+        "icon": "➗",
+        "category": "math"
+    },
+    {
+        "name": "Hangman",
+        "icon": "😵",
         "category": "word"
     },
     {
-        "name": "Crossword",
-        "icon": "📝",
+        "name": "Missing Vowels",
+        "icon": "🅰️",
         "category": "word"
     },
     {
-        "name": "Activity Book",
-        "icon": "📚",
+        "name": "Stickers Pack",
+        "icon": "⭐",
         "category": "creative"
     },
     {
-        "name": "Clip Art Set",
-        "icon": "📎",
+        "name": "Joke Book for Kids",
+        "icon": "😂",
         "category": "creative"
     }
 ];
