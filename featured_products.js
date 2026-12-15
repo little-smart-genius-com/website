@@ -1,43 +1,29 @@
 window.importedProducts = [
     {
-        "name": "Christmas and Winter Coloring Pages | 39 Coloring + 39 Trace Pages | PreK-2",
-        "url": "https://www.teacherspayteachers.com/Product/Christmas-and-Winter-Coloring-Pages-39-Coloring-39-Trace-Pages-PreK-2-18667079",
-        "img": "images/products-thumbs/18667079.webp",
+        "name": "Spot the Difference | Picture Puzzles & Brain Games | School Classroom Bundle",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzles-Brain-Games-School-Classroom-Bundle-18735822",
+        "img": "images/products-thumbs/18735822.webp",
         "price": "$3.00",
-        "category": "Coloring Book"
+        "category": "Spot the Difference for Kids"
+    },
+    {
+        "name": "Spot the Difference | Picture Puzzles & Brain Games | School Classroom Vol.4",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzles-Brain-Games-School-Classroom-Vol4-15413126",
+        "img": "images/products-thumbs/15413126.webp",
+        "price": "$3.00",
+        "category": "Spot the Difference for Kids"
+    },
+    {
+        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Streets Vol.7",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Streets-Vol7-10486147",
+        "img": "images/products-thumbs/10486147.webp",
+        "price": "$3.00",
+        "category": "Spot the Difference (Photorealistic)"
     },
     {
         "name": "Spot the Difference | Picture Puzzle Visual Perception | Buildings Vol.2",
         "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Buildings-Vol2-10464351",
         "img": "images/products-thumbs/10464351.webp",
-        "price": "$3.00",
-        "category": "Spot the Difference (Photorealistic)"
-    },
-    {
-        "name": "Winter Word Search | 48 Puzzles in 3 Levels with Answer Keys | Grades 2-5",
-        "url": "https://www.teacherspayteachers.com/Product/Winter-Word-Search-48-Puzzles-in-3-Levels-with-Answer-Keys-Grades-2-5-18665967",
-        "img": "images/products-thumbs/18665967.webp",
-        "price": "$3.00",
-        "category": "Word Search Activity Worksheet"
-    },
-    {
-        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Streets Vol.3",
-        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Streets-Vol3-10478040",
-        "img": "images/products-thumbs/10478040.webp",
-        "price": "$3.00",
-        "category": "Spot the Difference (Photorealistic)"
-    },
-    {
-        "name": "Spot the Difference | Picture Puzzles & Brain Games | School Classroom Vol.7",
-        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzles-Brain-Games-School-Classroom-Vol7-15413166",
-        "img": "images/products-thumbs/15413166.webp",
-        "price": "$3.00",
-        "category": "Spot the Difference for Kids"
-    },
-    {
-        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Rooms Vol.2",
-        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Rooms-Vol2-10565689",
-        "img": "images/products-thumbs/10565689.webp",
         "price": "$3.00",
         "category": "Spot the Difference (Photorealistic)"
     },
@@ -49,11 +35,25 @@ window.importedProducts = [
         "category": "Word Search Activity Worksheet"
     },
     {
-        "name": "Thanksgiving Word Search Adventure | Fun Activity Worksheet Collection | Vol.9",
-        "url": "https://www.teacherspayteachers.com/Product/Thanksgiving-Word-Search-Adventure-Fun-Activity-Worksheet-Collection-Vol9-10522486",
-        "img": "images/products-thumbs/10522486.webp",
+        "name": "Happy Thanksgiving Coloring Page | Coloring Pages Thanksgiving | Turkey Vol.6",
+        "url": "https://www.teacherspayteachers.com/Product/Happy-Thanksgiving-Coloring-Page-Coloring-Pages-Thanksgiving-Turkey-Vol6-10540764",
+        "img": "images/products-thumbs/10540764.webp",
+        "price": "$1.00",
+        "category": "Coloring Book"
+    },
+    {
+        "name": "Thanksgiving Word Search Adventure | Fun Activity Worksheet Collection | Vol.3",
+        "url": "https://www.teacherspayteachers.com/Product/Thanksgiving-Word-Search-Adventure-Fun-Activity-Worksheet-Collection-Vol3-10519631",
+        "img": "images/products-thumbs/10519631.webp",
         "price": "$2.00",
         "category": "Word Search Activity Worksheet"
+    },
+    {
+        "name": "Winter Logic Puzzles | 48 Skyscraper and Calcudoku Puzzles + Keys | Gr 3-6",
+        "url": "https://www.teacherspayteachers.com/Product/Winter-Logic-Puzzles-48-Skyscraper-and-Calcudoku-Puzzles-Keys-Gr-3-6-18666829",
+        "img": "images/products-thumbs/18666829.webp",
+        "price": "$3.00",
+        "category": "Other Resources"
     }
 ];
 
@@ -69,8 +69,8 @@ window.importedFreebies = [
         "category": "creative"
     },
     {
-        "name": "Mine Finder",
-        "icon": "💣",
+        "name": "Nurikabe",
+        "icon": "⬜",
         "category": "logic"
     },
     {
@@ -79,14 +79,19 @@ window.importedFreebies = [
         "category": "logic"
     },
     {
-        "name": "Counting Numbers",
-        "icon": "1️⃣",
-        "category": "math"
-    },
-    {
         "name": "Kids Math Equations",
         "icon": "➗",
         "category": "math"
+    },
+    {
+        "name": "Sudoku",
+        "icon": "🔢",
+        "category": "math"
+    },
+    {
+        "name": "Cryptogram",
+        "icon": "🔐",
+        "category": "word"
     },
     {
         "name": "ABC Path",
@@ -94,18 +99,13 @@ window.importedFreebies = [
         "category": "word"
     },
     {
-        "name": "Word Scramble",
-        "icon": "🔀",
-        "category": "word"
+        "name": "Coloring Page (Adult)",
+        "icon": "🎨",
+        "category": "creative"
     },
     {
         "name": "Joke Book for Kids",
         "icon": "😂",
-        "category": "creative"
-    },
-    {
-        "name": "Clip Art Set",
-        "icon": "📎",
         "category": "creative"
     }
 ];
