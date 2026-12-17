@@ -2,7 +2,7 @@ window.importedProducts = [
     {
         "name": "Christmas and Winter Coloring Pages | 39 Coloring + 39 Trace Pages | PreK-2",
         "url": "https://www.teacherspayteachers.com/Product/Christmas-and-Winter-Coloring-Pages-39-Coloring-39-Trace-Pages-PreK-2-18667079",
-        "img": "images/products-thumbs/18667079.webp",
+        "img": "https://ecdn.teacherspayteachers.com/thumbitem/Christmas-and-Winter-Coloring-Pages-for-Kids-39-Cute-Sheets-PreK-2-18667079-1796993454/750f-18667079-1.jpg",
         "price": "$3.00",
         "category": "Coloring Book"
     },
@@ -16,7 +16,7 @@ window.importedProducts = [
     {
         "name": "Winter Word Search | 48 Puzzles in 3 Levels with Answer Keys | Grades 2-5",
         "url": "https://www.teacherspayteachers.com/Product/Winter-Word-Search-48-Puzzles-in-3-Levels-with-Answer-Keys-Grades-2-5-18665967",
-        "img": "images/products-thumbs/18665967.webp",
+        "img": "https://ecdn.teacherspayteachers.com/thumbitem/Winter-Word-Search-Puzzles-with-Answer-Keys-January-Activity-Grades-2-5-18665967-1796991324/750f-18665967-1.jpg",
         "price": "$3.00",
         "category": "Word Search Activity Worksheet"
     },

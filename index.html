@@ -289,22 +289,29 @@
                 padding: 0 20px;
             }
         }
+        /* C25 : bannière d'accueil masquée sous 640 px */
+        .lsg-hero-banner { display: none; }
+        @media (min-width: 640px) { .lsg-hero-banner { display: block; } }
     </style>
-    <!-- Google Analytics GA4 (deferred for performance) -->
+    <!-- Google Analytics GA4 : chargé seulement si cookieConsent vaut 'true' (après « Accept ») -->
     <script>
+        function hasAnalyticsConsent() {
+            try { return localStorage.getItem('cookieConsent') === 'true'; } catch (e) { return false; }
+        }
+        function loadAnalytics() {
+            if (!hasAnalyticsConsent() || window.__lsgAnalyticsLoaded) return;
+            window.__lsgAnalyticsLoaded = true;
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function() { dataLayer.push(arguments); };
+            gtag('js', new Date());
+            gtag('config', 'G-1S8G205JX2');
+            var s = document.createElement('script');
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=G-1S8G205JX2';
+            s.async = true;
+            document.head.appendChild(s);
+        }
         window.addEventListener('load', function() {
-            setTimeout(function() {
-                var s = document.createElement('script');
-                s.src = 'https://www.googletagmanager.com/gtag/js?id=G-1S8G205JX2';
-                s.async = true;
-                document.head.appendChild(s);
-                s.onload = function() {
-                    window.dataLayer = window.dataLayer || [];
-                    function gtag() { dataLayer.push(arguments); }
-                    gtag('js', new Date());
-                    gtag('config', 'G-1S8G205JX2');
-                };
-            }, 2000);
+            if (hasAnalyticsConsent()) { setTimeout(loadAnalytics, 2000); }
         });
     </script>
     <style>
@@ -472,16 +479,16 @@
     <div class="pt-32 pb-4 px-6 text-center max-w-6xl mx-auto flex flex-col items-center">
         <div class="mb-4">
             <div
-                class="inline-block px-3 py-1 mb-2 rounded-full bg-brand text-white text-[10px] font-bold tracking-widest uppercase badge-pulse">
+                class="inline-block px-3 py-1 mb-2 rounded-full bg-brand text-white text-xs font-bold tracking-widest uppercase badge-pulse">
                 New Collections!</div>
             <h1 class="text-3xl md:text-5xl font-extrabold mb-1 hero-title leading-tight pb-1">Smart Resources<br />for
                 Growing Minds.</h1>
         </div>
-        <div class="w-full max-w-4xl mb-4 fade-in-up relative rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 group"
+        <div class="lsg-hero-banner w-full max-w-4xl mb-4 fade-in-up relative rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 group"
             id="hero-slider">
 
-            <!-- Slide 1: Banner 1 -->
-            <div class="relative transition-opacity duration-1000 ease-in-out opacity-100 slider-slide">
+            <!-- Bannière fixe (C25, 2026-12-18) : plus de carrousel ; masquée sous 640 px, où son texte devenait illisible -->
+            <div class="relative">
                 <img alt="Little Smart Genius – Smart Resources for Growing Minds" class="w-full h-auto object-contain"
                     src="images/banners/Little_Smart_Genius_Banner_1.webp"
                     srcset="images/banners/Little_Smart_Genius_Banner_1.webp 1200w"
@@ -489,115 +496,6 @@
                     width="1200" height="630" fetchpriority="high" />
             </div>
 
-            <!-- Slide 2: Banner 2 -->
-            <div class="absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 slider-slide hidden">
-                <img alt="Little Smart Genius – Exclusive Offer: Buy 3 Get 1 Free" class="w-full h-auto object-contain"
-                    src="images/banners/Little_Smart_Genius_Banner_2.webp" width="1200" height="630" loading="lazy" />
-            </div>
-
-            <!-- Slide 3: Banner 3 -->
-            <div class="absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 slider-slide hidden">
-                <img alt="Little Smart Genius – New Free Resources Every Sunday at 7PM EST"
-                    class="w-full h-auto object-contain" src="images/banners/Little_Smart_Genius_Banner_3.webp"
-                    width="1200" height="630" loading="lazy" />
-            </div>
-
-            <!-- Left/Right Navigation Arrows -->
-            <button onclick="prevSlide()" aria-label="Previous slide"
-                class="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 md:w-10 md:h-10 flex items-center justify-center bg-white/70 dark:bg-slate-900/70 hover:bg-brand hover:text-white text-slate-800 dark:text-white rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100 shadow-md transform -translate-x-4 group-hover:translate-x-0">
-                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="w-5 h-5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
-                </svg>
-            </button>
-            <button onclick="nextSlide()" aria-label="Next slide"
-                class="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 md:w-10 md:h-10 flex items-center justify-center bg-white/70 dark:bg-slate-900/70 hover:bg-brand hover:text-white text-slate-800 dark:text-white rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100 shadow-md transform translate-x-4 group-hover:translate-x-0">
-                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="w-5 h-5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-                </svg>
-            </button>
-
-            <!-- Slider Navigation Dots -->
-            <div class="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-20">
-                <button aria-label="Go to slide 1"
-                    class="w-2.5 h-2.5 rounded-full bg-brand/60 dark:bg-white/80 slider-dot transition-all duration-300"
-                    onclick="goToSlide(0)"></button>
-                <button aria-label="Go to slide 2"
-                    class="w-2.5 h-2.5 rounded-full bg-brand/20 dark:bg-white/30 hover:bg-brand/40 dark:hover:bg-white/50 slider-dot transition-all duration-300"
-                    onclick="goToSlide(1)"></button>
-                <button aria-label="Go to slide 3"
-                    class="w-2.5 h-2.5 rounded-full bg-brand/20 dark:bg-white/30 hover:bg-brand/40 dark:hover:bg-white/50 slider-dot transition-all duration-300"
-                    onclick="goToSlide(2)"></button>
-            </div>
-
-            <script>
-                // Slider Logic
-                let currentSlideIndex = 0;
-                let slideInterval;
-                const SLIDE_DURATION = 5000; // 5 seconds
-
-                function goToSlide(index) {
-                    const slides = document.querySelectorAll('.slider-slide');
-                    const dots = document.querySelectorAll('.slider-dot');
-
-                    if (slides.length === 0) return;
-
-                    // Hide all and transition
-                    slides.forEach((s, i) => {
-                        s.classList.replace('opacity-100', 'opacity-0');
-                        // Add hidden after transition
-                        setTimeout(() => {
-                            if (currentSlideIndex !== i && i > 0) {
-                                s.classList.add('hidden');
-                                s.style.zIndex = 0;
-                            }
-                        }, 1000);
-                    });
-
-                    dots.forEach(d => {
-                        d.classList.replace('bg-brand/60', 'bg-brand/20');
-                        d.classList.replace('dark:bg-white/80', 'dark:bg-white/30');
-                        d.classList.replace('w-6', 'w-2.5'); // shrink active dot
-                    });
-
-                    // Show target immediately
-                    if (index > 0) slides[index].classList.remove('hidden');
-                    slides[index].style.zIndex = 10;
-
-                    // Force reflow
-                    void slides[index].offsetWidth;
-
-                    slides[index].classList.replace('opacity-0', 'opacity-100');
-
-                    dots[index].classList.replace('bg-brand/20', 'bg-brand/60');
-                    dots[index].classList.replace('dark:bg-white/30', 'dark:bg-white/80');
-                    dots[index].classList.replace('w-2.5', 'w-6'); // stretch active dot
-
-                    currentSlideIndex = index;
-                    resetSlideInterval();
-                }
-
-                function nextSlide() {
-                    const slides = document.querySelectorAll('.slider-slide');
-                    let nextIndex = (currentSlideIndex + 1) % slides.length;
-                    goToSlide(nextIndex);
-                }
-
-                function prevSlide() {
-                    const slides = document.querySelectorAll('.slider-slide');
-                    let prevIndex = (currentSlideIndex - 1 + slides.length) % slides.length;
-                    goToSlide(prevIndex);
-                }
-
-                function resetSlideInterval() {
-                    clearInterval(slideInterval);
-                    slideInterval = setInterval(nextSlide, SLIDE_DURATION);
-                }
-
-                // Initialize
-                document.addEventListener('DOMContentLoaded', () => {
-                    goToSlide(0);
-                });
-            </script>
         </div>
         <p class="text-base md:text-lg max-w-2xl mx-auto mb-6 text-slate-500 dark:text-slate-400 transition-colors fade-in-up"
             style="animation-delay: 0.1s;">
@@ -613,21 +511,21 @@
     </div>
     <div class="bg-brand/5 py-4 border-y border-brand/10 mb-8">
         <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-            <div>
-                <p class="text-xl font-extrabold text-brand">4.8</p>
-                <p class="text-[9px] uppercase font-bold text-slate-500">Average Rating</p>
-            </div>
+            <a href="https://www.teacherspayteachers.com/store/little-smart-genius" target="_blank" rel="noopener" class="block hover:underline">
+                <p class="text-xl font-extrabold text-brand">Reviews</p>
+                <p class="text-xs uppercase font-bold text-slate-500">Read Them on TPT</p>
+            </a>
             <div>
                 <p class="text-xl font-extrabold text-brand">PreK-12+</p>
-                <p class="text-[9px] uppercase font-bold text-slate-500">To Adult Ed</p>
+                <p class="text-xs uppercase font-bold text-slate-500">To Adult Ed</p>
             </div>
             <div>
                 <p class="text-xl font-extrabold text-brand">Included</p>
-                <p class="text-[9px] uppercase font-bold text-slate-500">Answer Keys</p>
+                <p class="text-xs uppercase font-bold text-slate-500">Answer Keys</p>
             </div>
             <div>
                 <p class="text-xl font-extrabold text-brand">Instant</p>
-                <p class="text-[9px] uppercase font-bold text-slate-500">Digital Access</p>
+                <p class="text-xs uppercase font-bold text-slate-500">Digital Access</p>
             </div>
         </div>
     </div>
@@ -687,16 +585,26 @@
                     const grid = document.getElementById('latest-articles-grid');
                     if(!grid || !articles.length) return;
                     grid.innerHTML = articles.map(a => {
-                        const img = a.image && a.image.startsWith('images/') && a.image.endsWith('.webp')
-                            ? '/images/thumbs/' + a.image.split('/').pop()
-                            : '/' + (a.image || '');
+                        // Image : images/*.webp -> vignette locale (inchangé) ; vide ou placehold.co -> aucune image ;
+                        // adresse commençant par http -> utilisée telle quelle ; autre chemin relatif -> depuis la racine.
+                        const raw = (a.image || '').trim();
+                        let img = '';
+                        if (raw.startsWith('images/') && raw.endsWith('.webp')) {
+                            img = '/images/thumbs/' + raw.split('/').pop();
+                        } else if (raw.indexOf('placehold.co') !== -1) {
+                            img = '';
+                        } else if (raw.startsWith('http')) {
+                            img = raw;
+                        } else if (raw) {
+                            img = `/${raw}`;
+                        }
                         const cat = a.category || '';
                         const time = a.reading_time || 5;
                         const excerpt = (a.excerpt || '').substring(0, 120) + '...';
                         return `
                         <a href="/articles/${a.slug}.html" class="rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border block" style="background: var(--card); border-color: var(--bord);">
                             <div class="aspect-video overflow-hidden rounded-t-2xl">
-                                <img src="${img}" alt="${a.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" loading="lazy" width="600" height="338">
+                                ${img ? `<img src="${img}" alt="${a.title}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" loading="lazy" width="600" height="338">` : `<div class="w-full h-full" style="background: var(--bord, #E2E8F0);" aria-hidden="true"></div>`}
                             </div>
                             <div class="p-5">
                                 <div class="flex items-center gap-2 mb-2">
@@ -760,9 +668,9 @@
                 <p class="text-sm font-bold text-brand mb-3">1 email per week to stay in the loop</p>
                 <div
                     class="max-w-lg mx-auto mb-4 text-slate-600 dark:text-slate-300 text-xs leading-relaxed space-y-0.5">
-                    <p class="font-bold uppercase tracking-widest text-[9px] mb-1 text-slate-600 dark:text-slate-400">Go Further</p>
+                    <p class="font-bold uppercase tracking-widest text-xs mb-1 text-slate-600 dark:text-slate-400">Go Further</p>
                     <p>The best educational content delivered straight to your inbox.</p>
-                    <p class="text-[10px] italic opacity-80">No spam. Just free content and resources to help you level
+                    <p class="text-xs italic opacity-80">No spam. Just free content and resources to help you level
                         up!</p>
                 </div>
                 <form class="flex flex-col gap-2 max-w-sm mx-auto" id="newsletter-form">
@@ -781,7 +689,7 @@
     </div>
     <div class="py-6 px-6">
         <div class="max-w-5xl mx-auto text-center">
-            <h3 class="text-[9px] font-bold text-slate-600 uppercase tracking-widest mb-3 dark:text-slate-400">Designed For All Learners
+            <h3 class="text-xs font-bold text-slate-600 uppercase tracking-widest mb-3 dark:text-slate-400">Designed For All Learners
             </h3>
             <div class="flex flex-wrap justify-center gap-1.5" id="seo-tags">
             </div>
@@ -843,14 +751,7 @@
 
         const seoTags = ["Special Education", "Homeschool", "Critical Thinking", "Visual Perception", "ESL / ELL", "Classroom Community", "Speaking & Listening", "Adult Education", "Occupational Therapy", "Speech Therapy", "Early Finishers", "Brain Breaks", "Fine Motor Skills", "Morning Work", "Problem Solving", "Gifted & Talented", "Vocabulary Building", "Emergency Sub Plans"];
 
-        const fallbackProducts = [
-            { name: "Math Activity Pack", price: "$1.00", img: "https://placehold.co/400x400/orange/white?text=Math", url: "#" },
-            { name: "Reading Logic", price: "$1.00", img: "https://placehold.co/400x400/blue/white?text=Read", url: "#" },
-            { name: "Coloring Fun", price: "$1.00", img: "https://placehold.co/400x400/green/white?text=Color", url: "#" },
-            { name: "Word Search", price: "$1.00", img: "https://placehold.co/400x400/purple/white?text=Word", url: "#" },
-            { name: "Puzzle Mix", price: "$1.00", img: "https://placehold.co/400x400/red/white?text=Puzzle", url: "#" },
-            { name: "Shapes", price: "$1.00", img: "https://placehold.co/400x400/teal/white?text=Shape", url: "#" }
-        ];
+        const fallbackProducts = []; // C25 : plus de produits fictifs placehold.co
 
         const fallbackFreebies = [
             { name: "Tic Tac Toe", icon: "❌" }, { name: "Tic Tac Logic", icon: "🧠" }, { name: "Sudoku", icon: "✏️" },
@@ -866,7 +767,7 @@
                     <p class="text-slate-600 dark:text-slate-300 italic mb-4 text-sm">"${r.text}"</p>
                     <div class="flex items-center gap-3">
                         <div class="w-8 h-8 rounded-full bg-${r.color}-100 text-${r.color}-600 flex items-center justify-center font-bold text-xs">${r.char}</div>
-                        <div><p class="font-bold text-xs" style="color:var(--text)">${r.author}</p><p class="text-[10px] text-slate-400">${r.role}</p></div>
+                        <div><p class="font-bold text-xs" style="color:var(--text)">${r.author}</p><p class="text-xs text-slate-400">${r.role}</p></div>
                     </div>
                 </div>
             `).join('');
@@ -900,6 +801,7 @@
             const container = document.getElementById('store-grid');
             let data = (typeof window.importedProducts !== 'undefined' && window.importedProducts.length > 0) ? window.importedProducts : fallbackProducts;
             data = data.slice(0, 6);
+            if (data.length === 0) { container.innerHTML = '<p class="col-span-full text-center py-6"><a class="text-brand font-bold hover:underline" href="https://www.teacherspayteachers.com/store/little-smart-genius" target="_blank" rel="noopener">Browse our TPT store</a></p>'; return; }
             container.innerHTML = data.map((p, index) => {
                 let badgeClass = p.price === "FREE" ? "badge-free" : "badge-normal";
                 let storeLink = `products.html?product=${encodeURIComponent(p.name)}`;
@@ -908,10 +810,10 @@
                 <div class="product-card bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:shadow-xl transition flex flex-col h-full group">
                     <div onclick="openLightbox(${index})" class="aspect-square w-full rounded-xl mb-3 overflow-hidden bg-slate-100 relative block cursor-pointer">
                          <div class="badge-common ${badgeClass}">${p.price}</div>
-                         <img src="${optimizedImg}" alt="${p.name}" loading="lazy" decoding="async" width="400" height="400" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/400x400?text=No+Image'">
+                         <img src="${optimizedImg}" alt="${p.name}" loading="lazy" decoding="async" width="400" height="400" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.onerror=null;this.style.visibility='hidden'">
                     </div>
                     <div class="flex-grow text-center"><h3 class="font-bold text-slate-800 dark:text-slate-100 text-base md:text-sm mb-1 line-clamp-2">${p.name}</h3></div>
-                    <a href="${storeLink}" target="_blank" class="mt-3 w-full py-2 bg-slate-900 text-white hover:bg-brand font-bold text-center rounded-lg text-[10px] uppercase tracking-wide transition">View Details</a>
+                    <a href="${storeLink}" target="_blank" class="mt-3 w-full py-2 bg-slate-900 text-white hover:bg-brand font-bold text-center rounded-lg text-xs uppercase tracking-wide transition">View Details</a>
                 </div>
             `}).join('');
         }
@@ -965,9 +867,9 @@
                     </div>
                     <div class="flex-grow text-center">
                         <h3 class="font-bold text-slate-800 dark:text-slate-100 text-xs md:text-sm mb-0.5 line-clamp-2">${f.name}</h3>
-                        <p class="text-[10px] text-slate-500 dark:text-slate-400 mb-2">Free Download</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-2">Free Download</p>
                     </div>
-                    <button class="w-full py-2 bg-slate-100 dark:bg-slate-600 text-slate-600 dark:text-slate-200 text-[10px] uppercase font-bold rounded-lg group-hover:bg-brand group-hover:text-white transition">Get it</button>
+                    <button class="w-full py-2 bg-slate-100 dark:bg-slate-600 text-slate-600 dark:text-slate-200 text-xs uppercase font-bold rounded-lg group-hover:bg-brand group-hover:text-white transition">Get it</button>
                 </div>
             `).join('');
         }
@@ -1001,8 +903,8 @@
             const m = document.getElementById('mobile-menu');
             m.style.display = (m.style.display === 'flex') ? 'none' : 'flex';
         }
-        function acceptCookies() { localStorage.setItem('cookieConsent', 'true'); hideBanner(); }
-        function closeCookies() { hideBanner(); }
+        function acceptCookies() { localStorage.setItem('cookieConsent', 'true'); hideBanner(); if (typeof loadAnalytics === 'function') { loadAnalytics(); } }
+        function closeCookies() { localStorage.setItem('cookieConsent', 'false'); hideBanner(); }
         function hideBanner() {
             const banner = document.getElementById('cookie-banner');
             banner.classList.add('translate-y-20', 'opacity-0');

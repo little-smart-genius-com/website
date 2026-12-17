@@ -1,7 +1,7 @@
 # ============================================================
 # Little Smart Genius — Auto-Blog V6 Ultimate Pipeline
 # ============================================================
-# 2026-12-05 (decision du PDG) : DeepSeek retire. Les articles sont ecrits par Claude dans
+# 2026-12-05 (decision du PDG) : ancien fournisseur d'IA retire. Les articles sont ecrits par Claude dans
 # l'application de bureau (LSG\REPRISE_autoblog_claude.md, 1 par jour au plus).
 # Ce workflow ne tourne plus a heure fixe : lancement manuel seulement (construction,
 # images, maintenance, Medium sans IA).

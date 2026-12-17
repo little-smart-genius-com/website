@@ -42,7 +42,7 @@ jobs:
           cp -r articles images posts instagram blog authors styles medium _site/ 2>/dev/null || true
           # SEC-09/AUT-09 (2026-11-28) : liste blanche (plus de jokers *.json *.txt *.js : journaux et fichiers internes)
           cp *.html _site/
-          for f in blog-search.js download_links.js exit-intent.js featured_products.js mailerlite.js products_tpt.js sp_module.js articles.json search_index.json sitemap.xml medium-feed.xml robots.txt; do
+          for f in blog-search.js download_links.js exit-intent.js featured_products.js mailerlite.js products_tpt.js articles.json search_index.json sitemap.xml medium-feed.xml robots.txt; do
             [ -f "$f" ] && cp "$f" _site/
           done
           # fichier-cle IndexNow (<cle hexadecimale>.txt), s'il est ajoute a la racine

@@ -234,12 +234,35 @@ def process_local_freebies():
 # 4. GÉNÉRATEURS DE FICHIERS JS
 # ==========================================
 
+# C25 (2026-12-18) : la vitrine « Premium Picks » ne montre jamais un produit hors saison
+# (ex. Thanksgiving en décembre). Mois où chaque thème saisonnier peut être montré.
+SAISONS = {
+    "thanksgiving": {10, 11}, "halloween": {9, 10}, "christmas": {11, 12}, "xmas": {11, 12},
+    "hanukkah": {11, 12}, "winter": {12, 1, 2}, "new year": {12, 1}, "100th day": {1, 2},
+    "valentine": {1, 2}, "st. patrick": {2, 3}, "st patrick": {2, 3}, "easter": {3, 4},
+    "earth day": {3, 4}, "spring": {3, 4, 5}, "mother's day": {4, 5}, "father's day": {5, 6},
+    "end of year": {5, 6}, "summer": {5, 6, 7, 8}, "back to school": {7, 8, 9},
+    "fall": {9, 10, 11}, "autumn": {9, 10, 11},
+}
+
+def hors_saison(nom, mois):
+    """Vrai si le nom cite un thème saisonnier qui n'est pas de saison au mois donné."""
+    n = nom.lower()
+    themes = [t for t in SAISONS if re.search(r"\b" + re.escape(t) + r"\b", n)]
+    return bool(themes) and not any(mois in SAISONS[t] for t in themes)
+
+def vignette_locale(pid):
+    """Chemin de la vignette WebP locale si le fichier existe, sinon None."""
+    chemin = os.path.join(PROJECT_ROOT, "images", "products-thumbs", f"{pid}.webp")
+    return f"images/products-thumbs/{pid}.webp" if os.path.isfile(chemin) else None
+
 def generate_homepage_js(all_products, freebies):
     """Génère featured_products.js pour l'accueil (Données légères)"""
     print(f"✨ Génération {FILE_JS_HOMEPAGE} (Accueil)...")
     
     # On prend uniquement les produits payants pour la vitrine "Premium Picks"
-    paid_products = [p for p in all_products if p["price"] != "FREE"]
+    mois = time.localtime().tm_mon
+    paid_products = [p for p in all_products if p["price"] != "FREE" and not hors_saison(p["name"], mois)]
     
     # On mélange et on en prend 8
     random.shuffle(paid_products)
@@ -252,7 +275,8 @@ def generate_homepage_js(all_products, freebies):
         pid_match = re.search(r"-(\d{7,})-", img_path)
         if pid_match:
             pid = pid_match.group(1)
-            full_img = f"images/products-thumbs/{pid}.webp"
+            # C25 : vignette locale seulement si elle existe (sinon image du CDN de TPT, jamais un 404)
+            full_img = vignette_locale(pid) or f"https://ecdn.teacherspayteachers.com/thumbitem/{img_path}"
         else:
             full_img = f"https://ecdn.teacherspayteachers.com/thumbitem/{img_path}"
 
@@ -378,15 +402,15 @@ if __name__ == "__main__":
         # 2. PREPARER FREEBIES
         freebies_list = process_local_freebies()
 
-        # 3. GENERER SORTIE ACCUEIL (featured_products.js)
+        # 3. SYNC MINIATURES WEBP d'abord (C25 : l'accueil ne cite que des vignettes présentes)
+        print("\nVerification des miniatures produits locales...")
+        ensure_product_thumbs(products)
+
+        # 3 bis. GENERER SORTIE ACCUEIL (featured_products.js)
         generate_homepage_js(products, freebies_list)
 
         # 4. GENERER SORTIE BOUTIQUE (products_tpt.js)
         generate_storepage_js(products, categories)
-
-        # 5. SYNC MINIATURES WEBP (auto-complete les manquantes)
-        print("\nVerification des miniatures produits locales...")
-        ensure_product_thumbs(products)
 
         print(f"TERMINE en {round(time.time() - start_time, 2)} secondes.")
     else:
