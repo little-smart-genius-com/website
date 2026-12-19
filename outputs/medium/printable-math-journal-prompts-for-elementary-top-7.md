@@ -16,7 +16,7 @@
 
 **A 10-minute routine, three days a week.** Short sessions keep journaling from feeling like homework. Run this routine three days a week and keep the timing the same each time.
 
-**Where to find more printable pages.** Little Smart Genius shares printable worksheets on its worksheet page, and you can also look at another Little Smart Genius page for more printable activities.
+**Where to find more printable pages.** Little Smart Genius shares printable worksheets on its worksheet page, and you can also look at the Little Smart Genius freebies page for more printable activities.
 
 ---
 
