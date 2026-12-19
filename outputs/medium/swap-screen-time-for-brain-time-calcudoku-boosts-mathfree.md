@@ -1,28 +1,32 @@
 # CalcuDoku for Kids: Swap Screen Time for Math Logic (Free)
 
-*By Little Smart Genius · Little Smart Genius*
+*By Little Smart Genius*
 
 ---
 
 ![Featured Image](https://littlesmartgenius.com/images/og/swap-screen-time-for-brain-time-calcudoku-boosts-mathfree.jpg)
 
-I remember the exact moment I realized screen time battles were optional. My daughter had her tablet in a death grip, and I was waving a math worksheet like a white flag. Neither of us was winning. Then I discovered CalcuDoku, and everything shifted. No more negotiations. No more "just five more minutes." Just a grid, a clue, and a kid suddenly interested in numbers without realizing it was math.
+**CalcuDoku for kids: the rules in one minute.** CalcuDoku for kids is a paper logic puzzle in which a child fills a grid with numbers so that no number repeats in any row or column and every outlined group of cells matches its clue.
 
-**What exactly is CalcuDoku?** Think of it as Sudoku’s cooler cousin who brought a calculator to a magic show. Instead of rows of boring numbers, you get a grid with a single clue and an operation—addition, subtraction, multiplication, or division. Your child’s job? Figure out which numbers fit so each row and column has exactly one of each. No repeats. No guessing. Pure logic wrapped in a puzzle that feels like a game. My niece groaned when I first handed her one, but five minutes later she was asking for another. That’s the power of a screen-free brain builder.
+**What this puzzle gives a child the chance to practice.** A worksheet of 20 sums asks for 20 answers. A CalcuDoku grid asks for fewer answers, but each one depends on the others, so your child has to think about the whole page.
 
-**Here’s the trick to introducing it without pushback.** I learned this the hard way after my first attempt flopped. I handed my daughter a printed puzzle and said, “Let’s do some math!” She ran. So I switched tactics. I didn’t call it a puzzle. I didn’t even mention numbers. I just pointed at the grid and said, “Can you figure out what this hidden clue is masking?” She leaned in, confused. Then I walked her through the first square, and she was hooked. The key is to make it a mystery, not a lesson. Let them discover the logic on their own.
+**A 3x3 CalcuDoku solved step by step.** Here is a small puzzle to try together. Draw a 3x3 grid and mark the cages as listed below.
 
-**Want to turn it into a family game night staple?** Your kitchen table becomes a game show set. One Friday night instead of the usual iPad battle, I spread a 5x5 grid across the dining table. My husband grabbed a pencil. My daughter claimed the eraser. We raced to see who could solve it first—no winners, just laughter and a lot of crossed-out numbers. Try timing each other, or let your kid be the “puzzle master” who creates a grid for you to solve. The variations are endless, and the best part? No batteries required.
+**What to say when your child is stuck.** Wait about two minutes before you speak, because most children find the next move during a silence. When they do ask for help, offer a question instead of an answer.
 
-**Ready to start?** I’ve got your free CalcuDoku printable waiting inside the full article. It’s the same one my niece begged to take home, and it’s designed for ages 6 to 10. Print it, grab a pencil, and watch your child’s brain light up. No screens, no fights, just pure problem-solving joy.
+**A 15-minute first session.** Keep the first try short and light, and solve your own copy at the same table so your child can watch how you think aloud.
 
-Click through to get your free download and the step-by-step guide that makes this puzzle a no-brainer for busy parents. Your Friday nights are about to get a whole lot quieter—in the best way possible.
+**Moving up from 3x3 grids.** Grid size and operations are the two dials you can turn. Change only one at a time, so a challenge never arrives twice at once.
+
+**Family variations for the kitchen table.** Once the basics feel comfortable, a few small twists keep the puzzle interesting for different ages in the same room.
+
+**Your next step.** Print one 3x3 grid and a pencil with a good eraser. Set a 15-minute timer, read the rules together, and let your child take the first cage on their own.
 
 ---
 
 ## 📖 Read the Full Article
 
-Want the complete guide with printable resources, step-by-step activities, and expert tips?
+Want the complete guide with printable resources and step-by-step activities?
 
 **👉 [Read the full article on Little Smart Genius](https://littlesmartgenius.com/articles/swap-screen-time-for-brain-time-calcudoku-boosts-mathfree.html)**
 
@@ -32,13 +36,13 @@ Want the complete guide with printable resources, step-by-step activities, and e
 
 | Resource | Link |
 |----------|------|
-| 📚 **Education Blog** — 100+ expert articles on child development | [Visit the Blog](https://littlesmartgenius.com/blog/) |
+| 📚 **Education Blog** — articles on learning activities for kids | [Visit the Blog](https://littlesmartgenius.com/blog/) |
 | 🎁 **Free Resources** — Download printable worksheets and activities | [Get Freebies](https://littlesmartgenius.com/freebies.html) |
 | ⭐ **Premium Products** — Full activity books and curriculum bundles | [Browse Products](https://littlesmartgenius.com/products.html) |
 | 🌐 **Website** — Your one-stop shop for early learning resources | [littlesmartgenius.com](https://littlesmartgenius.com) |
 
 ---
 
-*Little Smart Genius creates printable educational resources — worksheets, puzzles, and activity books — designed to make learning fun for children aged 3–10. All resources are crafted by experienced educators and child development specialists.*
+*Little Smart Genius creates printable educational resources — worksheets, puzzles, and activity books — designed to make learning fun for children aged 3–10.*
 
 *Originally published on [littlesmartgenius.com](https://littlesmartgenius.com)*
