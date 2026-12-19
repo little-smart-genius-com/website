@@ -11,7 +11,7 @@ import io
 
 # --- 0. FIX ENCODAGE ---
 try:
-    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+    sys.stdout.reconfigure(encoding='utf-8')
 except:
     pass
 
@@ -61,6 +61,19 @@ def clean_image_url(url):
     return url
 
 def extract_single_best_price(card):
+    """Prix affiché de la fiche. 2026-12-19 : lu dans l'élément de prix de TPT, car le plus
+    petit montant du texte entier prenait celui de la description (bundles affichés 3,00 $)."""
+    elements = card.find_all(attrs={"data-testid": re.compile(r"price", re.I)})
+    for e in elements:
+        if "base-price" in e.get("data-testid", ""):
+            continue  # prix barré
+        texte = e.get_text(" ", strip=True)
+        montant = re.search(r"\$\d+\.\d{2}", texte)
+        if montant:
+            return montant.group(0)
+        if texte.upper() == "FREE":
+            return "FREE"
+    # Secours si TPT change sa page : ancienne méthode, moins sûre
     full_text = card.get_text(" ", strip=True)
     if "FREE" in full_text.upper() or "Free" in full_text: return "FREE"
     found_prices = re.findall(r'\$\d+\.\d{2}', full_text)
