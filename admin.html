@@ -1,1378 +1,265 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="fr" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Admin Dashboard — Little Smart Genius</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    <title>Tableau de bord · Little Smart Genius</title>
+    <link rel="icon" href="favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap"
         rel="stylesheet">
     <style>
-        /* ═══════════════════════════ THEME ═══ */
+        /* Little Smart Genius : tableau de bord. Jetons d'abord, aucune valeur brute ensuite. */
         :root {
-            --bg: #0a0e1a;
-            --bg2: #111827;
-            --card: #1e2433;
-            --card-hover: #252d3f;
-            --border: #2d3548;
-            --text: #e2e8f0;
-            --text-dim: #94a3b8;
-            --brand: #f59e0b;
-            --brand-dark: #d97706;
-            --green: #22c55e;
-            --red: #ef4444;
-            --blue: #3b82f6;
-            --purple: #a855f7;
-            --cyan: #06b6d4;
-            --pink: #ec4899;
-            --radius: 14px;
-            --shadow: 0 4px 24px rgba(0, 0, 0, .3)
-        }
-
-        [data-theme="light"] {
-            --bg: #f1f5f9;
-            --bg2: #fff;
-            --card: #fff;
-            --card-hover: #f8fafc;
-            --border: #e2e8f0;
-            --text: #1e293b;
-            --text-dim: #64748b;
-            --shadow: 0 4px 24px rgba(0, 0, 0, .08)
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            transition: background .3s, color .3s
-        }
-
-        /* ═══════ LOGIN ═══════ */
-        #loginOverlay {
-            position: fixed;
-            inset: 0;
-            background: var(--bg);
-            z-index: 9999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background .3s
-        }
-
-        .login-box {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 40px;
-            width: 380px;
-            text-align: center;
-            box-shadow: var(--shadow)
-        }
-
-        .login-box h2 {
-            font-size: 1.6rem;
-            margin-bottom: 6px
-        }
-
-        .login-box p {
-            color: var(--text-dim);
-            font-size: .85rem;
-            margin-bottom: 24px
-        }
-
-        .login-box input {
-            width: 100%;
-            padding: 12px 16px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            background: var(--bg);
-            color: var(--text);
-            font-size: 1rem;
-            outline: none;
-            margin-bottom: 16px;
-            transition: border .2s
-        }
-
-        .login-box input:focus {
-            border-color: var(--brand)
-        }
-
-        .login-box button {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 10px;
-            background: linear-gradient(135deg, var(--brand), var(--brand-dark));
-            color: #000;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: transform .15s
-        }
-
-        .login-box button:hover {
-            transform: scale(1.02)
-        }
-
-        .login-error {
-            color: var(--red);
-            font-size: .8rem;
-            margin-top: 8px;
-            display: none
-        }
-
-        /* ═══════ HEADER ═══════ */
-        .top-bar {
-            background: var(--bg2);
-            border-bottom: 1px solid var(--border);
-            padding: 14px 28px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            backdrop-filter: blur(12px);
-            transition: background .3s
-        }
-
-        .top-bar h1 {
-            font-size: 1.15rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, var(--brand), #fbbf24);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent
-        }
-
-        .top-bar .actions {
-            display: flex;
-            gap: 8px;
-            align-items: center
-        }
-
-        /* ═══════ THEME TOGGLE ═══════ */
-        .theme-toggle {
-            width: 44px;
-            height: 24px;
-            border-radius: 12px;
-            background: var(--border);
-            border: none;
-            cursor: pointer;
-            position: relative;
-            transition: background .3s
-        }
-
-        .theme-toggle::after {
-            content: '';
-            position: absolute;
-            top: 3px;
-            left: 3px;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: var(--brand);
-            transition: transform .3s
-        }
-
-        [data-theme="light"] .theme-toggle::after {
-            transform: translateX(20px)
-        }
-
-        .theme-toggle .icon {
-            position: absolute;
-            top: 4px;
-            font-size: 12px;
-            pointer-events: none
-        }
-
-        .theme-toggle .icon-moon {
-            left: 5px
-        }
-
-        .theme-toggle .icon-sun {
-            right: 5px
-        }
-
-        /* ═══════ TABS ═══════ */
-        .tabs {
-            display: flex;
-            gap: 3px;
-            padding: 12px 28px 0;
-            background: var(--bg);
-            flex-wrap: wrap;
-            transition: background .3s
-        }
-
-        .tab {
-            padding: 9px 16px;
-            border-radius: 10px 10px 0 0;
-            background: var(--bg2);
-            color: var(--text-dim);
-            font-weight: 600;
-            font-size: .78rem;
-            cursor: pointer;
-            border: 1px solid transparent;
-            border-bottom: none;
-            transition: all .2s;
-            white-space: nowrap
-        }
-
-        .tab:hover {
-            color: var(--text);
-            background: var(--card)
-        }
-
-        .tab.active {
-            background: var(--card);
-            color: var(--brand);
-            border-color: var(--border)
-        }
-
-        /* ═══════ PANEL ═══════ */
-        .panel {
-            display: none;
-            padding: 20px 28px
-        }
-
-        .panel.active {
-            display: block
-        }
-
-        .panel-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 16px;
-            flex-wrap: wrap;
-            gap: 8px
-        }
-
-        .panel-header h2 {
-            font-size: 1.2rem;
-            font-weight: 700
-        }
-
-        /* ═══════ STAT CARDS ═══════ */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 12px;
-            margin-bottom: 20px
-        }
-
-        .stat-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 16px;
-            position: relative;
-            overflow: hidden;
-            transition: all .3s;
-            box-shadow: var(--shadow)
-        }
-
-        .stat-card:hover {
-            transform: translateY(-2px)
-        }
-
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px
-        }
-
-        .stat-card.orange::before {
-            background: linear-gradient(90deg, var(--brand), #fbbf24)
-        }
-
-        .stat-card.green::before {
-            background: linear-gradient(90deg, var(--green), #4ade80)
-        }
-
-        .stat-card.blue::before {
-            background: linear-gradient(90deg, var(--blue), #60a5fa)
-        }
-
-        .stat-card.purple::before {
-            background: linear-gradient(90deg, var(--purple), #c084fc)
-        }
-
-        .stat-card.cyan::before {
-            background: linear-gradient(90deg, var(--cyan), #22d3ee)
-        }
-
-        .stat-card.red::before {
-            background: linear-gradient(90deg, var(--red), #f87171)
-        }
-
-        .stat-card.pink::before {
-            background: linear-gradient(90deg, var(--pink), #f472b6)
-        }
-
-        .stat-label {
-            font-size: .68rem;
-            text-transform: uppercase;
-            letter-spacing: .05em;
-            color: var(--text-dim);
-            margin-bottom: 6px
-        }
-
-        .stat-value {
-            font-size: 1.8rem;
-            font-weight: 800
-        }
-
-        .stat-sub {
-            font-size: .68rem;
-            color: var(--text-dim);
-            margin-top: 4px
-        }
-
-        /* ═══════ TABLE ═══════ */
-        .tbl-wrap {
-            overflow-x: auto;
-            border-radius: var(--radius);
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow)
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse
-        }
-
-        th {
-            background: var(--bg2);
-            padding: 10px 12px;
-            text-align: left;
-            font-size: .68rem;
-            text-transform: uppercase;
-            letter-spacing: .05em;
-            color: var(--text-dim);
-            font-weight: 600;
-            border-bottom: 1px solid var(--border);
-            white-space: nowrap
-        }
-
-        td {
-            padding: 9px 12px;
-            border-bottom: 1px solid var(--border);
-            font-size: .8rem;
-            transition: background .2s
-        }
-
-        tr:hover td {
-            background: var(--card-hover)
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 2px 10px;
-            border-radius: 20px;
-            font-size: .66rem;
-            font-weight: 600;
-            text-transform: uppercase
-        }
-
-        .badge-ok {
-            background: rgba(34, 197, 94, .15);
-            color: var(--green)
-        }
-
-        .badge-warn {
-            background: rgba(245, 158, 11, .15);
-            color: var(--brand)
-        }
-
-        .badge-error {
-            background: rgba(239, 68, 68, .15);
-            color: var(--red)
-        }
-
-        .badge-cat {
-            background: rgba(99, 102, 241, .15);
-            color: #818cf8
-        }
-
-        .badge-info {
-            background: rgba(6, 182, 212, .15);
-            color: var(--cyan)
-        }
-
-        /* ═══════ BUTTONS ═══════ */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 7px 14px;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: .76rem;
-            cursor: pointer;
-            border: 1px solid var(--border);
-            background: var(--card);
-            color: var(--text);
-            transition: all .2s;
-            white-space: nowrap
-        }
-
-        .btn:hover {
-            background: var(--card-hover);
-            transform: translateY(-1px)
-        }
-
-        .btn-brand {
-            background: linear-gradient(135deg, var(--brand), var(--brand-dark));
-            color: #000;
-            border: none
-        }
-
-        .btn-brand:hover {
-            box-shadow: 0 4px 20px rgba(245, 158, 11, .3)
-        }
-
-        .btn-red {
-            background: rgba(239, 68, 68, .15);
-            color: var(--red);
-            border-color: rgba(239, 68, 68, .3)
-        }
-
-        .btn-red:hover {
-            background: var(--red);
-            color: #fff
-        }
-
-        .btn-blue {
-            background: rgba(59, 130, 246, .15);
-            color: var(--blue);
-            border-color: rgba(59, 130, 246, .3)
-        }
-
-        .btn-blue:hover {
-            background: var(--blue);
-            color: #fff
-        }
-
-        .btn-green {
-            background: rgba(34, 197, 94, .15);
-            color: var(--green);
-            border-color: rgba(34, 197, 94, .3)
-        }
-
-        .btn-green:hover {
-            background: var(--green);
-            color: #fff
-        }
-
-        .btn-purple {
-            background: rgba(168, 85, 247, .15);
-            color: var(--purple);
-            border-color: rgba(168, 85, 247, .3)
-        }
-
-        .btn-purple:hover {
-            background: var(--purple);
-            color: #fff
-        }
-
-        .btn-cyan {
-            background: rgba(6, 182, 212, .15);
-            color: var(--cyan);
-            border-color: rgba(6, 182, 212, .3)
-        }
-
-        .btn-cyan:hover {
-            background: var(--cyan);
-            color: #fff
-        }
-
-        .btn-sm {
-            padding: 5px 10px;
-            font-size: .7rem
-        }
-
-        .btn:disabled {
-            opacity: .5;
-            cursor: not-allowed;
-            transform: none !important
-        }
-
-        /* ═══════ HEALTH / SEO ═══════ */
-        .health-score {
-            font-size: 3.5rem;
-            font-weight: 900;
-            text-align: center;
-            margin: 16px 0
-        }
-
-        .health-score.good {
-            color: var(--green)
-        }
-
-        .health-score.ok {
-            color: var(--brand)
-        }
-
-        .health-score.bad {
-            color: var(--red)
-        }
-
-        .issue-list {
-            list-style: none
-        }
-
-        .issue-item {
-            padding: 8px 14px;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: .8rem
-        }
-
-        .seo-meter {
-            height: 6px;
-            border-radius: 3px;
-            background: var(--border);
-            overflow: hidden;
-            flex: 1
-        }
-
-        .seo-meter-fill {
-            height: 100%;
-            border-radius: 3px;
-            transition: width .5s
-        }
-
-        /* ═══════ ACTION CARDS ═══════ */
-        .action-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 14px
-        }
-
-        .action-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 20px;
-            text-align: center;
-            transition: all .3s;
-            box-shadow: var(--shadow)
-        }
-
-        .action-card:hover {
-            border-color: var(--brand);
-            transform: translateY(-2px)
-        }
-
-        .action-card .icon {
-            font-size: 2rem;
-            margin-bottom: 10px
-        }
-
-        .action-card h3 {
-            font-size: .88rem;
-            font-weight: 700;
-            margin-bottom: 4px
-        }
-
-        .action-card p {
-            font-size: .73rem;
-            color: var(--text-dim);
-            margin-bottom: 14px;
-            line-height: 1.4
-        }
-
-        /* ═══════ TOPICS ═══════ */
-        .topic-section {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 16px;
-            margin-bottom: 14px;
-            box-shadow: var(--shadow)
-        }
-
-        .topic-section h3 {
-            font-size: .88rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px
-        }
-
-        .topic-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px
-        }
-
-        .topic-tag {
-            padding: 3px 10px;
-            border-radius: 20px;
-            font-size: .7rem;
-            background: var(--bg);
-            border: 1px solid var(--border)
-        }
-
-        .topic-tag.used {
-            opacity: .35;
-            text-decoration: line-through
-        }
-
-        /* ═══════ SCAN RESULTS ═══════ */
-        .scan-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 16px;
-            margin-bottom: 12px;
-            box-shadow: var(--shadow)
-        }
-
-        .scan-card.has-issues {
-            border-left: 3px solid var(--red)
-        }
-
-        .scan-card.perfect {
-            border-left: 3px solid var(--green)
-        }
-
-        .scan-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 8px
-        }
-
-        .scan-header h4 {
-            font-size: .88rem;
-            font-weight: 700
-        }
-
-        .scan-details {
-            font-size: .76rem;
-            color: var(--text-dim);
-            line-height: 1.6
-        }
-
-        .scan-details .issue-line {
-            color: var(--red);
-            font-weight: 500
-        }
-
-        .scan-details .ok-line {
-            color: var(--green)
-        }
-
-        /* ═══════ UTILITIES ═══════ */
-        .toast {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 14px 22px;
-            z-index: 10000;
-            transform: translateY(100px);
-            opacity: 0;
-            transition: all .3s;
-            box-shadow: var(--shadow);
-            max-width: 420px;
-            font-size: .82rem
-        }
-
-        .toast.show {
-            transform: translateY(0);
-            opacity: 1
-        }
-
-        .toast.success {
-            border-color: var(--green)
-        }
-
-        .toast.error {
-            border-color: var(--red)
-        }
-
-        .spinner {
-            display: inline-block;
-            width: 18px;
-            height: 18px;
-            border: 2px solid var(--border);
-            border-top-color: var(--brand);
-            border-radius: 50%;
-            animation: spin .6s linear infinite
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg)
-            }
-        }
-
-        @keyframes pulse {
-
-            0%,
-            100% {
-                opacity: 1
-            }
-
-            50% {
-                opacity: .4
-            }
-        }
-
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, .6);
-            z-index: 9000;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(4px)
-        }
-
-        .modal-overlay.show {
-            display: flex
-        }
-
-        .modal {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 28px;
-            max-width: 460px;
-            width: 90%;
-            box-shadow: var(--shadow)
-        }
-
-        .modal h3 {
-            font-size: 1.1rem;
-            margin-bottom: 10px
-        }
-
-        .modal p {
-            font-size: .82rem;
-            color: var(--text-dim);
-            margin-bottom: 18px;
-            line-height: 1.5
-        }
-
-        .modal .btn-group {
-            display: flex;
-            gap: 10px;
-            justify-content: flex-end
-        }
-
-        .section-title {
-            font-size: .92rem;
-            font-weight: 700;
-            margin: 16px 0 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px
-        }
-
-        .run-status {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            display: inline-block
-        }
-
-        .run-status.success {
-            background: var(--green)
-        }
-
-        .run-status.failure {
-            background: var(--red)
-        }
-
-        .run-status.in_progress {
-            background: var(--brand);
-            animation: pulse 1.5s infinite
-        }
-
-        .run-status.queued {
-            background: var(--text-dim)
-        }
-
-        @media(max-width:768px) {
-            .tabs {
-                padding: 10px 14px 0;
-                gap: 2px
-            }
-
-            .tab {
-                padding: 7px 8px;
-                font-size: .68rem
-            }
-
-            .panel {
-                padding: 14px
-            }
-
-            .top-bar {
-                padding: 10px 14px
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr 1fr
-            }
-
-            .action-grid {
-                grid-template-columns: 1fr
-            }
-        }
-
-        /* ═══════ TOOLTIPS ═══════ */
-        [data-tip] {
-            position: relative
-        }
-
-        [data-tip]:hover::after {
-            content: attr(data-tip);
-            position: absolute;
-            bottom: calc(100% + 8px);
-            left: 50%;
-            transform: translateX(-50%);
-            background: #1e293b;
-            color: #f8fafc;
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-size: .72rem;
-            font-weight: 500;
-            white-space: nowrap;
-            z-index: 9999;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
-            pointer-events: none;
-            animation: tipIn .15s ease-out
-        }
-
-        [data-tip]:hover::before {
-            content: '';
-            position: absolute;
-            bottom: calc(100% + 2px);
-            left: 50%;
-            transform: translateX(-50%);
-            border: 5px solid transparent;
-            border-top-color: #1e293b;
-            z-index: 9999
-        }
-
-        @keyframes tipIn {
-            from {
-                opacity: 0;
-                transform: translateX(-50%) translateY(4px)
-            }
-
-            to {
-                opacity: 1;
-                transform: translateX(-50%) translateY(0)
-            }
-        }
-
-        /* ═══════ LOCKOUT ═══════ */
-        .lockout-msg {
-            background: rgba(239, 68, 68, .15);
-            color: var(--red);
-            padding: 10px 14px;
-            border-radius: 8px;
-            font-size: .82rem;
-            text-align: center;
-            margin-top: 10px;
-            display: none
-        }
-
-        .lockout-msg.show {
-            display: block
-        }
-
-        .attempts-counter {
-            font-size: .72rem;
-            color: var(--text-dim);
-            text-align: center;
-            margin-top: 6px
-        }
-
-        /* ═══════ GUIDE ═══════ */
-        .guide-section {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 20px;
-            margin-bottom: 14px;
-            box-shadow: var(--shadow)
-        }
-
-        .guide-section h3 {
-            font-size: 1rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px
-        }
-
-        .guide-section p,
-        .guide-section li {
-            font-size: .82rem;
-            color: var(--text-dim);
-            line-height: 1.7
-        }
-
-        .guide-section ul {
-            padding-left: 18px
-        }
-
-        .guide-section code {
-            background: var(--bg);
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: .76rem
-        }
-
-        .guide-section table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 10px 0
-        }
-
-        .guide-section table th,
-        .guide-section table td {
-            padding: 8px 12px;
-            border: 1px solid var(--border);
-            font-size: .78rem;
-            text-align: left
-        }
-
-        .guide-section table th {
-            background: var(--bg2);
-            font-weight: 600;
-            text-transform: uppercase;
-            font-size: .7rem
-        }
-
-        /* ═══════ KEYWORDS EDITOR ═══════ */
-        .kw-editor {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 16px;
-            margin-bottom: 14px
-        }
-
-        .kw-editor textarea {
-            width: 100%;
-            min-height: 200px;
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            color: var(--text);
-            padding: 12px;
-            font-family: 'Inter', monospace;
-            font-size: .8rem;
-            resize: vertical
-        }
-
-        .kw-editor .kw-actions {
-            display: flex;
-            gap: 8px;
-            margin-top: 10px;
-            flex-wrap: wrap;
-            align-items: center
-        }
-
-        .kw-editor .kw-count {
-            font-size: .76rem;
-            color: var(--text-dim);
-            margin-left: auto
-        }
-
-        /* API Keys styles */
-        .api-key-row {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 16px;
-        }
-
-        .api-key-input {
-            flex: 1;
-            padding: 12px 16px;
-            background: rgba(0, 0, 0, 0.2);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            color: var(--text);
-            font-family: monospace;
-        }
-
-        [data-theme="light"] .api-key-input {
-            background: rgba(255, 255, 255, 0.5);
-        }
-
-        .api-status {
-            width: 120px;
-            text-align: center;
-            padding: 8px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 0.85rem;
-        }
-
-        .status-idle {
-            background: var(--card);
-            color: var(--text-dim);
-        }
-
-        .status-ok {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--green);
-        }
-
-        .status-fail {
-            background: rgba(239, 68, 68, 0.15);
-            color: var(--red);
-        }
-
-        .status-testing {
-            background: rgba(59, 130, 246, 0.15);
-            color: var(--blue);
-        }
-
-        /* ═══════ LIGHTBOX ═══════ */
-        .lightbox {
-            display: none;
-            position: fixed;
-            z-index: 9999;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.9);
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            padding: 20px;
-        }
-
-        .lightbox.active {
-            display: flex;
-        }
-
-        .lightbox img {
-            max-width: 90%;
-            max-height: 80vh;
-            border-radius: 8px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            object-fit: contain;
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            color: #fff;
-            font-size: 40px;
-            cursor: pointer;
-            line-height: 1;
-        }
-
-        .lightbox-title {
-            color: #fff;
-            margin-top: 15px;
-            font-weight: 600;
-            font-size: 1.1rem;
-        }
-
-        .gallery-img {
-            cursor: zoom-in;
-            transition: transform 0.2s;
-        }
-
-        .gallery-img:hover {
-            transform: scale(1.03);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-        }
-
-        .lightbox-nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #fff;
-            font-size: 50px;
-            cursor: pointer;
-            padding: 20px;
-            user-select: none;
-            transition: 0.2s;
-            background: rgba(0, 0, 0, 0.2);
-            border-radius: 8px;
-        }
-
-        .lightbox-nav:hover {
-            background: rgba(0, 0, 0, 0.6);
-            color: var(--brand);
-        }
-
-        .lightbox-prev {
-            left: 20px;
-        }
-
-        .lightbox-next {
-            right: 20px;
-        }
+            --bg: #fbf7f2; --bg2: #ffffff; --card: #ffffff; --card-hover: #fdf3ea; --border: #e9ddd0; --filet: #8d7d6c;
+            --text: #1e293b; --text-dim: #566175; --brand: #c2410c; --brand-dark: #9a3412; --sur-brand: #ffffff; --brand-doux: #fdebdd;
+            --green: #15703a; --red: #b42318; --ambre: #92500a; --blue: #1d5fa8; --purple: #6b4bb3; --cyan: #0f6b78; --pink: #a8326e;
+            --vert-doux: #e4f4ea; --rouge-doux: #fde9e7; --ambre-doux: #fdf0d8; --bleu-doux: #e6f0fa;
+            --radius: 16px; --r2: 10px; --r3: 999px;
+            --shadow: 0 1px 2px rgba(74, 44, 20, .05), 0 6px 20px rgba(74, 44, 20, .05);
+            --shadow-haut: 0 2px 6px rgba(74, 44, 20, .10), 0 18px 48px rgba(74, 44, 20, .16);
+            --sortie: cubic-bezier(.2, .8, .2, 1); color-scheme: light;
+        }
+        [data-theme="dark"] {
+            --bg: #131927; --bg2: #1a2233; --card: #1a2233; --card-hover: #222c40; --border: #2c3850; --filet: #7d8ba3;
+            --text: #f4efe8; --text-dim: #aab5c6; --brand: #fb923c; --brand-dark: #fdba74; --sur-brand: #1e1408; --brand-doux: #3a2618;
+            --green: #6ee7a0; --red: #fca5a0; --ambre: #fcd34d; --blue: #93c5fd; --purple: #c4b5fd; --cyan: #7dd3e0; --pink: #f9a8d4;
+            --vert-doux: #16352a; --rouge-doux: #43201f; --ambre-doux: #3b2e14; --bleu-doux: #1b304c;
+            --shadow: 0 1px 2px rgba(0, 0, 0, .3); --shadow-haut: 0 18px 48px rgba(0, 0, 0, .5); color-scheme: dark;
+        }
+        *, *::before, *::after { box-sizing: border-box }
+        * { margin: 0; padding: 0 }
+        ::selection { background: var(--brand); color: var(--sur-brand) }
+        html { scrollbar-color: var(--filet) transparent }
+        body { font-family: 'Outfit', system-ui, sans-serif; font-size: 1rem; line-height: 1.5; background: var(--bg); color: var(--text); min-height: 100vh; -webkit-font-smoothing: antialiased }
+        button, input, textarea, select { font: inherit; color: inherit }
+        a { color: var(--brand) }
+        :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px }
+        h1, h2, h3, h4 { text-wrap: balance; line-height: 1.2; letter-spacing: -.01em; font-weight: 700 }
+        p { text-wrap: pretty }
+        .ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round }
+        .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+
+        /* Connexion */
+        #loginOverlay { position: fixed; inset: 0; background: var(--bg); z-index: 9999; display: grid; place-items: center; padding: 16px }
+        .login-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; width: min(400px, 100%); box-shadow: var(--shadow-haut) }
+        .login-box img { width: 56px; height: 56px; margin-bottom: 16px }
+        .login-box h1 { font-size: 1.5rem; margin-bottom: 4px }
+        .login-box > p { color: var(--text-dim); margin-bottom: 24px }
+        .login-box label { display: block; font-weight: 500; font-size: .875rem; margin-bottom: 4px }
+        .login-box input { width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid var(--filet); border-radius: var(--r2); background: var(--bg2); margin-bottom: 16px }
+        .login-box button { width: 100%; min-height: 48px; border: 0; border-radius: var(--r2); background: var(--brand); color: var(--sur-brand); font-weight: 700; cursor: pointer; transition: background .18s var(--sortie) }
+        .login-box button:hover { background: var(--brand-dark) }
+        .login-box button:disabled { opacity: .55; cursor: not-allowed }
+        .login-error, .lockout-msg { color: var(--red); background: var(--rouge-doux); border-radius: var(--r2); padding: 12px; font-size: .875rem; margin-top: 12px; display: none }
+        .lockout-msg.show { display: block }
+        .attempts-counter { font-size: .875rem; color: var(--text-dim); margin-top: 8px }
+
+        /* Cadre : menu a gauche, contenu a droite */
+        .cadre { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh }
+        .menu { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; border-right: 1px solid var(--border); padding: 24px 16px; display: flex; flex-direction: column; gap: 24px }
+        .marque { display: flex; align-items: center; gap: 12px; font-weight: 700; line-height: 1.2 }
+        .marque img { width: 40px; height: 40px }
+        .marque small { display: block; font-weight: 400; font-size: .875rem; color: var(--text-dim) }
+        .tabs { display: flex; flex-direction: column; gap: 4px }
+        .groupe { font-size: .8125rem; color: var(--text-dim); padding: 12px 12px 4px }
+        .tab { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--r2); background: none; text-align: left; font-weight: 500; cursor: pointer; white-space: nowrap; transition: background .18s var(--sortie), color .18s var(--sortie) }
+        .tab .ico { color: var(--text-dim) }
+        .tab:hover { background: var(--card-hover) }
+        .tab.active { background: var(--brand-doux); color: var(--brand-dark); font-weight: 700 }
+        .tab.active .ico { color: inherit }
+        .pied { margin-top: auto; display: flex; gap: 8px }
+        .contenu { padding: 32px 40px 64px; max-width: 1240px; width: 100% }
+
+        .panel { display: none }
+        .panel.active { display: block; animation: entree .32s var(--sortie) }
+        @keyframes entree { from { opacity: 0; transform: translateY(6px) } }
+        .panel-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 24px }
+        .panel-header h2 { font-size: 1.5rem }
+        .panel-header > div { display: flex; flex-wrap: wrap; gap: 8px }
+        .section-title { font-size: 1.125rem; font-weight: 700; margin: 32px 0 12px }
+
+        /* Accueil */
+        .jour { color: var(--text-dim); margin-bottom: 8px }
+        .phrase { font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.25rem); letter-spacing: -.02em; line-height: 1.15; max-width: 24ch; margin-bottom: 24px }
+        .phrase b { color: var(--brand) }
+        .carte { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); min-width: 0 }
+        .carte > header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px }
+        .carte h3 { font-size: 1.125rem }
+        .carte header p, .note { color: var(--text-dim); font-size: .875rem }
+        .grille { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px }
+        .c12 { grid-column: span 12 } .c7 { grid-column: span 7 } .c5 { grid-column: span 5 }
+        .faire { list-style: none }
+        .faire li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--border) }
+        .faire li:first-child { border-top: 0; padding-top: 0 } .faire li:last-child { padding-bottom: 0 }
+        .faire strong { display: block; font-weight: 700 }
+        .faire p { color: var(--text-dim); font-size: .875rem }
+        .pastille { width: 40px; height: 40px; border-radius: var(--r2); display: grid; place-items: center; background: var(--brand-doux); color: var(--brand-dark) }
+        .pastille.rouge { background: var(--rouge-doux); color: var(--red) } .pastille.vert { background: var(--vert-doux); color: var(--green) } .pastille.ambre { background: var(--ambre-doux); color: var(--ambre) }
+        .grand { font-size: 2.25rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums }
+        .chiffres { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-bottom: 16px }
+        .chiffres dt { color: var(--text-dim); font-size: .875rem } .chiffres dd { font-size: 1.5rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums }
+        .trace { position: relative } .trace svg { display: block; width: 100%; height: 200px; overflow: visible }
+        .bulle { position: absolute; top: 0; pointer-events: none; background: var(--text); color: var(--bg); border-radius: var(--r2); padding: 8px 12px; font-size: .875rem; white-space: nowrap; opacity: 0; transition: opacity .15s }
+        .lignes { list-style: none }
+        .lignes li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); min-width: 0 }
+        .lignes li:first-child { border-top: 0; padding-top: 0 } .lignes li:last-child { padding-bottom: 0 }
+        .lignes span:first-of-type { flex: 1; min-width: 0 } .lignes small { display: block; color: var(--text-dim); font-size: .875rem }
+        .lignes a.titre { color: inherit; text-decoration: none; font-weight: 500 } .lignes a.titre:hover { text-decoration: underline }
+        .barres { display: grid; gap: 12px } .barres div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; font-size: .875rem }
+        .barres i { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: linear-gradient(var(--brand), var(--brand)) 0 / var(--p) 100% no-repeat var(--brand-doux) }
+        .mois { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; align-items: end; height: 152px; margin-top: 16px }
+        .mois div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; height: 100%; font-size: .8125rem; color: var(--text-dim) }
+        .mois i { width: 100%; max-width: 48px; height: var(--h); background: var(--brand); border-radius: 4px 4px 0 0 } .mois div:not(:last-child) i { opacity: .45 }
+        .vide { border: 1px dashed var(--filet); border-radius: var(--r2); padding: 24px; display: grid; gap: 12px; justify-items: start }
+        .attente { color: transparent; background: var(--border); border-radius: var(--r2); min-height: 120px; animation: respire 1.4s ease-in-out infinite alternate } @keyframes respire { to { opacity: .45 } }
+
+        /* Elements communs aux onglets */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(152px, 1fr)); gap: 16px; margin-bottom: 24px }
+        .stat-card, .action-card, .topic-section, .scan-card, .kw-editor, .guide-section { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; min-width: 0 }
+        .stat-label { color: var(--text-dim); font-size: .875rem } .stat-value { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums } .stat-sub { font-size: .875rem; color: var(--text-dim) }
+        .tbl-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); background: var(--card) }
+        table { width: 100%; border-collapse: collapse } th { padding: 12px; text-align: left; font-size: .875rem; color: var(--text-dim); font-weight: 500; border-bottom: 1px solid var(--border); white-space: nowrap }
+        td { padding: 12px; border-bottom: 1px solid var(--border); font-size: .875rem !important; font-variant-numeric: tabular-nums } tr:last-child td { border-bottom: 0 } tbody tr:hover td { background: var(--card-hover) }
+        .badge { display: inline-block; padding: 2px 12px; border-radius: var(--r3); font-size: .8125rem !important; font-weight: 500; white-space: nowrap; background: var(--bleu-doux); color: var(--blue) }
+        .badge-ok { background: var(--vert-doux); color: var(--green) } .badge-warn { background: var(--ambre-doux); color: var(--ambre) } .badge-error { background: var(--rouge-doux); color: var(--red) } .badge-cat { background: var(--brand-doux); color: var(--brand-dark) }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: var(--r2); font-weight: 500; font-size: .9375rem; text-decoration: none; cursor: pointer; border: 1px solid var(--border); background: var(--card) !important; color: var(--text) !important; white-space: nowrap; transition: background .18s var(--sortie), border-color .18s var(--sortie) }
+        .btn:hover { background: var(--card-hover) !important; border-color: var(--filet) } .btn:active { transform: translateY(1px) }
+        .btn-brand { background: var(--brand) !important; border-color: var(--brand); color: var(--sur-brand) !important; font-weight: 700 } .btn-brand:hover { background: var(--brand-dark) !important; border-color: var(--brand-dark) }
+        .btn-red { color: var(--red) !important } .btn-sm { min-height: 36px; padding: 0 12px; font-size: .875rem } .btn:disabled { opacity: .5; cursor: not-allowed }
+        .carre { width: 40px; padding: 0 }
+        .health-score { font-size: 2.25rem; font-weight: 700; margin: 0 } .health-score.good { color: var(--green) } .health-score.ok { color: var(--ambre) } .health-score.bad { color: var(--red) }
+        .issue-list { list-style: none; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card) } .issue-list:empty { display: none }
+        .issue-item { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 12px; font-size: .875rem; overflow-wrap: anywhere } .issue-item:first-child { border-top: 0 }
+        .point { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--blue) } .point.error { background: var(--red) } .point.warning { background: var(--ambre) }
+        .seo-meter { height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; flex: 1 } .seo-meter-fill { height: 100% }
+        .action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px } .action-card { display: flex; flex-direction: column; align-items: flex-start } .action-card .icon { display: none } .action-card h3 { font-size: 1.125rem; margin-bottom: 4px } .action-card p { color: var(--text-dim); font-size: .875rem; margin-bottom: 16px } .action-card .btn { margin-top: auto }
+        .topic-section, .scan-card, .kw-editor, .guide-section { margin-bottom: 16px } .topic-section h3, .guide-section h3 { font-size: 1.125rem; margin-bottom: 12px }
+        .topic-tags { display: flex; flex-wrap: wrap; gap: 8px } .topic-tag { padding: 4px 12px; border-radius: var(--r3); font-size: .875rem !important; border: 1px solid var(--border) } .topic-tag.used { color: var(--text-dim); text-decoration: line-through }
+        .scan-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px } .scan-header h4 { font-size: 1rem; overflow-wrap: anywhere; flex: 1 1 240px } .scan-details { font-size: .875rem; color: var(--text-dim); margin-top: 8px } .scan-details .issue-line { color: var(--red) }
+        .kw-editor textarea { width: 100%; min-height: 200px; background: var(--bg); border: 1px solid var(--filet); border-radius: var(--r2); padding: 12px; resize: vertical; margin-top: 12px } .kw-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px } .kw-count { margin-left: auto; color: var(--text-dim); font-size: .875rem }
+        .guide-section p, .guide-section li { color: var(--text-dim); max-width: 72ch } .guide-section ul { padding-left: 20px } .guide-section code { background: var(--bg); padding: 0 6px; border-radius: 4px; font-size: .875rem } .guide-section table { margin: 12px 0 }
+        input[type=text]:not(#loginUser) { min-height: 40px; border: 1px solid var(--filet) !important; border-radius: var(--r2) !important; background: var(--bg2) !important }
+        .toast { position: fixed; bottom: 24px; right: 24px; background: var(--text); color: var(--bg); border-radius: var(--r2); padding: 12px 20px; z-index: 10000; transform: translateY(16px); opacity: 0; visibility: hidden; transition: all .22s var(--sortie); max-width: min(440px, calc(100vw - 48px)); box-shadow: var(--shadow-haut) } .toast.show { transform: none; opacity: 1; visibility: visible }
+        .spinner { display: inline-block; width: 18px; height: 18px; border: 2px solid var(--border); border-top-color: var(--brand); border-radius: 50%; animation: spin .7s linear infinite } @keyframes spin { to { transform: rotate(1turn) } }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(19, 25, 39, .55); z-index: 9000; display: none; place-items: center; padding: 16px } .modal-overlay.show { display: grid } .modal { background: var(--card); border-radius: var(--radius); padding: 24px; max-width: 460px; width: 100%; box-shadow: var(--shadow-haut) } .modal h3 { margin-bottom: 8px } .modal p { color: var(--text-dim); margin-bottom: 24px; overflow-wrap: anywhere } .btn-group { display: flex; gap: 8px; justify-content: flex-end }
+        .lightbox { display: none; position: fixed; z-index: 9999; inset: 0; background: rgba(12, 16, 26, .92); align-items: center; justify-content: center; flex-direction: column; padding: 20px } .lightbox.active { display: flex } .lightbox img { max-width: 90%; max-height: 80vh; border-radius: var(--r2) } .lightbox-close, .lightbox-nav { position: absolute; color: #fff; font-size: 2.25rem; cursor: pointer; padding: 12px; line-height: 1 } .lightbox-close { top: 12px; right: 16px } .lightbox-nav { top: 50% } .lightbox-prev { left: 12px } .lightbox-next { right: 12px } .lightbox-title { color: #fff; margin-top: 16px } .gallery-img { cursor: zoom-in }
+
+        @media (max-width: 1080px) { .c7, .c5 { grid-column: span 12 } }
+        @media (max-width: 860px) {
+            .cadre { display: block } .contenu { padding: 24px 16px 48px }
+            .menu { position: sticky; height: auto; z-index: 100; background: var(--bg); border-right: 0; border-bottom: 1px solid var(--border); padding: 12px 16px 8px; gap: 8px; overflow: visible }
+            .pied { position: absolute; right: 16px; top: 12px; margin: 0 } .pied .long { display: none } .pied .btn { width: 44px; min-height: 44px; padding: 0 }
+            .marque { min-height: 44px } .tabs { flex-direction: row; overflow-x: auto; margin: 0 -16px; padding: 4px 16px; scrollbar-width: none } .groupe { display: none } .tab { width: auto; min-height: 44px; flex: none } .tab .ico { display: none }
+            .btn, .btn-sm { min-height: 44px } .carte { padding: 20px 16px } .grille { gap: 16px } .stats-grid { grid-template-columns: 1fr 1fr; gap: 12px } .action-grid { grid-template-columns: 1fr }
+            .faire li { grid-template-columns: 40px minmax(0, 1fr); gap: 12px } .faire .btn { grid-column: 2; justify-self: start }
+        }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
+        .plan { position: relative } .trace svg { height: 180px !important } .echelle { position: absolute; left: 0; transform: translateY(-100%); font-size: .8125rem; color: var(--text-dim); pointer-events: none; font-variant-numeric: tabular-nums }
+        .axe { display: flex; justify-content: space-between; gap: 8px; font-size: .8125rem; color: var(--text-dim); margin-top: 8px }
+        .fichier { cursor: pointer; position: relative } .fichier:focus-within { outline: 2px solid var(--brand); outline-offset: 2px } .meilleurs { margin: 16px 0 }
+        .pastille { flex: none; font-style: normal }
+        .grille > .carte { display: flex; flex-direction: column } .grille > .carte > .btn, .fichier { align-self: flex-start } #trace { flex: 1; display: flex; flex-direction: column } #trace .plan { flex: 1; min-height: 180px } #trace svg { position: absolute; inset: 0; height: 100% !important }
+        .lignes a.titre { display: inline-block; padding: 2px 0 }
+        @media (max-width: 860px) { .chiffres { display: grid; grid-template-columns: 1fr 1fr } .marque small { display: none } .marque span { max-width: 104px } #trace .plan { min-height: 200px; flex: none } }
+        .marque img, .login-box img { border-radius: 50% }
     </style>
-    <link rel="stylesheet" href="/styles/tailwind.min.css">
 </head>
 
 <body>
 
-    <!-- ═══════ LOGIN ═══════ -->
+    <svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="i-accueil" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" /></symbol>
+        <symbol id="i-articles" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3" /></symbol>
+        <symbol id="i-analyse" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" /><path d="m20 20-4.5-4.5" /></symbol>
+        <symbol id="i-images" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="10" r="1.5" /><path d="m4 18 5-4 3 2 4-4 4 4" /></symbol>
+        <symbol id="i-sujets" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-.7.6-1 1.2-1 2H9c0-.8-.3-1.4-1-2z" /></symbol>
+        <symbol id="i-ecrire" viewBox="0 0 24 24"><path d="m4 20 1-4L16 5l3 3L8 19zM14 7l3 3" /></symbol>
+        <symbol id="i-robots" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3" /><path d="M12 8V4M9.5 13v1M14.5 13v1M2 13v2M22 13v2" /></symbol>
+        <symbol id="i-construire" viewBox="0 0 24 24"><path d="M14 6a4 4 0 0 0 5 5l-9 9-4-4 9-9zM5 5l4 4" /></symbol>
+        <symbol id="i-sante" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 11 3-8 1.500 2H21" /></symbol>
+        <symbol id="i-sauvegardes" viewBox="0 0 24 24"><path d="M4 7h16v4H4zM5 11h14v9H5zM10 15h4" /></symbol>
+        <symbol id="i-guide" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.500 5-2 8-1.5V4.500C17 4 14 4.500 12 6zM12 6v14" /></symbol>
+        <symbol id="i-medias" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" /><circle cx="12" cy="12" r="3.500" /><path d="M16.500 7.500h.01" /></symbol>
+        <symbol id="i-theme" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z" /></symbol>
+        <symbol id="i-actualiser" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.500-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14.500 4l1.500-2M20 20v-5h-5" /></symbol>
+        <symbol id="i-sortir" viewBox="0 0 24 24"><path d="M14 4H6v16h8M10 12h11M18 9l3 3-3 3" /></symbol>
+        <symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500" /></symbol>
+        <symbol id="i-alerte" viewBox="0 0 24 24"><path d="M12 4 2.500 20h19zM12 10v4M12 17h.01" /></symbol>
+        <symbol id="i-encours" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /><path d="M12 8v4l3 2" /></symbol>
+    </svg>
     <div id="loginOverlay">
-        <div class="login-box">
-            <h2>🎛️ Admin Dashboard</h2>
-            <p>Little Smart Genius — Full Control Center</p>
-            <input type="text" id="loginUser" placeholder="Username" autocomplete="username"
-                onkeydown="if(event.key==='Enter')document.getElementById('loginPass').focus()">
-            <input type="password" id="loginPass" placeholder="Password" autocomplete="current-password"
-                onkeydown="if(event.key==='Enter')doLogin()">
-            <button onclick="doLogin()" id="loginBtn">Access Dashboard</button>
-            <div class="login-error" id="loginError">Wrong credentials</div>
-            <div class="lockout-msg" id="lockoutMsg">🔒 Too many attempts. Try again in <span
-                    id="lockoutTimer">0</span>s</div>
+        <form class="login-box" onsubmit="event.preventDefault();doLogin()">
+            <img src="images/logo.webp" alt="" width="56" height="56">
+            <h1>Tableau de bord</h1>
+            <p>Little Smart Genius, espace réservé.</p>
+            <label for="loginUser">Nom</label>
+            <input type="text" id="loginUser" autocomplete="username">
+            <label for="loginPass">Mot de passe</label>
+            <input type="password" id="loginPass" autocomplete="current-password">
+            <button id="loginBtn">Entrer</button>
+            <div class="login-error" id="loginError" role="alert"></div>
+            <div class="lockout-msg" id="lockoutMsg" role="alert">Trop d’essais. Nouvel essai possible dans <span id="lockoutTimer">0</span> s.</div>
             <div class="attempts-counter" id="attemptsCounter"></div>
-        </div>
+        </form>
     </div>
 
-    <!-- ═══════ MAIN APP ═══════ -->
     <div id="app" style="display:none">
-
-        <div class="top-bar">
-            <h1>🎛️ LSG Admin — Full Control</h1>
-            <div class="actions">
-                <button class="theme-toggle" onclick="toggleTheme()" data-tip="Basculer thème clair/sombre"><span
-                        class="icon icon-moon">🌙</span><span class="icon icon-sun">☀️</span></button>
-                <button class="btn btn-sm" onclick="refreshAll()" data-tip="Rafraîchir toutes les statistiques">🔄
-                    Refresh</button>
-                <button class="btn btn-sm btn-red" onclick="logout()"
-                    data-tip="Déconnexion et retour au login">Logout</button>
+      <div class="cadre">
+        <aside class="menu">
+            <div class="marque"><img src="images/logo.webp" alt="" width="40" height="40"><span>Little Smart Genius<small>Tableau de bord</small></span></div>
+            <nav class="tabs" id="tabsBar" aria-label="Rubriques">
+                <button class="tab active" data-tab="overview" aria-current="page"><svg class="ico"><use href="#i-accueil" /></svg>Accueil</button>
+                <span class="groupe">Contenu</span>
+                <button class="tab" data-tab="articles"><svg class="ico"><use href="#i-articles" /></svg>Articles</button>
+                <button class="tab" data-tab="blog"><svg class="ico"><use href="#i-analyse" /></svg>Analyse SEO</button>
+                <button class="tab" data-tab="gallery"><svg class="ico"><use href="#i-images" /></svg>Images</button>
+                <button class="tab" data-tab="topics"><svg class="ico"><use href="#i-sujets" /></svg>Sujets</button>
+                <button class="tab" data-tab="media"><svg class="ico"><use href="#i-medias" /></svg>Instagram</button>
+                <span class="groupe">Technique</span>
+                <button class="tab" data-tab="health"><svg class="ico"><use href="#i-sante" /></svg>État du site</button>
+                <button class="tab" data-tab="runs"><svg class="ico"><use href="#i-robots" /></svg>Robots</button>
+                <button class="tab" data-tab="build"><svg class="ico"><use href="#i-construire" /></svg>Construction</button>
+                <button class="tab" data-tab="backups"><svg class="ico"><use href="#i-sauvegardes" /></svg>Sauvegardes</button>
+                <span class="groupe">Aide</span>
+                <button class="tab" data-tab="generator"><svg class="ico"><use href="#i-ecrire" /></svg>Écrire un article</button>
+                <button class="tab" data-tab="guide"><svg class="ico"><use href="#i-guide" /></svg>Guide</button>
+            </nav>
+            <div class="pied">
+                <button class="btn carre" onclick="toggleTheme()" aria-label="Changer de thème" title="Thème clair ou sombre"><svg class="ico"><use href="#i-theme" /></svg></button>
+                <button class="btn carre" onclick="refreshAll(true)" aria-label="Actualiser" title="Actualiser"><svg class="ico"><use href="#i-actualiser" /></svg></button>
+                <button class="btn" onclick="logout()" aria-label="Se déconnecter"><svg class="ico"><use href="#i-sortir" /></svg><span class="long">Sortir</span></button>
             </div>
-        </div>
-
-        <div class="tabs" id="tabsBar">
-            <div class="tab active" data-tab="overview" data-tip="Vue d'ensemble : stats, catégories, santé">📊 Overview
-            </div>
-            <div class="tab" data-tab="articles" data-tip="Liste de tous les articles avec statut et actions">📝
-                Articles</div>
-            <div class="tab" data-tab="blog" data-tip="Analyse SEO approfondie de chaque article">📰 Blog</div>
-            <div class="tab" data-tab="generator" data-tip="Générer des articles via GitHub Actions">⚡ Generator</div>
-            <div class="tab" data-tab="build" data-tip="Reconstruire le site, fixer images, maintenance">🏗️ Build</div>
-            <div class="tab" data-tab="health" data-tip="Vérification des fichiers et score de santé">🏥 Health</div>
-            <div class="tab" data-tab="topics" data-tip="Keywords, produits, freebies + gestion">🔑 Topics</div>
-            <div class="tab" data-tab="backups" data-tip="Snapshots, sauvegardes et restauration">📦 Backups</div>
-            <div class="tab" data-tab="runs" data-tip="Historique des exécutions GitHub Actions">📋 Runs</div>
-            <div class="tab" data-tab="guide" data-tip="Guide complet d'utilisation du dashboard">📚 Guide</div>
-            <div class="tab" data-tab="media" data-tip="Instagram & Thumbnails generation">📸 Media</div>
-            <div class="tab" data-tab="gallery" data-tip="Voir et regénérer les images de chaque article">🖼️ Gallery
-            </div>
-        </div>
-
-        <!-- ═══════ OVERVIEW ═══════ -->
+        </aside>
+        <main class="contenu">
         <div class="panel active" id="panel-overview">
-            <div class="panel-header">
-                <h2>📊 Vue d'ensemble</h2>
-            </div>
-
-            <!-- NEW GA4 PREMIUM DASHBOARD SECTION -->
-            <div class="ga4-dashboard"
-                style="background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius); padding:24px; margin-bottom:24px; box-shadow:var(--shadow);">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-                    <h3 style="margin:0; font-size:1.1rem; display:flex; align-items:center; gap:8px;">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--brand)"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 3v18h18" />
-                            <path d="m19 9-5 5-4-4-3 3" />
-                        </svg>
-                        Google Analytics 4
-                    </h3>
-                    <div style="display:flex; gap:12px;">
-                        <div class="stat-card"
-                            style="background:rgba(239, 68, 68, 0.1); border:1px solid var(--red); padding:10px 16px; min-width:140px; margin:0;">
-                            <div class="stat-label" style="display:flex;align-items:center;gap:6px;font-size:0.75rem;">
-                                <span
-                                    style="width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block;animation:pulse 1.5s infinite"></span>🔴
-                                En Direct
-                            </div>
-                            <div class="stat-value" id="s-realtime"
-                                style="color:var(--red); font-size:1.8rem; margin-top:4px">—</div>
-                        </div>
-                        <div class="stat-card"
-                            style="background:rgba(139, 92, 246, 0.1); border:1px solid var(--purple); padding:10px 16px; min-width:140px; margin:0;">
-                            <div class="stat-label" style="font-size:0.75rem;">⏱️ Tps Moyen</div>
-                            <div class="stat-value" id="s-avg-time" style="font-size:1.8rem; margin-top:4px">—</div>
-                        </div>
-                    </div>
-                    <p id="ga4Erreur" role="alert" style="display:none;color:var(--red);font-size:.82rem"></p>
-                <!-- Live Visitors Locations -->
-                    <div id="liveVisitorsGeo"
-                        style="display:none;margin-top:8px;padding:8px 12px;background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.15);border-radius:8px">
-                        <div style="font-size:.7rem;color:var(--text-dim);margin-bottom:6px;font-weight:600">📍
-                            Visiteurs en direct :</div>
-                        <div id="liveVisitorsList" style="display:flex;flex-wrap:wrap;gap:6px"></div>
-                    </div>
-                </div>
-
-                <div style="display:grid; grid-template-columns: 1fr 2fr; gap:24px; align-items: stretch;">
-                    <!-- Numeric KPIs -->
-                    <div style="display:flex; flex-direction:column; gap:12px;">
-                        <div
-                            style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:16px;">
-                            <div
-                                style="font-size:0.8rem; color:var(--text-dim); margin-bottom:8px; font-weight:600; text-transform:uppercase;">
-                                📅 Aujourd'hui</div>
-                            <div style="display:flex; justify-content:space-between;">
-                                <div>
-                                    <div style="font-size:1.4rem; font-weight:700; color:var(--green);" id="s-day-vis">—
-                                    </div>
-                                    <div style="font-size:0.7rem; color:var(--text-dim);">Visiteurs</div>
-                                </div>
-                                <div>
-                                    <div style="font-size:1.4rem; font-weight:700; color:var(--blue);" id="s-day-views">
-                                        —</div>
-                                    <div style="font-size:0.7rem; color:var(--text-dim);">Vues</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div
-                            style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:16px;">
-                            <div
-                                style="font-size:0.8rem; color:var(--text-dim); margin-bottom:8px; font-weight:600; text-transform:uppercase;">
-                                📅 7 Derniers Jours</div>
-                            <div style="display:flex; justify-content:space-between;">
-                                <div>
-                                    <div style="font-size:1.4rem; font-weight:700; color:var(--green);" id="s-week-vis">
-                                        —</div>
-                                    <div style="font-size:0.7rem; color:var(--text-dim);">Visiteurs</div>
-                                </div>
-                                <div>
-                                    <div style="font-size:1.4rem; font-weight:700; color:var(--blue);"
-                                        id="s-week-views">—</div>
-                                    <div style="font-size:0.7rem; color:var(--text-dim);">Vues</div>
-                                </div>
-                            </div>
-                        </div>
-                        <div
-                            style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:16px;">
-                            <div
-                                style="font-size:0.8rem; color:var(--text-dim); margin-bottom:8px; font-weight:600; text-transform:uppercase;">
-                                📅 30 Derniers Jours</div>
-                            <div style="display:flex; justify-content:space-between;">
-                                <div>
-                                    <div style="font-size:1.4rem; font-weight:700; color:var(--green);"
-                                        id="s-month-vis">—</div>
-                                    <div style="font-size:0.7rem; color:var(--text-dim);">Visiteurs</div>
-                                </div>
-                                <div>
-                                    <div style="font-size:1.4rem; font-weight:700; color:var(--blue);"
-                                        id="s-month-views">—</div>
-                                    <div style="font-size:0.7rem; color:var(--text-dim);">Vues</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Chart -->
-                    <div
-                        style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:16px; display:flex; flex-direction:column; justify-content:center;">
-                        <canvas id="ga4Chart" style="max-height: 280px; width: 100%;"></canvas>
-                    </div>
-                </div>
-            </div>
-
-            <div class="section-title">📦 Statistiques du Contenu</div>
-            <div class="stats-grid" id="statsGrid">
-                <div class="stat-card orange">
-                    <div class="stat-label">Articles</div>
-                    <div class="stat-value" id="s-articles">—</div>
-                </div>
-                <div class="stat-card blue">
-                    <div class="stat-label">Images</div>
-                    <div class="stat-value" id="s-images">—</div>
-                </div>
-                <div class="stat-card purple">
-                    <div class="stat-label">Instagram</div>
-                    <div class="stat-value" id="s-ig">—</div>
-                </div>
-                <div class="stat-card green">
-                    <div class="stat-label">Health Score</div>
-                    <div class="stat-value" id="s-health">—</div>
-                </div>
-                <div class="stat-card cyan">
-                    <div class="stat-label">Keywords restants</div>
-                    <div class="stat-value" id="s-kw">—</div>
-                </div>
-                <div class="stat-card pink">
-                    <div class="stat-label">Semaine</div>
-                    <div class="stat-value" id="s-week">—</div>
-                    <div class="stat-sub" id="s-rate"></div>
-                </div>
-                <div class="stat-card red">
-                    <div class="stat-label">Problemes</div>
-                    <div class="stat-value" id="s-issues">—</div>
-                </div>
-            </div>
-            <div class="section-title" style="margin-top:24px;">📁 Categories</div>
-            <div id="categoriesGrid" class="stats-grid"></div>
-
-            <!-- GEO SECTION -->
-            <div class="section-title" style="margin-top:24px;">🌍 Géolocalisation des Visiteurs <span
-                    style="font-size:.72rem;color:var(--text-dim);font-weight:400">(30 derniers jours)</span></div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px" id="geoGridContainer">
-                <!-- Countries Chart -->
-                <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px">
-                    <h4 style="font-size:.85rem;font-weight:700;margin-bottom:14px">🏳️ Top Pays</h4>
-                    <div id="geoCountries">
-                        <p style="color:var(--text-dim);font-size:.78rem">Chargement...</p>
-                    </div>
-                </div>
-                <!-- Cities Table -->
-                <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px">
-                    <h4 style="font-size:.85rem;font-weight:700;margin-bottom:14px">🏙️ Top Villes</h4>
-                    <div id="geoCities">
-                        <p style="color:var(--text-dim);font-size:.78rem">Chargement...</p>
-                    </div>
-                </div>
+            <p class="jour" id="jour"></p>
+            <h2 class="phrase" id="phrase">Lecture du site…</h2>
+            <div class="grille">
+                <section class="carte c12"><header><h3>À faire, dans cet ordre</h3></header><ul class="faire" id="faire"><li class="attente"></li></ul></section>
+                <section class="carte c7"><header><h3>Visites du site</h3><p id="enDirect"></p></header>
+                    <p id="ga4Erreur" role="alert" class="login-error"></p>
+                    <dl class="chiffres" id="chiffres"></dl><div class="trace" id="trace"><div class="attente"></div></div></section>
+                <section class="carte c5"><header><h3>Ventes TPT</h3><p id="ventesPeriode"></p></header><div id="ventes"></div></section>
+                <section class="carte c7"><header><h3>Articles à corriger</h3><p id="resteArticles"></p></header><ul class="lignes" id="aCorriger"><li class="attente"></li></ul></section>
+                <section class="carte c5"><header><h3>Robots</h3><p>Dernier passage</p></header><ul class="lignes" id="robots"><li class="attente"></li></ul></section>
+                <section class="carte c7"><header><h3>D’où viennent les visiteurs</h3><p>30 jours</p></header><div class="barres" id="pays"></div></section>
+                <section class="carte c5"><header><h3>Fichiers du site</h3><p>En règle : <b id="s-health">—</b></p></header>
+                    <dl class="chiffres"><div><dt>Articles</dt><dd id="s-articles">—</dd></div><div><dt>Images</dt><dd id="s-images">—</dd></div><div><dt>Instagram</dt><dd id="s-ig">—</dd></div><div><dt>Sujets restants</dt><dd id="s-kw">—</dd></div></dl>
+                    <button class="btn" onclick="ouvrir('health')">Voir le détail</button></section>
             </div>
         </div>
-
         <!-- ═══════ ARTICLES ═══════ -->
         <div class="panel" id="panel-articles">
             <div class="panel-header">
-                <h2>📝 Articles (<span id="articleCount">0</span>)</h2>
+                <h2>Articles (<span id="articleCount">0</span>)</h2>
                 <div style="display:flex;gap:6px;flex-wrap:wrap">
                     
                     <button class="btn btn-blue btn-sm" onclick="triggerAction('build-site')"
-                        data-tip="Reconstruit toutes les pages HTML sans générer d'articles">🏗️ Rebuild</button>
+                        title="Reconstruit toutes les pages HTML sans générer d'articles">Reconstruire</button>
                     <button class="btn btn-sm" onclick="loadArticles()"
-                        data-tip="Rafraîchir la liste des articles">🔄</button>
+                        title="Rafraîchir la liste des articles">Actualiser</button>
                 </div>
             </div>
             <div class="tbl-wrap">
@@ -1380,13 +267,13 @@
                     <thead>
                         <tr>
                             <th>Titre</th>
-                            <th>Cat</th>
+                            <th>Catégorie</th>
                             <th>Date</th>
-                            <th>Cover</th>
-                            <th>Imgs</th>
-                            <th>IG</th>
-                            <th>JSON</th>
-                            <th>Status</th>
+                            <th>Couverture</th>
+                            <th>Images</th>
+                            <th>Instagram</th>
+                            <th>Source</th>
+                            <th>État</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -1398,22 +285,20 @@
         <!-- ═══════ BLOG (Deep Analysis) ═══════ -->
         <div class="panel" id="panel-blog">
             <div class="panel-header">
-                <h2>📰 Blog — Analyse Approfondie</h2>
+                <h2>Analyse SEO</h2>
                 <div style="display:flex;gap:6px;flex-wrap:wrap">
                     <button class="btn btn-brand" id="deepScanBtn" onclick="runDeepScan()"
-                        data-tip="Analyse SEO complète : title, meta, H1, images, liens internes">🔍 Lancer le Scan
-                        Complet</button>
+                        title="Analyse SEO complète : title, meta, H1, images, liens internes">Lancer l’analyse</button>
                     <button class="btn btn-purple" id="bulkFixBtn" onclick="bulkFixSeo()" style="display:none"
-                        data-tip="Répare automatiquement tous les problèmes SEO (Title, Meta, H1) !">✨ Bulk Fix All
-                        SEO</button>
+                        title="Répare automatiquement tous les problèmes SEO (Title, Meta, H1) !">Corriger tout le SEO</button>
                     <button class="btn btn-green btn-sm" onclick="triggerAction('fix-images')"
-                        data-tip="Recompose les images manquantes depuis la réserve Artistly">🖼️ Fix Images</button>
+                        title="Recompose les images manquantes depuis la réserve Artistly">Compléter les images</button>
                     <button class="btn btn-blue btn-sm" onclick="triggerAction('build-site')"
-                        data-tip="Reconstruit blog.html, blog-2.html avec les articles">🏗️ Rebuild Blog</button>
-                    <button class="btn btn-sm" style="background:#E1306C;color:#fff"
+                        title="Reconstruit blog.html, blog-2.html avec les articles">Reconstruire le blog</button>
+                    <button class="btn btn-sm"
                         onclick="triggerAction('comprehensive-repair')"
-                        data-tip="Répare mots-clés, listes et images provisoires dans les sources des articles (comprehensive_repair.py)">🔧
-                        Deep Repair</button>
+                        title="Répare mots-clés, listes et images provisoires dans les sources des articles (comprehensive_repair.py)">
+                        Réparer les sources</button>
                 </div>
             </div>
 
@@ -1440,7 +325,7 @@
             <p style="color:var(--text-dim);margin-bottom:16px;font-size:.82rem" id="blogIntro">
                 Le scan approfondi analyse chaque article en detail : images integrees et manquantes, score SEO (title,
                 meta, H1, OG tags, canonical, alt text, mots), et liens internes.
-                Cliquez "Lancer le Scan Complet" pour demarrer l'analyse (une minute environ).
+                Cliquez "Lancer l’analyse" pour demarrer l'analyse (une minute environ).
             </p>
 
             <div id="deepScanResults"></div>
@@ -1449,22 +334,22 @@
         <!-- ═══════ GENERATOR ═══════ -->
         <div class="panel" id="panel-generator">
             <div class="panel-header">
-                <h2>⚡ Generateur de Contenu</h2>
+                <h2>Écrire un article</h2>
             </div>
             <p style="color:var(--text-dim);margin-bottom:16px;font-size:.82rem">Les nouveaux articles ne passent plus par GitHub Actions.</p>
             <div class="action-grid">
                 <div class="action-card">
-                    <div class="icon">✍️</div>
+                    <div class="icon"></div>
                     <h3>Articles écrits par Claude</h3>
                     <p>Depuis le 05/12/2026, les articles sont écrits dans l'application de bureau, un par jour au plus.
                         La génération à distance est arrêtée : ses quatre boutons ne pouvaient plus aboutir.</p>
-                    <button class="btn btn-brand" onclick="document.querySelector('[data-tab=topics]').click()">🔑 Voir les sujets restants</button>
+                    <button class="btn btn-brand" onclick="document.querySelector('[data-tab=topics]').click()">Voir les sujets restants</button>
                 </div>
                 <div class="action-card">
-                    <div class="icon">🏗️</div>
+                    <div class="icon"></div>
                     <h3>Après un nouvel article</h3>
                     <p>Reconstruit les pages du blog, la recherche et le plan du site.</p>
-                    <button class="btn btn-blue" onclick="triggerAction('build-site')">🔧 Build Site</button>
+                    <button class="btn btn-blue" onclick="triggerAction('build-site')">Reconstruire</button>
                 </div>
             </div>
         </div>
@@ -1472,50 +357,47 @@
         <!-- ═══════ BUILD ═══════ -->
         <div class="panel" id="panel-build">
             <div class="panel-header">
-                <h2>🏗️ Build & Deploy</h2>
+                <h2>Construction du site</h2>
             </div>
             <p style="color:var(--text-dim);margin-bottom:16px;font-size:.82rem">Reconstruit le site sans generer de
                 nouveaux articles.</p>
             <div class="action-grid">
                 <div class="action-card">
-                    <div class="icon">🔧</div>
-                    <h3>Build Site</h3>
+                    <div class="icon"></div>
+                    <h3>Reconstruire le site</h3>
                     <p>build_articles → rebuild_blog_pages → post_process → inject_search</p><button
                         class="btn btn-blue" onclick="triggerAction('build-site')"
-                        data-tip="Exécute build_articles + rebuild_blog + post_process + inject_search">🔧 Build
-                        Site</button>
+                        title="Exécute build_articles + rebuild_blog + post_process + inject_search">Reconstruire</button>
                 </div>
                 <div class="action-card">
-                    <div class="icon">🔄</div>
-                    <h3>Full Rebuild</h3>
+                    <div class="icon"></div>
+                    <h3>Reconstruire et vérifier</h3>
                     <p>Build + maintenance scan</p><button class="btn btn-purple"
                         onclick="triggerAction('full-rebuild')"
-                        data-tip="Build complet + scan de maintenance pour détecter les problèmes">🔄 Full
-                        Rebuild</button>
+                        title="Build complet + scan de maintenance pour détecter les problèmes">Reconstruire et vérifier</button>
                 </div>
                 <div class="action-card">
-                    <div class="icon">🖼️</div>
-                    <h3>Fix Images</h3>
+                    <div class="icon"></div>
+                    <h3>Compléter les images</h3>
                     <p>Regenere les images manquantes pour tous les articles</p><button class="btn btn-green"
                         onclick="triggerAction('fix-images')"
-                        data-tip="Scanne tous les articles et régénère les images manquantes">🖼️ Fix Images</button>
+                        title="Scanne tous les articles et régénère les images manquantes">Compléter les images</button>
                 </div>
                 <div class="action-card">
-                    <div class="icon">📊</div>
-                    <h3>Maintenance</h3>
+                    <div class="icon"></div>
+                    <h3>Vérifier les fichiers</h3>
                     <p>Scan de maintenance</p><button class="btn btn-cyan" onclick="triggerAction('maintenance-scan')"
-                        data-tip="Lance un scan pour détecter fichiers orphelins et problèmes">📊 Maintenance</button>
+                        title="Lance un scan pour détecter fichiers orphelins et problèmes">Vérifier</button>
                 </div>
                 <div class="action-card">
-                    <div class="icon">🔍</div>
-                    <h3>Scan TPT Store</h3>
+                    <div class="icon"></div>
+                    <h3>Relire la boutique TPT</h3>
                     <p>Met à jour les produits depuis TeachersPayTeachers</p><button class="btn btn-orange"
                         onclick="scanTptStore()"
-                        data-tip="Lance le scraper TPT pour actualiser products_tpt.js et featured_products.js">🔍 Scan
-                        TPT</button>
+                        title="Lance le scraper TPT pour actualiser products_tpt.js et featured_products.js">Relire la boutique</button>
                 </div>
             </div>
-            <div class="section-title" style="margin-top:20px">📋 Pipeline de Build</div>
+            <div class="section-title" style="margin-top:20px">Pipeline de Build</div>
             <div class="tbl-wrap">
                 <table>
                     <thead>
@@ -1559,12 +441,12 @@
         <!-- ═══════ HEALTH ═══════ -->
         <div class="panel" id="panel-health">
             <div class="panel-header">
-                <h2>🏥 Health Check</h2>
+                <h2>État du site</h2>
                 <div style="display:flex;gap:6px"><button class="btn btn-green btn-sm" onclick="loadHealth()"
-                        data-tip="Relance l'analyse de santé du site">🔄
+                        title="Relance l'analyse de santé du site">
                         Analyser</button><button class="btn btn-blue btn-sm" onclick="triggerAction('build-site')"
-                        data-tip="Reconstruit le site pour corriger les problèmes détectés">🔧
-                        Fix: Rebuild</button></div>
+                        title="Reconstruit le site pour corriger les problèmes détectés">
+                        Reconstruire</button></div>
             </div>
             <div style="text-align:center">
                 <div id="healthScore" class="health-score good">—</div>
@@ -1573,11 +455,11 @@
             </div>
             <div class="stats-grid">
                 <div class="stat-card green">
-                    <div class="stat-label">Articles HTML</div>
+                    <div class="stat-label">Pages</div>
                     <div class="stat-value" id="h-articles">—</div>
                 </div>
                 <div class="stat-card blue">
-                    <div class="stat-label">Posts JSON</div>
+                    <div class="stat-label">Sources</div>
                     <div class="stat-value" id="h-posts">—</div>
                 </div>
                 <div class="stat-card purple">
@@ -1589,40 +471,40 @@
                     <div class="stat-value" id="h-ig">—</div>
                 </div>
                 <div class="stat-card red">
-                    <div class="stat-label">Problemes</div>
+                    <div class="stat-label">À traiter</div>
                     <div class="stat-value" id="h-issues">—</div>
                 </div>
             </div>
-            <div class="section-title">Details des problemes</div>
+            <div class="section-title">Détail</div>
             <ul class="issue-list" id="issueList"></ul>
-            <p id="noIssues" style="display:none;text-align:center;color:var(--green);padding:20px;font-weight:600">✅
-                Aucun probleme detecte !</p>
+            <p id="noIssues" style="display:none;text-align:center;color:var(--green);padding:20px;font-weight:600">
+                Aucun problème détecté !</p>
         </div>
 
         <!-- ═══════ TOPICS ═══════ -->
         <div class="panel" id="panel-topics">
             <div class="panel-header">
-                <h2>🔑 Gestion des Topics</h2>
+                <h2>Sujets d’articles</h2>
             </div>
 
             <!-- Keywords Editor -->
             <div class="kw-editor">
-                <h3 style="font-size:.92rem;font-weight:700;margin-bottom:10px">📝 Editeur de Keywords</h3>
+                <h3 style="font-size:.92rem;font-weight:700;margin-bottom:10px">Mots-clés</h3>
                 <p style="font-size:.76rem;color:var(--text-dim);margin-bottom:10px">Un mot-cle par ligne. Les lignes
                     commencant par # sont des commentaires.</p>
                 <textarea id="kwTextarea"
                     placeholder="# Ajoutez vos keywords ici (un par ligne)&#10;printable math worksheets for kids&#10;fun learning activities at home"></textarea>
                 <div class="kw-actions">
                     <button class="btn btn-brand btn-sm" onclick="saveKeywords()"
-                        data-tip="Sauvegarde les keywords via GitHub API">💾 Sauvegarder</button>
+                        title="Sauvegarde les keywords via GitHub API">Sauvegarder</button>
                     <label class="btn btn-blue btn-sm" style="cursor:pointer"
-                        data-tip="Importer des keywords depuis un fichier .txt">
-                        📤 Importer .txt
+                        title="Importer des keywords depuis un fichier .txt">
+                        Importer .txt
                         <input type="file" accept=".txt" onchange="importKeywordsFile(event)" style="display:none">
                     </label>
                     <button class="btn btn-sm" onclick="loadKeywordsEditor()"
-                        data-tip="Recharger les keywords depuis le serveur">🔄</button>
-                    <span class="kw-count" id="kwCount">0 keywords</span>
+                        title="Recharger les keywords depuis le serveur">Actualiser</button>
+                    <span class="kw-count" id="kwCount">0 mot-clé</span>
                 </div>
             </div>
 
@@ -1632,8 +514,8 @@
         <!-- ═══════ BACKUPS ═══════ -->
         <div class="panel" id="panel-backups">
             <div class="panel-header">
-                <h2>📦 Snapshots & Backups</h2><button class="btn btn-sm" onclick="loadSnapshots()"
-                    data-tip="Rafraichir la liste des snapshots">🔄</button>
+                <h2>Sauvegardes</h2><button class="btn btn-sm" onclick="loadSnapshots()"
+                    title="Rafraichir la liste des snapshots">Actualiser</button>
             </div>
             <p style="color:var(--text-dim);margin-bottom:14px;font-size:.82rem">Créez des sauvegardes complètes de
                 votre site. Chaque snapshot est téléchargeable en ZIP.</p>
@@ -1641,14 +523,12 @@
             <!-- Create Snapshot Form -->
             <div style="display:flex;gap:10px;align-items:flex-end;margin-bottom:20px;flex-wrap:wrap">
                 <div style="flex:1;min-width:200px">
-                    <label style="font-size:.75rem;color:var(--text-dim);display:block;margin-bottom:4px">Nom du
-                        snapshot</label>
+                    <label style="font-size:.75rem;color:var(--text-dim);display:block;margin-bottom:4px">Nom de la sauvegarde</label>
                     <input type="text" id="snapshotName" placeholder="ex: avant-refonte, v2-stable..."
                         style="width:100%;padding:8px 12px;border-radius:8px;border:1px solid var(--bord);background:var(--card);color:var(--text);font-size:.85rem">
                 </div>
                 <button class="btn btn-green" id="createSnapshotBtn" onclick="createSnapshot()"
-                    data-tip="Créer un nouveau snapshot du site actuel" style="white-space:nowrap">📸 Créer
-                    Snapshot</button>
+                    title="Créer un nouveau snapshot du site actuel" style="white-space:nowrap">Créer la sauvegarde</button>
             </div>
 
             <!-- Snapshots List -->
@@ -1658,10 +538,10 @@
         <!-- ═══════ RUNS ═══════ -->
         <div class="panel" id="panel-runs">
             <div class="panel-header">
-                <h2>📋 Dernieres Executions</h2><button class="btn btn-sm" onclick="loadRuns()"
-                    data-tip="Rafraichir la liste des executions">🔄</button>
+                <h2>Robots</h2><button class="btn btn-sm" onclick="loadRuns()"
+                    title="Rafraichir la liste des executions">Actualiser</button>
             </div>
-            <p style="color:var(--text-dim);margin-bottom:14px;font-size:.82rem">20 dernieres executions GitHub Actions
+            <p style="color:var(--text-dim);margin-bottom:14px;font-size:.82rem">20 derniers passages
             </p>
             <div id="runsList"></div>
         </div>
@@ -1669,11 +549,17 @@
         <!-- ═══════ GUIDE ═══════ -->
         <div class="panel" id="panel-guide">
             <div class="panel-header">
-                <h2>📚 Guide d'Utilisation Complet</h2>
+                <h2>Guide</h2>
             </div>
 
             <div class="guide-section">
-                <h3>🏗️ Architecture du Systeme</h3>
+                <h3>Mise à jour du service</h3>
+                <p>Le service est le petit programme Cloudflare qui écrit sur le site à votre place. Sa version en ligne abîme les
+                    accents et les tirets quand elle réécrit une page : « Corriger le SEO » et « Supprimer » restent donc bloqués ici.
+                    La version 2 est prête et testée ; il reste à la déployer depuis un navigateur connecté à Cloudflare.</p>
+            </div>
+            <div class="guide-section">
+                <h3>Architecture du Systeme</h3>
                 <p>Le site Little Smart Genius fonctionne avec un pipeline automatise :</p>
                 <ul>
                     <li><strong>GitHub Actions</strong> — Execute les scripts Python automatiquement (generation, build,
@@ -1689,7 +575,7 @@
             </div>
 
             <div class="guide-section">
-                <h3>📊 Onglet Overview</h3>
+                <h3>Onglet Overview</h3>
                 <p>Vue d'ensemble rapide du site :</p>
                 <ul>
                     <li><strong>Articles</strong> — Nombre total d'articles publies</li>
@@ -1699,32 +585,32 @@
                     <li><strong>Keywords restants</strong> — Nombre de mots-cles encore disponibles pour la generation
                     </li>
                     <li><strong>Semaine</strong> — Semaine actuelle du calendrier editorial</li>
-                    <li><strong>Problemes</strong> — Nombre total de problemes detectes</li>
+                    <li><strong>À traiter</strong> — Nombre total de problemes detectes</li>
                     <li><strong>Categories</strong> — Repartition des articles par categorie</li>
                 </ul>
             </div>
 
             <div class="guide-section">
-                <h3>📝 Onglet Articles</h3>
+                <h3>Onglet Articles</h3>
                 <p>Liste detaillee de tous les articles avec :</p>
                 <ul>
                     <li><strong>Titre</strong> — Titre complet de l'article</li>
                     <li><strong>Cat</strong> — Categorie (Math, Logic, Visual Perception, etc.)</li>
                     <li><strong>Date</strong> — Date de publication</li>
-                    <li><strong>Cover</strong> — Image de couverture (1 = presente, ⏳ = provisoire, 0 = manquante)</li>
+                    <li><strong>Cover</strong> — Image de couverture (1 = presente, Provisoire = image à créer, 0 = manquante)</li>
                     <li><strong>Imgs</strong> — Nombre d'images de contenu</li>
-                    <li><strong>IG</strong> — Post Instagram genere (✅/❌)</li>
-                    <li><strong>JSON</strong> — Fichier post JSON present (✅/❌)</li>
+                    <li><strong>IG</strong> — Post Instagram genere (/)</li>
+                    <li><strong>JSON</strong> — Fichier post JSON present (/)</li>
                     <li><strong>Status</strong> — Etat global (ok/warning/error)</li>
-                    <li><strong>👁️ Voir</strong> — Ouvre l'article dans un nouvel onglet</li>
-                    <li><strong>🔍 Deep Scan</strong> — Lance l'analyse SEO approfondie de cet article</li>
-                    <li><strong>🗑️ Supprimer</strong> — Supprime l'article + toutes ses ressources (images, JSON, IG)
+                    <li><strong>Voir</strong> — Ouvre l'article dans un nouvel onglet</li>
+                    <li><strong>Deep Scan</strong> — Lance l'analyse SEO approfondie de cet article</li>
+                    <li><strong>Supprimer</strong> — Supprime l'article + toutes ses ressources (images, JSON, IG)
                     </li>
                 </ul>
             </div>
 
             <div class="guide-section">
-                <h3>📰 Onglet Blog — Deep Scan</h3>
+                <h3>Onglet Blog — Deep Scan</h3>
                 <p>Analyse SEO approfondie de chaque article :</p>
                 <ul>
                     <li><strong>Score SEO</strong> — Note sur 100% basee sur title, meta description, H1, H2, OG tags,
@@ -1736,20 +622,20 @@
                 </ul>
                 <p><strong>Boutons :</strong></p>
                 <ul>
-                    <li><strong>🔍 Lancer le Scan</strong> — Analyse tous les articles (une minute environ)</li>
-                    <li><strong>🖼️ Fix Images</strong> — Recompose les images manquantes depuis la reserve Artistly</li>
-                    <li><strong>🏗️ Rebuild Blog</strong> — Reconstruit les pages blog avec les derniers articles</li>
+                    <li><strong>Lancer le Scan</strong> — Analyse tous les articles (une minute environ)</li>
+                    <li><strong>Fix Images</strong> — Recompose les images manquantes depuis la reserve Artistly</li>
+                    <li><strong>Rebuild Blog</strong> — Reconstruit les pages blog avec les derniers articles</li>
                 </ul>
             </div>
 
             <div class="guide-section">
-                <h3>⚡ Onglet Generator</h3>
+                <h3>Onglet Generator</h3>
                 <p>La génération d'articles à distance est arrêtée depuis le 05/12/2026. Les articles sont écrits par Claude dans
                     l'application de bureau (un par jour au plus), puis publiés. Les sujets se gèrent dans l'onglet <strong>Topics</strong>.</p>
             </div>
 
             <div class="guide-section">
-                <h3>🏗️ Onglet Build & Deploy</h3>
+                <h3>Onglet Build & Deploy</h3>
                 <table>
                     <tr>
                         <th>Action</th>
@@ -1780,7 +666,7 @@
             </div>
 
             <div class="guide-section">
-                <h3>🏥 Onglet Health Check</h3>
+                <h3>Onglet Health Check</h3>
                 <p>Verification automatique de l'integrite des fichiers :</p>
                 <ul>
                     <li>Verifie que chaque article HTML a son JSON, ses images, et son post Instagram</li>
@@ -1791,7 +677,7 @@
             </div>
 
             <div class="guide-section">
-                <h3>🔑 Onglet Topics</h3>
+                <h3>Onglet Topics</h3>
                 <p>Gestion des sujets pour la generation d'articles :</p>
                 <ul>
                     <li><strong>Keywords</strong> — Liste des mots-cles SEO. Les mots barres ont deja ete utilises.
@@ -1809,17 +695,17 @@
             </div>
 
             <div class="guide-section">
-                <h3>📋 Onglet Runs</h3>
-                <p>Historique des 20 dernieres executions GitHub Actions :</p>
+                <h3>Onglet Runs</h3>
+                <p>Historique des 20 derniers passages :</p>
                 <ul>
-                    <li><strong>🟢</strong> = succes, <strong>🔴</strong> = echec, <strong>🟡</strong> = en cours</li>
+                    <li><strong></strong> = succes, <strong></strong> = echec, <strong></strong> = en cours</li>
                     <li>Cliquez ↗ pour voir les logs detailles sur GitHub</li>
                     <li>Le nom indique le robot : produits TPT, annonce aux moteurs, mise en ligne, construction</li>
                 </ul>
             </div>
 
             <div class="guide-section">
-                <h3>📅 Workflow Quotidien Recommande</h3>
+                <h3>Workflow Quotidien Recommande</h3>
                 <ol style="padding-left:18px">
                     <li>Ouvrez le dashboard et regardez l'<strong>Overview</strong> : visites, couvertures à remplacer, robots</li>
                     <li>Onglet <strong>Runs</strong> : tous les robots doivent être verts</li>
@@ -1830,7 +716,7 @@
             </div>
 
             <div class="guide-section">
-                <h3>🔧 Troubleshooting</h3>
+                <h3>Troubleshooting</h3>
                 <table>
                     <tr>
                         <th>Probleme</th>
@@ -1865,33 +751,33 @@
             </div>
         </div>
 
-    </div>
+    
 
     <!-- ═══════ MEDIA PANEL ═══════ -->
     <div class="panel" id="panel-media">
         <div class="panel-header">
-            <h2>📸 Media — Instagram & Thumbnails</h2>
+            <h2>Images Instagram et vignettes</h2>
         </div>
 
         <div class="stats-grid" style="margin-bottom:24px">
             <div class="stat-card pink">
-                <div class="stat-label">Instagram Posts</div>
+                <div class="stat-label">Images Instagram</div>
                 <div class="stat-value" id="igCount">—</div>
                 <div class="stat-sub">Images générées</div>
             </div>
             <div class="stat-card cyan">
-                <div class="stat-label">Thumbnails</div>
+                <div class="stat-label">Vignettes</div>
                 <div class="stat-value" id="thumbCount">—</div>
-                <div class="stat-sub">Cover thumbnails</div>
+                <div class="stat-sub">Vignettes de couverture</div>
             </div>
         </div>
 
         <div class="action-grid">
             <div class="action-card">
-                <div class="icon">🖼️</div>
-                <h3>Fix Images Manquantes</h3>
+                <div class="icon"></div>
+                <h3>Images manquantes</h3>
                 <p>Scanne et régénère uniquement les images manquantes.</p>
-                <button class="btn btn-cyan" onclick="triggerAction('fix-images')" id="btnThumb">🚀 Lancer</button>
+                <button class="btn btn-cyan" onclick="triggerAction('fix-images')" id="btnThumb">Lancer</button>
             </div>
         </div>
 
@@ -1903,35 +789,36 @@
     <!-- ═══════ GALLERY PANEL ═══════ -->
     <div class="panel" id="panel-gallery">
         <div class="panel-header">
-            <h2>🖼️ Gallery — Images par Article</h2>
-            <button class="btn btn-brand btn-sm" onclick="loadGallery()">🔄 Rafraîchir</button>
+            <h2>Images par article</h2>
+            <button class="btn btn-brand btn-sm" onclick="loadGallery()">Actualiser</button>
         </div>
         <p style="font-size:.82rem;color:var(--text-dim);margin-bottom:16px">
-            Cliquez sur un article pour voir ses images (cover + contenu). Utilisez le bouton <strong>Regénérer</strong>
+            Cliquez sur un article pour voir ses images (cover + contenu). Utilisez le bouton <strong>Remplacer</strong>
             pour recréer une image via l'IA.
         </p>
         <div id="galleryList" style="display:flex;flex-direction:column;gap:12px"></div>
     </div>
 
+        </main></div></div>
+
     <!-- ═══════ MODALS ═══════ -->
     <div class="modal-overlay" id="deleteModal">
         <div class="modal">
-            <h3>🗑️ Confirmer la suppression</h3>
+            <h3>Confirmer la suppression</h3>
             <p>Supprimer <strong id="deleteSlugName"></strong> et tous les fichiers lies ?</p>
             <div class="btn-group"><button class="btn" onclick="closeModal()">Annuler</button><button
-                    class="btn btn-red" id="confirmDeleteBtn" onclick="confirmDelete()">🗑️ Supprimer</button></div>
+                    class="btn btn-red" id="confirmDeleteBtn" onclick="confirmDelete()">Supprimer</button></div>
         </div>
     </div>
     <div class="toast" id="toast"></div>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
     <script src="admin-data.js"></script>
     <script>
         const API = "https://admin-api.littlesmartgenius.com"; let TOKEN = "", pendingSlug = "";
 
         // ═══════ THEME ═══════
         function toggleTheme() { const h = document.documentElement, n = h.getAttribute("data-theme") === "dark" ? "light" : "dark"; h.setAttribute("data-theme", n); localStorage.setItem("lsg_theme", n) }
-        (function () { const s = localStorage.getItem("lsg_theme"); if (s) document.documentElement.setAttribute("data-theme", s) })();
+        (function () { const s = localStorage.getItem("lsg_theme"); document.documentElement.setAttribute("data-theme", s || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) })();
 
         // ═══════ AUTH (with brute-force lockout) ═══════
         const LOCKOUT_DURATIONS = [60, 60, 60, 300, 300, 300, 900, 900, 900, 3600]; // seconds per failed attempt bracket
@@ -1963,7 +850,7 @@
         function updateAttemptsDisplay() {
             const s = getLockoutState();
             const el = document.getElementById('attemptsCounter');
-            if (s.fails > 0) { el.textContent = `${s.fails} failed attempt${s.fails > 1 ? 's' : ''} — lockout after ${3 - (s.fails % 3 || 3)} more` }
+            if (s.fails > 0) { el.textContent = `${s.fails} essai${s.fails > 1 ? 's' : ''} refusé${s.fails > 1 ? 's' : ''}. Pause après 3 essais.` }
             else { el.textContent = '' }
         }
 
@@ -2027,193 +914,145 @@
         }
 
         // ═══════ TABS ═══════
-        document.getElementById("tabsBar").addEventListener("click", e => { const tab = e.target.closest(".tab"); if (!tab) return; const name = tab.dataset.tab; document.querySelectorAll(".tab").forEach(t => t.classList.remove("active")); document.querySelectorAll(".panel").forEach(p => p.classList.remove("active")); tab.classList.add("active"); document.getElementById(`panel-${name}`).classList.add("active"); const loads = { articles: loadArticles, health: loadHealth, topics: () => { loadTopics(); loadKeywordsEditor() }, backups: loadSnapshots, runs: loadRuns, media: loadMediaStats, gallery: loadGallery }; if (loads[name] && !document.getElementById(`panel-${name}`).dataset.loaded) { loads[name](); document.getElementById(`panel-${name}`).dataset.loaded = "1" } });
+        document.getElementById("tabsBar").addEventListener("click", e => { const tab = e.target.closest(".tab"); if (!tab) return; const name = tab.dataset.tab; document.querySelectorAll(".tab").forEach(t => t.classList.remove("active")); document.querySelectorAll(".panel").forEach(p => p.classList.remove("active")); document.querySelectorAll(".tab[aria-current]").forEach(t => t.removeAttribute("aria-current")); tab.setAttribute("aria-current", "page"); tab.classList.add("active"); tab.scrollIntoView({ block: "nearest", inline: "center" }); document.getElementById(`panel-${name}`).classList.add("active"); const loads = { articles: loadArticles, health: loadHealth, topics: () => { loadTopics(); loadKeywordsEditor() }, backups: loadSnapshots, runs: loadRuns, media: loadMediaStats, gallery: loadGallery }; if (loads[name] && !document.getElementById(`panel-${name}`).dataset.loaded) { loads[name](); document.getElementById(`panel-${name}`).dataset.loaded = "1" } });
 
-        // ═══════ REFRESH ALL ═══════
-        async function refreshAll() {
-            const [stats, sante] = await Promise.allSettled([api("stats"), LSGData.sante()]);
-            if (stats.status === "fulfilled") renderStats(stats.value); else toast("Statistiques indisponibles : " + stats.reason.message, "error");
-            if (sante.status === "fulfilled") renderHealthOverview(sante.value); else toast("Fichiers du site illisibles : " + sante.reason.message, "error");
-        }
-        // Le service version 2 annonce apiVersion >= 2. Avant elle, "corriger le SEO" et "supprimer" reecrivent
-        // les fichiers avec un texte abime (accents, tirets, emojis) : ces actions restent bloquees.
+        // ═══════ ACCUEIL ═══════
+        const nb = n => Number(n || 0).toLocaleString("fr-FR"), $ = id => document.getElementById(id);
+        const ico = n => `<svg class="ico" aria-hidden="true"><use href="#i-${n}" /></svg>`;
+        const ouvrir = t => { document.querySelector(`[data-tab=${t}]`).click(); scrollTo(0, 0) };
+        const dollars = n => n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " $";
+        const ROBOTS = { "Scan TPT Store": "Produits et prix TPT", "IndexNow Auto Submit": "Annonce aux moteurs", "Deploy to GitHub Pages": "Mise en ligne du site", "Daily Auto-Blog V6": "Construction du site" };
+        const CODES = { "United States": "US", "United Kingdom": "GB", Canada: "CA", Australia: "AU", France: "FR", Germany: "DE", India: "IN", Spain: "ES", Italy: "IT", Morocco: "MA", Brazil: "BR", Mexico: "MX", Netherlands: "NL", Ireland: "IE", Philippines: "PH", "South Africa": "ZA", "New Zealand": "NZ", Japan: "JP", China: "CN", Singapore: "SG", Belgium: "BE", Switzerland: "CH", Algeria: "DZ", Tunisia: "TN", Poland: "PL", Sweden: "SE" };
+        const REGIONS = new Intl.DisplayNames("fr", { type: "region" }), pays = p => CODES[p] ? REGIONS.of(CODES[p]) : p;
+        // Le service version 2 annonce apiVersion >= 2. Avant elle, "corriger le SEO" et "supprimer" abiment le texte.
         let SERVICE = 1;
         function ecritureSure(action) {
             if (SERVICE >= 2) return true;
-            toast(`⛔ ${action} : action bloquée. La version en ligne du service abîme le texte des pages ; elle attend sa mise à jour (Cloudflare).`, "error");
+            toast(`${action} : action bloquée. La version en ligne du service abîme le texte des pages ; elle attend sa mise à jour (Cloudflare).`, "error");
             return false;
         }
+        function ilYa(d) {
+            const h = (Date.now() - new Date(d)) / 36e5;
+            return h < 1 ? "il y a moins d’une heure" : h < 24 ? `il y a ${Math.round(h)} h` : `il y a ${Math.round(h / 24)} j`;
+        }
+        async function refreshAll(forcer) {
+            $("jour").textContent = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(/^./, c => c.toUpperCase());
+            afficherVentes();
+            const [st, sa, ru, su] = await Promise.allSettled([api("stats"), LSGData.sante(forcer === true), api("runs"), LSGData.sujets()]);
+            const v = r => r.status === "fulfilled" ? r.value : null;
+            if (v(st)) { SERVICE = st.value.apiVersion || 1; await afficherVisites(st.value); } else erreurGa(st.reason.message);
+            if (v(sa)) afficherFichiers(sa.value); else toast("Fichiers du site illisibles : " + sa.reason.message, "error");
+            afficherRobots(v(ru));
+            if (v(su)) $("s-kw").textContent = nb(su.value.remaining.keywordCount);
+            afficherPriorites(v(sa), v(ru), v(su));
+        }
+        function erreurGa(m) { const e = $("ga4Erreur"); e.style.display = m ? "block" : "none"; e.textContent = m ? "Les visites ne sont pas lisibles : " + m : ""; if (m) { $("trace").innerHTML = ""; $("chiffres").innerHTML = ""; } }
 
-        // ═══════ STATS & CUSTOM CHART ═══════
-        let ga4Chart = null;
-        function updateGa4Chart(data) {
-            const ctx = document.getElementById('ga4Chart');
-            if (!ctx) return;
-            const visitorsData = [data.day?.visitors || 0, data.week?.visitors || 0, data.month?.visitors || 0];
-            const viewsData = [data.day?.views || 0, data.week?.views || 0, data.month?.views || 0];
-            if (typeof Chart === "undefined") { ctx.replaceWith(Object.assign(document.createElement("p"), { textContent: "Graphique indisponible (bibliothèque non chargée). Les chiffres restent justes." })); return }
-
-            Chart.defaults.color = '#94a3b8';
-            Chart.defaults.font.family = "'Inter', sans-serif";
-
-            if (ga4Chart) {
-                ga4Chart.data.datasets[0].data = visitorsData;
-                ga4Chart.data.datasets[1].data = viewsData;
-                ga4Chart.update();
-                return;
-            }
-            ga4Chart = new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: ["Aujourd'hui", '7 Jours', '30 Jours'],
-                    datasets: [
-                        { label: 'Visiteurs', data: visitorsData, backgroundColor: 'rgba(16, 185, 129, 0.8)', borderRadius: 4 },
-                        { label: 'Vues', data: viewsData, backgroundColor: 'rgba(59, 130, 246, 0.8)', borderRadius: 4 }
-                    ]
-                },
-                options: {
-                    responsive: true, maintainAspectRatio: false,
-                    scales: {
-                        y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' } },
-                        x: { grid: { display: false } }
-                    },
-                    plugins: {
-                        legend: { position: 'top', labels: { usePointStyle: true, padding: 20 } }
-                    }
-                }
-            });
+        function derniers(runs) { const vus = {}; (runs?.runs || []).forEach(r => { if (!vus[r.name]) vus[r.name] = r; }); return Object.values(vus); }
+        function afficherPriorites(sante, runs, sujets) {
+            const l = [], prov = sante ? sante.articles.filter(a => a.coverPending).length : 0;
+            const panne = derniers(runs).filter(r => r.conclusion === "failure");
+            panne.forEach(r => l.push(["rouge", "robots", `Robot en échec : ${ROBOTS[r.name] || r.name}`, `Dernier passage ${ilYa(r.created_at)}.`, "Voir le robot", "runs"]));
+            if (SERVICE < 2) l.push(["ambre", "alerte", "Mettre à jour le service du tableau de bord", "Corriger le SEO, supprimer un article et la courbe des visites l’attendent.", "Lire pourquoi", "guide"]);
+            if (prov) l.push(["", "images", `Remplacer ${nb(prov)} couvertures provisoires`, "Les articles sans vraie image donnent une mauvaise première impression.", "Voir les articles", "health"]);
+            const autres = sante ? sante.issues.filter(i => i.type === "error" && i.cat !== "image").length : 0;
+            if (autres) l.push(["rouge", "sante", `${nb(autres)} pages manquantes ou cassées`, "Elles sont dans l’index mais ne s’ouvrent pas.", "Voir le détail", "health"]);
+            const reste = sujets?.remaining.keywordCount;
+            if (reste !== undefined && reste < 100) l.push(["", "sujets", `Il reste ${nb(reste)} sujets d’articles`, `Soit environ ${Math.max(1, Math.round(reste / 7))} semaines à un article par jour.`, "Ajouter des sujets", "topics"]);
+            $("faire").innerHTML = l.length ? l.slice(0, 4).map(([c, i, t, d, b, o]) => `<li><span class="pastille ${c}">${ico(i)}</span><div><strong>${esc(t)}</strong><p>${esc(d)}</p></div><button class="btn" onclick="ouvrir('${o}')">${b}</button></li>`).join("")
+                : `<li><span class="pastille vert">${ico("ok")}</span><div><strong>Rien d’urgent</strong><p>Le site, les robots et les images sont en règle.</p></div></li>`;
+            $("phrase").innerHTML = !sante ? "Le site n’a pas pu être lu." : panne.length ? "<b>Un robot est en échec.</b> Le reste du site tourne." : prov ? `<b>${nb(prov)} couvertures</b> à remplacer, le reste du site tourne.` : "Tout tourne. Rien d’urgent aujourd’hui.";
+        }
+        function afficherFichiers(d) {
+            $("s-articles").textContent = nb(d.totalArticles); $("s-images").textContent = nb(d.totalImages); $("s-ig").textContent = nb(d.totalInstagram); $("s-health").textContent = d.score + " %";
+            const l = d.articles.filter(a => a.health !== "ok").sort((a, b) => (b.iso_date || "").localeCompare(a.iso_date || ""));
+            $("resteArticles").textContent = l.length ? `${nb(l.length)} au total` : "";
+            $("aCorriger").innerHTML = l.slice(0, 6).map(a => `<li><span><a class="titre" href="${esc(a.viewUrl)}" target="_blank" rel="noopener">${esc(a.title)}</a><small>${esc(a.category || "Sans catégorie")}</small></span><span class="badge ${a.health === "error" ? "badge-error" : "badge-warn"}">${a.coverPending ? "Couverture provisoire" : !a.hasHtml ? "Page absente" : a.coverCount ? "Image de partage" : "Couverture absente"}</span></li>`).join("") || "<li><span>Tous les articles sont en règle.</span></li>";
+        }
+        function afficherRobots(d) {
+            const etat = r => r.conclusion === "success" ? ["vert", "ok", "Réussi"] : r.conclusion === "failure" ? ["rouge", "alerte", "En échec"] : ["ambre", "encours", "En cours"];
+            $("robots").innerHTML = derniers(d).map(r => { const [c, i, t] = etat(r); return `<li><i class="pastille ${c}">${ico(i)}</i><span>${esc(ROBOTS[r.name] || r.name)}<small>${t}, ${ilYa(r.created_at)}</small></span></li>`; }).join("") || "<li><span>Aucun passage lisible pour le moment.</span></li>";
         }
 
-        function renderStats(d) {
-            SERVICE = d.apiVersion || 1;
-            const ga = document.getElementById("ga4Erreur"), errGa = d.analytics?.error || (d.analytics ? "" : "aucune donnée reçue");
-            ga.style.display = errGa ? "block" : "none"; ga.textContent = errGa ? "⚠️ Google Analytics ne répond pas : " + errGa : "";
-            if (d.analytics && !d.analytics.error) {
-                document.getElementById("s-day-vis").textContent = (d.analytics.day?.visitors || 0).toLocaleString();
-                document.getElementById("s-day-views").textContent = (d.analytics.day?.views || 0).toLocaleString();
-                document.getElementById("s-week-vis").textContent = (d.analytics.week?.visitors || 0).toLocaleString();
-                document.getElementById("s-week-views").textContent = (d.analytics.week?.views || 0).toLocaleString();
-                document.getElementById("s-month-vis").textContent = (d.analytics.month?.visitors || 0).toLocaleString();
-                document.getElementById("s-month-views").textContent = (d.analytics.month?.views || 0).toLocaleString();
-
-                const m = Math.floor((d.analytics.avgTime || 0) / 60);
-                const s = Math.floor((d.analytics.avgTime || 0) % 60);
-                document.getElementById("s-avg-time").textContent = `${m}m ${s}s`;
-
-                updateGa4Chart(d.analytics);
-            } else if (d.analytics && d.analytics.error) {
-                console.error("GA4 Error:", d.analytics.error);
-            }
-
-            if (d.realtime && !d.realtime.error) {
-                document.getElementById("s-realtime").textContent = (d.realtime.activeUsers || 0).toLocaleString();
-                // Render live visitor locations
-                const geoContainer = document.getElementById('liveVisitorsGeo');
-                const geoList = document.getElementById('liveVisitorsList');
-                if (d.realtime.liveVisitors && d.realtime.liveVisitors.length > 0) {
-                    geoContainer.style.display = 'block';
-                    const pillColors = ['#EF4444', '#F48C06', '#3B82F6', '#8B5CF6', '#10B981', '#EC4899', '#06B6D4', '#6366F1'];
-                    geoList.innerHTML = d.realtime.liveVisitors.map((v, i) => {
-                        const flag = getFlag(v.country);
-                        const label = v.city ? `${v.city}, ${v.country}` : v.country;
-                        const color = pillColors[i % pillColors.length];
-                        return `<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 8px;background:${color}22;border:1px solid ${color}44;border-radius:12px;font-size:.7rem;font-weight:600">${flag} ${esc(label)} <span style="color:${color};font-weight:800">${v.users}</span></span>`;
-                    }).join('');
-                } else {
-                    geoContainer.style.display = 'none';
-                }
-            } else if (d.realtime && d.realtime.error) {
-                document.getElementById("s-realtime").textContent = "Err";
-                console.error("GA4 Realtime Error:", d.realtime.error);
-            }
-
-            document.getElementById("s-articles").textContent = d.articles; // images et Instagram : renderHealthOverview (liste complete)
-            document.getElementById("s-kw").textContent = d.topics?.keyword?.total ? `${d.topics.keyword.total - d.topics.keyword.used}/${d.topics.keyword.total}` : "—";
-            if (d.schedule) { document.getElementById("s-week").textContent = d.schedule.week; document.getElementById("s-rate").textContent = "depuis le lancement" }
-            const grid = document.getElementById("categoriesGrid"); let cartes = "";
-            const colors = ["orange", "blue", "purple", "green", "cyan", "pink", "red"]; let i = 0;
-            for (const [cat, n] of Object.entries(d.categories || {}).sort((a, b) => b[1] - a[1])) { cartes += `<div class="stat-card ${colors[i % colors.length]}"><div class="stat-label">${esc(cat)}</div><div class="stat-value">${n}</div></div>`; i++ }
-            grid.innerHTML = cartes;
-
-            // === GEO DATA ===
-            if (d.geo) { renderGeoData(d.geo); }
+        async function afficherVisites(d) {
+            const a = d.analytics; erreurGa(!a ? "aucune donnée reçue" : a.error || ""); if (!a || a.error) return;
+            const t = SERVICE >= 2 ? await api("traffic").catch(() => null) : null;
+            $("enDirect").textContent = d.realtime?.activeUsers ? `${nb(d.realtime.activeUsers)} en direct` : "";
+            $("chiffres").innerHTML = [["Aujourd’hui", a.day?.visitors], ["7 jours", a.week?.visitors], ["30 jours", a.month?.visitors], t ? ["Clics vers TPT", t.tptClicks] : ["Pages vues, 30 jours", a.month?.views]].map(([k, v]) => `<div><dt>${k}</dt><dd>${nb(v)}</dd></div>`).join("");
+            if (t?.days?.length > 1) tracer(t.days); else $("trace").innerHTML = '<p class="note">La courbe jour par jour arrivera avec la mise à jour du service.</p>';
+            const c = (d.geo?.countries || []).slice(0, 5), max = c[0]?.users || 1;
+            $("pays").innerHTML = c.map(x => `<div><span>${esc(pays(x.country))}</span><b>${nb(x.users)}</b><i style="--p:${Math.max(2, 100 * x.users / max)}%"></i></div>`).join("") || '<p class="note">Aucune donnée pour le moment.</p>';
+        }
+        // Une seule serie (visiteurs), une seule teinte ; lecture au survol, au doigt et au clavier.
+        function tracer(jours) {
+            const L = 640, H = 200, B = 176, val = jours.map(j => j.visitors), max = Math.max(...val, 1);
+            const pas = [5, 10, 20, 25, 50, 100, 200, 500, 1000, 5000].find(p => max / p <= 4) || Math.ceil(max / 4), haut = Math.ceil(max / pas) * pas;
+            const x = i => i * L / (jours.length - 1), y = v => 4 + (B - 4) * (1 - v / haut), date = s => new Date(s + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+            const pts = val.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+            const grad = Array.from({ length: Math.round(haut / pas) + 1 }, (_, i) => i * pas);
+            $("trace").innerHTML = `<div class="plan"><svg viewBox="0 0 ${L} ${B + 4}" preserveAspectRatio="none" role="img" tabindex="0" aria-label="Visiteurs par jour sur ${jours.length} jours, de ${Math.min(...val)} à ${max}. Flèches gauche et droite pour lire chaque jour.">
+                ${grad.map(v => `<line x1="0" x2="${L}" y1="${y(v)}" y2="${y(v)}" stroke="var(--border)" vector-effect="non-scaling-stroke" />`).join("")}
+                <polygon points="0,${y(0)} ${pts} ${L},${y(0)}" fill="var(--brand)" opacity=".1" /><polyline points="${pts}" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+                <line class="curseur" y1="0" y2="${y(0)}" stroke="var(--filet)" vector-effect="non-scaling-stroke" opacity="0" /></svg>${grad.slice(1).map(v => `<span class="echelle" style="top:${100 * y(v) / (B + 4)}%">${nb(v)}</span>`).join("")}</div>
+                <div class="axe"><span>${date(jours[0].date)}</span><span>Visiteurs par jour</span><span>${date(jours.at(-1).date)}</span></div><div class="bulle" role="status"></div>`;
+            const svg = $("trace").querySelector("svg"), bulle = $("trace").lastElementChild, cur = svg.querySelector(".curseur"); let i = jours.length - 1;
+            const montrer = k => {
+                i = Math.max(0, Math.min(jours.length - 1, k)); const j = jours[i];
+                cur.setAttribute("x1", x(i)); cur.setAttribute("x2", x(i)); cur.setAttribute("opacity", 1);
+                bulle.textContent = `${date(j.date)} : ${nb(j.visitors)} visiteurs, ${nb(j.views)} pages vues`; bulle.style.opacity = 1;
+                const w = svg.clientWidth; bulle.style.left = Math.max(0, Math.min(w - bulle.offsetWidth, x(i) / L * w - bulle.offsetWidth / 2)) + "px";
+            };
+            const cacher = () => { cur.setAttribute("opacity", 0); bulle.style.opacity = 0; };
+            svg.addEventListener("pointermove", e => { const r = svg.getBoundingClientRect(); montrer(Math.round((e.clientX - r.left) / r.width * (jours.length - 1))); });
+            svg.addEventListener("pointerleave", cacher); svg.addEventListener("blur", cacher); svg.addEventListener("focus", () => montrer(i));
+            svg.addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); montrer(i + (e.key === "ArrowLeft" ? -1 : 1)); } });
         }
 
-        // Country flag lookup (ISO 3166-1 name → flag emoji)
-        const COUNTRY_FLAGS = {
-            'United States': '🇺🇸', 'France': '🇫🇷', 'United Kingdom': '🇬🇧', 'Canada': '🇨🇦', 'Germany': '🇩🇪',
-            'India': '🇮🇳', 'Australia': '🇦🇺', 'Brazil': '🇧🇷', 'Spain': '🇪🇸', 'Italy': '🇮🇹',
-            'Mexico': '🇲🇽', 'Netherlands': '🇳🇱', 'Japan': '🇯🇵', 'South Korea': '🇰🇷', 'Morocco': '🇲🇦',
-            'Algeria': '🇩🇿', 'Tunisia': '🇹🇳', 'Egypt': '🇪🇬', 'Turkey': '🇹🇷', 'Saudi Arabia': '🇸🇦',
-            'UAE': '🇦🇪', 'Belgium': '🇧🇪', 'Switzerland': '🇨🇭', 'Portugal': '🇵🇹', 'Poland': '🇵🇱',
-            'Russia': '🇷🇺', 'China': '🇨🇳', 'Indonesia': '🇮🇩', 'Philippines': '🇵🇭', 'Nigeria': '🇳🇬',
-            'South Africa': '🇿🇦', 'Argentina': '🇦🇷', 'Colombia': '🇨🇴', 'Pakistan': '🇵🇰', 'Bangladesh': '🇧🇩',
-            'Vietnam': '🇻🇳', 'Thailand': '🇹🇭', 'Malaysia': '🇲🇾', 'Singapore': '🇸🇬', 'Ireland': '🇮🇪',
-            'Sweden': '🇸🇪', 'Norway': '🇳🇴', 'Denmark': '🇩🇰', 'Finland': '🇫🇮', 'Austria': '🇦🇹',
-            'Czechia': '🇨🇿', 'Romania': '🇷🇴', 'Greece': '🇬🇷', 'Israel': '🇮🇱', 'Chile': '🇨🇱',
-            'Peru': '🇵🇪', 'New Zealand': '🇳🇿', 'United Arab Emirates': '🇦🇪', 'Qatar': '🇶🇦', 'Kuwait': '🇰🇼',
-            'Lebanon': '🇱🇧', 'Jordan': '🇯🇴', 'Iraq': '🇮🇶', 'Libya': '🇱🇾', 'Sudan': '🇸🇩',
-            'Kenya': '🇰🇪', 'Ghana': '🇬🇭', 'Senegal': '🇸🇳', 'Cameroon': '🇨🇲', 'Ukraine': '🇺🇦',
-            'Hungary': '🇭🇺', 'Slovakia': '🇸🇰', 'Croatia': '🇭🇷', 'Serbia': '🇷🇸', 'Bulgaria': '🇧🇬'
-        };
-        function getFlag(country) { return COUNTRY_FLAGS[country] || '🌐'; }
-
-        function renderGeoData(geo) {
-            const countryEl = document.getElementById('geoCountries');
-            const cityEl = document.getElementById('geoCities');
-
-            // --- COUNTRIES BAR CHART ---
-            const countries = (geo.countries || []).slice(0, 10);
-            if (!countries.length) {
-                countryEl.innerHTML = '<p style="color:var(--text-dim);font-size:.78rem">Aucune donnée disponible</p>';
-            } else {
-                const maxUsers = countries[0].users || 1;
-                const barColors = ['#F48C06', '#3B82F6', '#8B5CF6', '#10B981', '#06B6D4', '#EC4899', '#EF4444', '#F59E0B', '#6366F1', '#84CC16'];
-                countryEl.innerHTML = countries.map((c, idx) => {
-                    const pct = Math.max(5, (c.users / maxUsers) * 100);
-                    return `
-                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-                            <span style="font-size:1.1rem;width:24px;text-align:center">${getFlag(c.country)}</span>
-                            <div style="flex:1;min-width:0">
-                                <div style="display:flex;justify-content:space-between;font-size:.72rem;margin-bottom:2px">
-                                    <span style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.country)}</span>
-                                    <span style="color:var(--text-dim)">${c.users} vis · ${c.views} vues</span>
-                                </div>
-                                <div style="height:6px;background:var(--border);border-radius:3px;overflow:hidden">
-                                    <div style="height:100%;width:${pct}%;background:${barColors[idx % barColors.length]};border-radius:3px;transition:width 0.6s ease"></div>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
+        // Ventes TPT : TPT n'offre pas d'acces automatique aux vendeurs. Le rapport CSV est lu ici et ne quitte pas ce
+        // navigateur ; seuls les totaux par mois et par produit sont gardes (ni nom ni adresse d'acheteur).
+        const CLE_VENTES = "lsg_ventes_tpt";
+        function lireCsv(t) {
+            const l = [[]]; let c = "", q = false;
+            for (let i = 0; i < t.length; i++) {
+                const k = t[i];
+                if (q) { if (k === '"' && t[i + 1] === '"') { c += '"'; i++; } else if (k === '"') q = false; else c += k; }
+                else if (k === '"') q = true;
+                else if (k === ",") { l.at(-1).push(c); c = ""; }
+                else if (k === "\n") { l.at(-1).push(c.replace(/\r$/, "")); c = ""; l.push([]); }
+                else c += k;
             }
-
-            // --- CITIES TABLE ---
-            const cities = (geo.cities || []).slice(0, 10);
-            if (!cities.length) {
-                cityEl.innerHTML = '<p style="color:var(--text-dim);font-size:.78rem">Aucune donnée disponible</p>';
-            } else {
-                cityEl.innerHTML = `
-                    <table style="width:100%;font-size:.78rem">
-                        <thead><tr>
-                            <th style="text-align:left;padding:4px 6px;color:var(--text-dim);font-weight:600">Ville</th>
-                            <th style="text-align:left;padding:4px 6px;color:var(--text-dim);font-weight:600">Pays</th>
-                            <th style="text-align:right;padding:4px 6px;color:var(--text-dim);font-weight:600">Visiteurs</th>
-                            <th style="text-align:right;padding:4px 6px;color:var(--text-dim);font-weight:600">Vues</th>
-                        </tr></thead>
-                        <tbody>${cities.map(c => `
-                            <tr style="border-bottom:1px solid var(--border)">
-                                <td style="padding:6px;font-weight:600">${esc(c.city)}</td>
-                                <td style="padding:6px">${getFlag(c.country)} ${esc(c.country)}</td>
-                                <td style="padding:6px;text-align:right;color:var(--green);font-weight:700">${c.users}</td>
-                                <td style="padding:6px;text-align:right;color:var(--blue)">${c.views}</td>
-                            </tr>
-                        `).join('')}</tbody>
-                    </table>
-                `;
-            }
+            l.at(-1).push(c); return l.filter(r => r.length > 1);
         }
-        function renderHealthOverview(d) { document.getElementById("s-articles").textContent = d.totalArticles; document.getElementById("s-images").textContent = d.totalImages; document.getElementById("s-ig").textContent = d.totalInstagram; document.getElementById("s-health").textContent = d.score + "%"; document.getElementById("s-issues").textContent = d.issueCount }
+        function totalVentes(texte) {
+            const r = lireCsv(texte.replace(/^\uFEFF/, "")), d = r.findIndex(x => x.some(c => /date/i.test(c)) && x.some(c => /product|item|resource/i.test(c)));
+            if (d < 0) throw new Error("colonnes Date et Product introuvables dans ce fichier");
+            const col = (...re) => { for (const e of re) { const i = r[d].findIndex(c => e.test(c)); if (i >= 0) return i; } return -1; };
+            const cD = col(/date/i), cP = col(/product (name|title)/i, /product|item|resource/i), cG = col(/earning/i, /net/i, /total/i, /price|amount/i);
+            if (cG < 0) throw new Error("colonne des gains introuvable dans ce fichier");
+            const v = { maj: new Date().toISOString(), mois: {}, produits: {}, nombre: 0 };
+            for (const x of r.slice(d + 1)) {
+                const j = new Date(x[cD]), g = parseFloat((x[cG] || "").replace(/[^0-9.-]/g, "")); if (isNaN(j) || isNaN(g)) continue;
+                const m = `${j.getFullYear()}-${String(j.getMonth() + 1).padStart(2, "0")}`;
+                v.mois[m] = (v.mois[m] || 0) + g; v.produits[x[cP]] = (v.produits[x[cP]] || 0) + g; v.nombre++;
+            }
+            if (!v.nombre) throw new Error("aucune vente lisible dans ce fichier");
+            return v;
+        }
+        function importerVentes(e) {
+            const f = e.target.files[0]; if (!f) return;
+            f.text().then(t => { localStorage.setItem(CLE_VENTES, JSON.stringify(totalVentes(t))); afficherVentes(); toast("Ventes importées. Elles restent sur cet ordinateur."); }).catch(x => toast("Import impossible : " + x.message, "error"));
+            e.target.value = "";
+        }
+        function afficherVentes() {
+            let v = null; try { v = JSON.parse(localStorage.getItem(CLE_VENTES)); } catch { /* vide */ }
+            const bouton = t => `<label class="btn fichier">${t}<input type="file" accept=".csv" class="vh" onchange="importerVentes(event)"></label>`;
+            if (!v) { $("ventesPeriode").textContent = ""; $("ventes").innerHTML = `<div class="vide"><p>Déposez le rapport de ventes de TPT pour voir vos gains par mois et vos meilleurs produits. Il reste sur cet ordinateur.</p>${bouton("Importer le rapport CSV")}</div>`; return; }
+            const now = new Date(), mois = Array.from({ length: 6 }, (_, i) => { const d = new Date(now.getFullYear(), now.getMonth() - 5 + i, 1); return [d.toLocaleDateString("fr-FR", { month: "short" }), v.mois[`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`] || 0]; }), max = Math.max(...mois.map(m => m[1]), 1);
+            const top = Object.entries(v.produits).sort((a, b) => b[1] - a[1]).slice(0, 3);
+            $("ventesPeriode").textContent = "Ce mois-ci";
+            $("ventes").innerHTML = `<p class="grand">${dollars(mois[5][1])}</p><div class="mois">${mois.map(([m, g]) => `<div><span>${Math.round(g)} $</span><i style="--h:${Math.max(2, 96 * g / max)}px"></i><span>${m}</span></div>`).join("")}</div>
+                <ul class="lignes meilleurs">${top.map(([p, g]) => `<li><span>${esc(p.split("|")[0].trim())}</span><b>${dollars(g)}</b></li>`).join("")}</ul>${bouton("Mettre à jour")}`;
+        }
 
         // ═══════ ARTICLES ═══════
         async function loadArticles() {
@@ -2224,22 +1063,22 @@
                 document.getElementById("articleCount").textContent = d.total; let lignes = "";
                 d.articles.forEach(a => {
                     const sc = a.health === "ok" ? "badge-ok" : a.health === "warning" ? "badge-warn" : "badge-error";
-                    const st = a.health === "ok" ? "✅" : a.health === "warning" ? "⚠️" : "❌";
+                    const st = a.health === "ok" ? "En règle" : a.health === "warning" ? "À compléter" : "À corriger";
                     const dt = a.iso_date ? new Date(a.iso_date).toLocaleDateString("fr-FR") : esc(a.date || "—");
                     lignes += `<tr>
             <td style="max-width:300px"><strong>${esc(a.title || a.slug)}</strong></td>
             <td><span class="badge badge-cat">${esc(a.category || "—")}</span></td>
             <td style="white-space:nowrap;font-size:.72rem">${dt}</td>
-            <td>${a.coverPending ? "⏳" : a.coverCount || 0}</td><td>${a.contentImgCount || 0}</td>
-            <td>${a.hasInstagram ? "✅" : "❌"}</td><td>${a.hasPost ? "✅" : "❌"}</td>
+            <td>${a.coverPending ? "Provisoire" : a.coverCount || 0}</td><td>${a.contentImgCount || 0}</td>
+            <td>${a.hasInstagram ? "Oui" : "Non"}</td><td>${a.hasPost ? "Oui" : "Non"}</td>
             <td><span class="badge ${sc}">${st}</span></td>
             <td style="white-space:nowrap">
-                <a href="${esc(a.viewUrl)}" target="_blank" class="btn btn-blue btn-sm" data-tip="Voir l'article dans un nouvel onglet">👁️</a>
-                <button class="btn btn-cyan btn-sm" onclick="regenImages('${esc(a.slug)}')" data-tip="Regenerer uniquement les images de cet article">🖼️</button>
-                <button class="btn btn-purple btn-sm" onclick="scanSingle('${esc(a.slug)}')" data-tip="Analyse SEO approfondie">🔍</button>
-                <button class="btn btn-sm" style="background:#F59E0B;color:#fff" onclick="fixSeo('${esc(a.slug)}')" data-tip="Auto-corriger les problemes SEO (titre, meta desc, H1 multiples)">🔧</button>
-                <button class="btn btn-sm" style="background:#E1306C;color:#fff" onclick="pushInstagram('${esc(a.slug)}')" data-tip="Envoyer image + caption vers Instagram via Make webhook">📸</button>
-                <button class="btn btn-red btn-sm" onclick="askDelete('${esc(a.slug)}')" data-tip="Supprimer l'article et ses fichiers">🗑️</button>
+                <a href="${esc(a.viewUrl)}" target="_blank" class="btn btn-blue btn-sm" title="Voir l'article dans un nouvel onglet">Voir</a>
+                <button class="btn btn-cyan btn-sm" onclick="regenImages('${esc(a.slug)}')" title="Regenerer uniquement les images de cet article">Images</button>
+                <button class="btn btn-purple btn-sm" onclick="scanSingle('${esc(a.slug)}')" title="Analyse SEO approfondie">Analyser</button>
+                <button class="btn btn-sm" onclick="fixSeo('${esc(a.slug)}')" title="Auto-corriger les problemes SEO (titre, meta desc, H1 multiples)">SEO</button>
+                <button class="btn btn-sm" onclick="pushInstagram('${esc(a.slug)}')" title="Envoyer image + caption vers Instagram via Make webhook">Instagram</button>
+                <button class="btn btn-red btn-sm" onclick="askDelete('${esc(a.slug)}')" title="Supprimer l'article et ses fichiers">Supprimer</button>
             </td></tr>`;
                 });
                 tbody.innerHTML = lignes;
@@ -2250,56 +1089,56 @@
         async function fixSeo(slug) {
             if (!ecritureSure("Corriger le SEO")) return;
             if (!confirm(`Corriger automatiquement les problemes SEO de "${slug}" ?`)) return;
-            toast(`🔧 Fix SEO en cours: ${slug}...`, "info");
+            toast(`Fix SEO en cours: ${slug}...`, "info");
             try {
                 const r = await api("fix-seo", { slug });
                 if (r.fixed > 0) {
-                    toast(`✅ ${r.fixed} correction(s): ${r.fixes.join(", ")}`, "success");
+                    toast(`${r.fixed} correction(s): ${r.fixes.join(", ")}`, "success");
                     loadArticles();
                 } else {
-                    toast("✅ Aucun probleme SEO a corriger", "success");
+                    toast("Aucun probleme SEO a corriger", "success");
                 }
-            } catch (e) { toast("❌ " + e.message, "error") }
+            } catch (e) { toast("" + e.message, "error") }
         }
 
         // ═══════ INSTAGRAM PUSH ═══════
         async function pushInstagram(slug) {
             if (!confirm(`Envoyer l'article "${slug}" sur Instagram ?`)) return;
-            toast(`📸 Envoi Instagram: ${slug}...`, "info");
+            toast(`Envoi Instagram: ${slug}...`, "info");
             try {
                 const r = await api("push-instagram", { slug });
                 if (r.sent) {
-                    toast(`✅ Instagram envoye! ${r.message}`, "success");
+                    toast(`Instagram envoye! ${r.message}`, "success");
                 } else {
-                    toast(`⚠️ ${r.message}`, "warning");
+                    toast(`${r.message}`, "warning");
                 }
-            } catch (e) { toast("❌ " + e.message, "error") }
+            } catch (e) { toast("" + e.message, "error") }
         }
 
         // ═══════ DELETE ═══════
         function askDelete(slug) { if (!ecritureSure("Supprimer l'article")) return; pendingSlug = slug; document.getElementById("deleteSlugName").textContent = slug; document.getElementById("deleteModal").classList.add("show") }
         function closeModal() { document.getElementById("deleteModal").classList.remove("show"); pendingSlug = "" }
-        async function confirmDelete() { if (!pendingSlug) return; const btn = document.getElementById("confirmDeleteBtn"); btn.innerHTML = '<div class="spinner"></div>'; btn.disabled = true; try { const r = await api("delete", { slug: pendingSlug }, "DELETE"); let msg = `✅ ${r.totalDeleted} fichiers supprimes.`; if (r.buildTriggered) msg += " Rebuild automatique lance !"; toast(msg, "success"); closeModal(); loadArticles(); refreshAll() } catch (e) { toast("❌ " + e.message, "error") } btn.innerHTML = "🗑️ Supprimer"; btn.disabled = false }
+        async function confirmDelete() { if (!pendingSlug) return; const btn = document.getElementById("confirmDeleteBtn"); btn.innerHTML = '<div class="spinner"></div>'; btn.disabled = true; try { const r = await api("delete", { slug: pendingSlug }, "DELETE"); let msg = `${r.totalDeleted} fichiers supprimes.`; if (r.buildTriggered) msg += " Rebuild automatique lance !"; toast(msg, "success"); closeModal(); loadArticles(); refreshAll() } catch (e) { toast("" + e.message, "error") } btn.innerHTML = "Supprimer"; btn.disabled = false }
 
         // ═══════ REGENERATION ═══════
         async function regenImages(slug) {
             if (!confirm(`Regenerer les images de "${slug}" ?`)) return;
             try {
                 await api('generate', { type: 'fix-images', slug: slug });
-                toast(`✅ Regeneration images de "${slug}" lancee ! Suivez dans Runs.`, 'success');
-            } catch (e) { toast('❌ ' + e.message, 'error') }
+                toast(`Regeneration images de "${slug}" lancee ! Suivez dans Runs.`, 'success');
+            } catch (e) { toast('' + e.message, 'error') }
         }
 
         // ═══════ TRIGGER WORKFLOW ═══════
         async function triggerAction(action) {
             const labels = { "build-site": "Rebuild site complet", "full-rebuild": "Full rebuild + maintenance", "fix-images": "Regenerer images manquantes", "maintenance-scan": "Maintenance scan", "comprehensive-repair": "Reparation complete des articles" };
             if (!confirm(`Lancer: "${labels[action] || action}" ?`)) return;
-            try { await api("generate", { type: action }, "POST"); toast(`✅ "${labels[action] || action}" declenche ! Voir onglet Runs.`, "success") } catch (e) { toast("❌ " + e.message, "error") }
+            try { await api("generate", { type: action }, "POST"); toast(`"${labels[action] || action}" declenche ! Voir onglet Runs.`, "success") } catch (e) { toast("" + e.message, "error") }
         }
 
         async function scanTptStore() {
             if (!confirm('Lancer le scan de la boutique TPT ?\nCela met à jour products_tpt.js et featured_products.js.')) return;
-            toast('🔍 Scan TPT lancé...', 'info');
+            toast('Scan TPT lancé...', 'info');
             try {
                 const data = await api('scan-tpt');
                 toast(data.message || 'Scan TPT déclenché !', 'success');
@@ -2328,7 +1167,7 @@
                 const fixable = globalSeoList.filter(a => a.seo && a.seo.issues && a.seo.issues.length > 0);
                 if (fixable.length > 0) {
                     document.getElementById("bulkFixBtn").style.display = "inline-flex";
-                    document.getElementById("bulkFixBtn").innerText = `✨ Bulk Fix All SEO (${fixable.length})`;
+                    document.getElementById("bulkFixBtn").innerText = `Corriger tout le SEO (${fixable.length})`;
                 } else {
                     document.getElementById("bulkFixBtn").style.display = "none";
                 }
@@ -2339,28 +1178,28 @@
                     return bIssues - aIssues;
                 });
                 sorted.forEach(a => {
-                    if (a.error) { h += `<div class="scan-card has-issues"><div class="scan-header"><h4>❌ ${esc(a.slug)}</h4></div><div class="scan-details"><span class="issue-line">${esc(a.error)}</span></div></div>`; return }
+                    if (a.error) { h += `<div class="scan-card has-issues"><div class="scan-header"><h4>${esc(a.slug)}</h4></div><div class="scan-details"><span class="issue-line">${esc(a.error)}</span></div></div>`; return }
                     const hasIssues = a.seo.issues.length > 0 || a.images.missingCount > 0;
                     const cls = hasIssues ? "has-issues" : "perfect";
                     const seoColor = a.seo.score >= 90 ? "var(--green)" : a.seo.score >= 70 ? "var(--brand)" : "var(--red)";
                     h += `<div class="scan-card ${cls}">
             <div class="scan-header">
-                <h4>${hasIssues ? "⚠️" : "✅"} ${esc(a.slug.substring(0, 60))}</h4>
+                <h4>${hasIssues ? "" : ""} ${esc(a.slug.substring(0, 60))}</h4>
                 <div style="display:flex;gap:6px;align-items:center">
                     <span style="font-size:.72rem;font-weight:700;color:${seoColor}">SEO ${a.seo.score}%</span>
                     <div class="seo-meter" style="width:80px"><div class="seo-meter-fill" style="width:${a.seo.score}%;background:${seoColor}"></div></div>
-                    <a href="${esc(a.viewUrl)}" target="_blank" class="btn btn-blue btn-sm">👁️ Voir</a>
+                    <a href="${esc(a.viewUrl)}" target="_blank" class="btn btn-blue btn-sm">Voir</a>
                 </div>
             </div>
             <div class="scan-details">
                 <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:4px">
-                    <span>📝 ${a.seo.wordCount} mots</span>
-                    <span>🖼️ ${a.images.total} images${a.images.missingCount > 0 ? ` (<span class="issue-line">${a.images.missingCount} manquantes</span>)` : ""}</span>
-                    <span>🔗 ${a.links.internal} liens internes</span>
-                    <span>📑 H1:${a.seo.h1Count} H2:${a.seo.h2Count}</span>
-                    <span>${a.seo.hasOgTags ? "✅" : "❌"} OG Tags</span>
-                    <span>${a.seo.hasCanonical ? "✅" : "❌"} Canonical</span>
-                    <span>${a.seo.altMissing === 0 ? "✅" : "❌"} Alt: ${a.seo.altMissing} manquants</span>
+                    <span>${a.seo.wordCount} mots</span>
+                    <span>${a.images.total} images${a.images.missingCount > 0 ? ` (<span class="issue-line">${a.images.missingCount} manquantes</span>)` : ""}</span>
+                    <span>${a.links.internal} liens internes</span>
+                    <span>H1:${a.seo.h1Count} H2:${a.seo.h2Count}</span>
+                    <span>OG Tags : ${a.seo.hasOgTags ? "oui" : "non"}</span>
+                    <span>Canonical : ${a.seo.hasCanonical ? "oui" : "non"}</span>
+                    <span>${a.seo.altMissing} images sans texte alternatif</span>
                 </div>`;
                     if (a.seo.issues.length > 0) {
                         h += `<div style="margin-top:4px">`;
@@ -2369,19 +1208,19 @@
                     }
                     if (a.images.missingCount > 0) {
                         h += `<div style="margin-top:4px">`;
-                        a.images.missing.forEach(m => { h += `<div class="issue-line">🖼️ Manquante: ${esc(m.filename)}</div>` });
+                        a.images.missing.forEach(m => { h += `<div class="issue-line">Manquante: ${esc(m.filename)}</div>` });
                         h += `</div>`;
                     }
                     h += `</div></div>`;
                 });
                 out.innerHTML = h;
             } catch (e) { out.innerHTML = `<p style="color:var(--red);padding:20px">${esc(e.message)}</p>` }
-            btn.innerHTML = "🔍 Lancer le Scan Complet"; btn.disabled = false;
+            btn.innerHTML = "Lancer l’analyse"; btn.disabled = false;
         }
 
         // Single article scan (from articles tab)
         async function scanSingle(slug) {
-            toast("🔍 Scan de " + slug + "...", "success");
+            toast("Scan de " + slug + "...", "success");
             try {
                 const d = await LSGData.analyse([slug]);
                 if (d.articles && d.articles[0]) {
@@ -2391,7 +1230,7 @@
                     document.querySelector('[data-tab="blog"]').classList.add("active");
                     document.getElementById("panel-blog").classList.add("active");
                     const a = d.articles[0];
-                    if (a.error) { toast("❌ " + a.error, "error"); return }
+                    if (a.error) { toast("" + a.error, "error"); return }
                     document.getElementById("blogStatsGrid").style.display = "grid";
                     document.getElementById("b-seo").textContent = a.seo.score + "%";
                     document.getElementById("b-missing").textContent = a.images.missingCount;
@@ -2402,22 +1241,22 @@
                     const hasIssues = a.seo.issues.length > 0 || a.images.missingCount > 0;
                     const seoColor = a.seo.score >= 90 ? "var(--green)" : a.seo.score >= 70 ? "var(--brand)" : "var(--red)";
                     out.innerHTML = `<div class="scan-card ${hasIssues ? 'has-issues' : 'perfect'}">
-            <div class="scan-header"><h4>${hasIssues ? "⚠️" : "✅"} ${esc(a.slug)}</h4>
+            <div class="scan-header"><h4>${hasIssues ? "" : ""} ${esc(a.slug)}</h4>
             <div style="display:flex;gap:6px;align-items:center"><span style="font-weight:700;color:${seoColor}">SEO ${a.seo.score}%</span>
-            <a href="${esc(a.viewUrl)}" target="_blank" class="btn btn-blue btn-sm">👁️ Voir</a></div></div>
+            <a href="${esc(a.viewUrl)}" target="_blank" class="btn btn-blue btn-sm">Voir</a></div></div>
             <div class="scan-details">
             <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:4px">
-                <span>📝 ${a.seo.wordCount} mots</span><span>🖼️ ${a.images.total} images (${a.images.missingCount} manquantes)</span>
-                <span>🔗 ${a.links.internal} liens</span><span>📑 H1:${a.seo.h1Count} H2:${a.seo.h2Count}</span>
-                <span>${a.seo.hasOgTags ? "✅" : "❌"} OG</span><span>${a.seo.hasCanonical ? "✅" : "❌"} Canonical</span>
-                <span>${a.seo.altMissing === 0 ? "✅" : "❌"} Alt: ${a.seo.altMissing} manquants</span>
+                <span>${a.seo.wordCount} mots</span><span>${a.images.total} images (${a.images.missingCount} manquantes)</span>
+                <span>${a.links.internal} liens</span><span>H1:${a.seo.h1Count} H2:${a.seo.h2Count}</span>
+                <span>OG : ${a.seo.hasOgTags ? "oui" : "non"}</span><span>Canonical : ${a.seo.hasCanonical ? "oui" : "non"}</span>
+                <span>${a.seo.altMissing} images sans texte alternatif</span>
             </div>
             ${a.seo.issues.length > 0 ? `<div style="margin-top:4px">${a.seo.issues.map(i => `<span class="issue-line" style="margin-right:10px">• ${esc(i)}</span>`).join("")}</div>` : ""}
-            ${a.images.missingCount > 0 ? `<div style="margin-top:4px">${a.images.missing.map(m => `<div class="issue-line">🖼️ ${esc(m.filename)}</div>`).join("")}</div>` : ""}
-            ${a.images.total > 0 ? `<div style="margin-top:8px"><strong>Toutes les images:</strong><br>${a.images.details.map(i => `<span style="margin-right:8px">${i.exists ? "✅" : "❌"} ${esc(i.filename)}</span>`).join("")}</div>` : ""}
+            ${a.images.missingCount > 0 ? `<div style="margin-top:4px">${a.images.missing.map(m => `<div class="issue-line">${esc(m.filename)}</div>`).join("")}</div>` : ""}
+            ${a.images.total > 0 ? `<div style="margin-top:8px"><strong>Toutes les images:</strong><br>${a.images.details.map(i => `<span style="margin-right:8px">${esc(i.filename)}${i.exists ? "" : " (absente)"}</span>`).join("")}</div>` : ""}
             </div></div>`;
                 }
-            } catch (e) { toast("❌ " + e.message, "error") }
+            } catch (e) { toast("" + e.message, "error") }
         }
 
         // ═══════ HEALTH ═══════
@@ -2431,7 +1270,7 @@
                 document.getElementById("h-issues").textContent = d.issueCount;
                 const list = document.getElementById("issueList"), noI = document.getElementById("noIssues"); list.innerHTML = "";
                 if (!d.issues.length) { noI.style.display = "block" }
-                else { noI.style.display = "none"; let lis = ""; d.issues.slice(0, 400).forEach(i => { const icon = i.type === "error" ? "🔴" : i.type === "warning" ? "🟡" : "🔵"; lis += `<li class="issue-item"><span>${icon}</span><span>${esc(i.msg)}</span><span class="badge badge-info" style="margin-left:auto">${esc(i.cat)}</span></li>` }); if (d.issues.length > 400) lis += `<li class="issue-item">… et ${d.issues.length - 400} autres, moins urgents</li>`; list.innerHTML = lis }
+                else { noI.style.display = "none"; let lis = ""; d.issues.slice(0, 400).forEach(i => {  lis += `<li class="issue-item"><i class="point ${i.type}"></i><span>${esc(i.msg)}</span><span class="badge badge-info" style="margin-left:auto">${esc(i.cat)}</span></li>` }); if (d.issues.length > 400) lis += `<li class="issue-item">… et ${d.issues.length - 400} autres, moins urgents</li>`; list.innerHTML = lis }
             } catch (e) { el.textContent = "ERR"; el.className = "health-score bad"; toast("Erreur: " + e.message, "error") }
         }
 
@@ -2441,19 +1280,19 @@
             try {
                 const d = await LSGData.sujets(); let h = "";
                 // Keywords section
-                h += `<div class="topic-section"><h3>🔍 Keywords (${d.remaining.keywordCount} restants / ${d.allKeywords.length} total)</h3><div class="topic-tags">`;
+                h += `<div class="topic-section"><h3>Mots-clés (${d.remaining.keywordCount} restants / ${d.allKeywords.length} total)</h3><div class="topic-tags">`;
                 const usedKW = new Set(d.used.keyword || []); d.allKeywords.forEach(k => { h += `<span class="topic-tag ${usedKW.has(k) ? 'used' : ''}">${esc(k)}</span>` });
                 h += `</div></div>`;
                 // Products section — full catalog
                 const usedP = new Set(d.used.product || []);
                 const remainP = (d.allProducts || []).filter(p => !usedP.has(p));
-                h += `<div class="topic-section"><h3>🛒 Produits (${remainP.length} restants / ${(d.allProducts || []).length} total)</h3><div class="topic-tags">`;
+                h += `<div class="topic-section"><h3>Produits (${remainP.length} restants / ${(d.allProducts || []).length} total)</h3><div class="topic-tags">`;
                 (d.allProducts || []).forEach(p => { h += `<span class="topic-tag ${usedP.has(p) ? 'used' : ''}" style="font-size:.7rem">${esc(p)}</span>` });
                 h += `</div></div>`;
                 // Freebies section — full catalog
                 const usedF = new Set(d.used.freebie || []);
                 const remainF = (d.allFreebies || []).filter(f => !usedF.has(f));
-                h += `<div class="topic-section"><h3>🎁 Freebies (${remainF.length} restants / ${(d.allFreebies || []).length} total)</h3><div class="topic-tags">`;
+                h += `<div class="topic-section"><h3>Gratuits (${remainF.length} restants / ${(d.allFreebies || []).length} total)</h3><div class="topic-tags">`;
                 (d.allFreebies || []).forEach(f => { h += `<span class="topic-tag ${usedF.has(f) ? 'used' : ''}">${esc(f)}</span>` });
                 h += `</div></div>`;
                 c.innerHTML = h;
@@ -2476,9 +1315,9 @@
                         <td style="text-align:center">${s.articles}</td>
                         <td style="text-align:center">${s.images}</td>
                         <td style="white-space:nowrap">
-                            <a href="https://api.github.com/repos/${esc(s.downloadUrl?.split('/repos/')[1] || '')}" target="_blank" class="btn btn-blue btn-sm" data-tip="Télécharger le ZIP complet de ce snapshot" onclick="event.preventDefault(); downloadSnapshot('${esc(s.tag)}')">⬇️</a>
-                            <button class="btn btn-sm" style="background:#F59E0B;color:#fff" data-tag="${attr(s.tag)}" data-nom="${attr(s.name)}" onclick="restoreSnapshot(this.dataset.tag, this.dataset.nom)" data-tip="Restaurer le site à cet état (crée un backup de sécurité automatiquement)">🔄</button>
-                            <button class="btn btn-red btn-sm" data-tag="${attr(s.tag)}" data-nom="${attr(s.name)}" onclick="deleteSnapshot(this.dataset.tag, this.dataset.nom)" data-tip="Supprimer définitivement ce snapshot">🗑️</button>
+                            <a href="https://api.github.com/repos/${esc(s.downloadUrl?.split('/repos/')[1] || '')}" target="_blank" class="btn btn-blue btn-sm" title="Télécharger le ZIP complet de ce snapshot" onclick="event.preventDefault(); downloadSnapshot('${esc(s.tag)}')">Télécharger</a>
+                            <button class="btn btn-sm" data-tag="${attr(s.tag)}" data-nom="${attr(s.name)}" onclick="restoreSnapshot(this.dataset.tag, this.dataset.nom)" title="Restaurer le site à cet état (crée un backup de sécurité automatiquement)">Restaurer</button>
+                            <button class="btn btn-red btn-sm" data-tag="${attr(s.tag)}" data-nom="${attr(s.name)}" onclick="deleteSnapshot(this.dataset.tag, this.dataset.nom)" title="Supprimer définitivement ce snapshot">Supprimer</button>
                         </td>
                     </tr>`;
                 });
@@ -2494,38 +1333,38 @@
             btn.innerHTML = '<div class="spinner"></div> Création...'; btn.disabled = true;
             try {
                 const r = await api("create-snapshot", name ? { name } : {});
-                toast(`✅ ${r.message}`, "success");
+                toast(`${r.message}`, "success");
                 nameInput.value = "";
                 document.getElementById("panel-backups").dataset.loaded = "";
                 loadSnapshots();
-            } catch (e) { toast("❌ " + e.message, "error") }
-            btn.innerHTML = "📸 Créer Snapshot"; btn.disabled = false;
+            } catch (e) { toast("" + e.message, "error") }
+            btn.innerHTML = "Créer la sauvegarde"; btn.disabled = false;
         }
 
         function downloadSnapshot(tag) {
-            toast("⬇️ Préparation du téléchargement...", "info");
+            toast("Préparation du téléchargement...", "info");
             window.open(`https://github.com/little-smart-genius-com/website/archive/refs/tags/${tag}.zip`, '_blank');
         }
 
         async function restoreSnapshot(tag, name) {
-            if (!confirm(`⚠️ ATTENTION: Restaurer le site à "${name}" ?\n\nCela remplacera TOUT le contenu actuel par celui du snapshot.\nUn backup de sécurité sera automatiquement créé avant la restauration.`)) return;
-            if (!confirm(`🔴 CONFIRMATION FINALE\n\nVous allez restaurer: ${name}\nTag: ${tag}\n\nContinuer ?`)) return;
-            toast(`🔄 Restauration en cours: ${name}...`, "info");
+            if (!confirm(`ATTENTION: Restaurer le site à "${name}" ?\n\nCela remplacera TOUT le contenu actuel par celui du snapshot.\nUn backup de sécurité sera automatiquement créé avant la restauration.`)) return;
+            if (!confirm(`CONFIRMATION FINALE\n\nVous allez restaurer: ${name}\nTag: ${tag}\n\nContinuer ?`)) return;
+            toast(`Restauration en cours: ${name}...`, "info");
             try {
                 const r = await api("restore-snapshot", { tag });
-                toast(`✅ ${r.message}`, "success");
+                toast(`${r.message}`, "success");
                 loadSnapshots();
-            } catch (e) { toast("❌ " + e.message, "error") }
+            } catch (e) { toast("" + e.message, "error") }
         }
 
         async function deleteSnapshot(tag, name) {
             if (!confirm(`Supprimer le snapshot "${name}" ?\nCette action est irréversible.`)) return;
-            toast(`🗑️ Suppression: ${name}...`, "info");
+            toast(`Suppression: ${name}...`, "info");
             try {
                 const r = await api("delete-snapshot", { tag });
-                toast(`✅ ${r.message}`, "success");
+                toast(`${r.message}`, "success");
                 loadSnapshots();
-            } catch (e) { toast("❌ " + e.message, "error") }
+            } catch (e) { toast("" + e.message, "error") }
         }
 
         // ═══════ RUNS ═══════
@@ -2534,16 +1373,16 @@
 
             // Display-friendly names for each workflow action
             const actionLabels = {
-                'build-site': '🏗️ Build du site',
-                'full-rebuild': '🔄 Rebuild complet',
-                'fix-images': '🖼️ Fix / Regen images',
-                'maintenance-scan': '🔍 Maintenance scan',
-                'comprehensive-repair': '🛠️ Réparation complète',
+                'build-site': 'Build du site',
+                'full-rebuild': 'Rebuild complet',
+                'fix-images': 'Fix / Regen images',
+                'maintenance-scan': 'Maintenance scan',
+                'comprehensive-repair': 'Réparation complète',
             };
             const eventLabels = {
-                'workflow_dispatch': '🖱️ Manuel',
-                'schedule': '🕐 Programmé',
-                'push': '📤 Push'
+                'workflow_dispatch': 'Manuel',
+                'schedule': 'Programmé',
+                'push': 'Push'
             };
 
             function getRunLabel(r) {
@@ -2552,24 +1391,24 @@
                 for (const [key, label] of Object.entries(actionLabels)) {
                     if (title.includes(key)) return label;
                 }
-                const robots = { "Scan TPT Store": "🛒 Produits et prix TPT", "IndexNow Auto Submit": "📡 Annonce aux moteurs (IndexNow)", "Deploy to GitHub Pages": "🚀 Mise en ligne du site", "Daily Auto-Blog V6": "🏗️ Construction du site" };
+                const robots = { "Scan TPT Store": "Produits et prix TPT", "IndexNow Auto Submit": "Annonce aux moteurs (IndexNow)", "Deploy to GitHub Pages": "Mise en ligne du site", "Daily Auto-Blog V6": "Construction du site" };
                 if (robots[r.name]) return robots[r.name];
                 // Fallback: check event type
-                if (r.event === 'schedule') return '🕐 Exécution programmée (cron)';
-                if (r.event === 'push') return '📤 Déclenché par push';
+                if (r.event === 'schedule') return 'Exécution programmée (cron)';
+                if (r.event === 'push') return 'Déclenché par push';
                 return r.display_title || r.name || 'Inconnu';
             }
 
             try {
                 const d = await api("runs");
                 if (!d.runs.length) { c.innerHTML = '<p style="color:var(--text-dim);text-align:center;padding:20px">Aucune execution</p>'; return }
-                let h = '<div class="tbl-wrap"><table><thead><tr><th></th><th>#</th><th>Nom</th><th>Événement</th><th>Date</th><th>Status</th><th>Résultat</th><th>Lien</th></tr></thead><tbody>';
+                let h = '<div class="tbl-wrap"><table><thead><tr><th>#</th><th>Nom</th><th>Événement</th><th>Date</th><th>État</th><th>Résultat</th><th>Lien</th></tr></thead><tbody>';
                 d.runs.forEach(r => {
                     const cls = r.conclusion === "success" ? "success" : r.conclusion === "failure" ? "failure" : r.status === "in_progress" ? "in_progress" : "queued";
                     const dt = new Date(r.created_at).toLocaleString("fr-FR");
                     const label = getRunLabel(r);
                     const evtLabel = eventLabels[r.event] || r.event || '—';
-                    h += `<tr><td><span class="run-status ${cls}"></span></td><td>#${r.run_number}</td><td style="font-weight:600;font-size:.78rem;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(r.display_title || r.name || '')}">${esc(label)}</td><td><span class="badge badge-info" style="font-size:.65rem">${evtLabel}</span></td><td style="white-space:nowrap;font-size:.72rem">${dt}</td><td><span class="badge badge-info">${r.status}</span></td><td><span class="badge ${r.conclusion === 'success' ? 'badge-ok' : r.conclusion === 'failure' ? 'badge-error' : 'badge-warn'}">${r.conclusion || '—'}</span></td><td><a href="${r.html_url}" target="_blank" class="btn btn-sm">↗</a></td></tr>`;
+                    h += `<tr><td>#${r.run_number}</td><td style="font-weight:600;font-size:.78rem;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(r.display_title || r.name || '')}">${esc(label)}</td><td><span class="badge badge-info" style="font-size:.65rem">${evtLabel}</span></td><td style="white-space:nowrap;font-size:.72rem">${dt}</td><td><span class="badge badge-info">${{ completed: 'Terminé', in_progress: 'En cours', queued: 'En attente' }[r.status] || esc(r.status)}</span></td><td><span class="badge ${r.conclusion === 'success' ? 'badge-ok' : r.conclusion === 'failure' ? 'badge-error' : 'badge-warn'}">${{ success: 'Réussi', failure: 'Échec', cancelled: 'Annulé' }[r.conclusion] || '—'}</span></td><td><a href="${r.html_url}" target="_blank" class="btn btn-sm">Ouvrir</a></td></tr>`;
                 });
                 h += '</tbody></table></div>'; c.innerHTML = h;
             } catch (e) { c.innerHTML = `<p style="color:var(--red)">${esc(e.message)}</p>` }
@@ -2590,7 +1429,7 @@
         function updateKwCount() {
             const ta = document.getElementById('kwTextarea');
             const lines = ta.value.split('\n').filter(l => l.trim() && !l.trim().startsWith('#'));
-            document.getElementById('kwCount').textContent = lines.length + ' keywords';
+            document.getElementById('kwCount').textContent = lines.length + ' mots-clés';
         }
         document.addEventListener('DOMContentLoaded', () => {
             const ta = document.getElementById('kwTextarea');
@@ -2601,9 +1440,9 @@
             const content = ta.value;
             try {
                 await api('save-keywords', { content: encodeURIComponent(content) }, 'POST');
-                toast('✅ Keywords sauvegardes !', 'success');
+                toast('Keywords sauvegardes !', 'success');
                 updateKwCount();
-            } catch (e) { toast('❌ ' + e.message, 'error') }
+            } catch (e) { toast('' + e.message, 'error') }
         }
         function importKeywordsFile(event) {
             const file = event.target.files[0];
@@ -2615,7 +1454,7 @@
                 const imported = e.target.result.trim();
                 ta.value = existing ? existing + '\n\n# --- Imported ---\n' + imported : imported;
                 updateKwCount();
-                toast('✅ ' + file.name + ' importe !', 'success');
+                toast('' + file.name + ' importe !', 'success');
             };
             reader.readAsText(file);
             event.target.value = ''; // Reset file input
@@ -2637,7 +1476,7 @@
             for (let a of fixable) {
                 try { await api("fix-seo", { slug: a.slug }); fixedCount++; } catch (e) { console.error(e); }
             }
-            toast(`✅ Bulk fix terminé ! ${fixedCount} réparés.`, "success");
+            toast(`Bulk fix terminé ! ${fixedCount} réparés.`, "success");
             runDeepScan();
         }
 
@@ -2729,7 +1568,7 @@
                                 <img src="${imgUrl}" class="gallery-img" onclick="event.stopPropagation();openLightboxGallery('${slug}', ${lightboxIdx})" style="width:100%;border-radius:10px;border:1px solid var(--border)" loading="lazy" onerror="this.style.opacity='0.3';this.alt='Non trouvée'">
                                 <div style="font-size:.72rem;margin-top:4px;color:var(--text-dim)">Image ${imgIdx}</div>
                                 <div style="margin-top:6px;display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap">
-                                    <button class="btn btn-sm btn-purple" onclick="event.stopPropagation();regenerateImage('${slug}','img${imgIdx}',${imgIdx})">🎨 Regénérer</button>
+                                    <button class="btn btn-sm btn-purple" onclick="event.stopPropagation();regenerateImage('${slug}','img${imgIdx}',${imgIdx})">Remplacer</button>
                                 </div>
                             </div>
                         `;
@@ -2743,9 +1582,9 @@
                             <h4>${idx + 1}. ${title}</h4>
                             <div style="display:flex;gap:6px;align-items:center">
                                 <span class="badge badge-info">${totalImages} img</span>
-                                ${hasIg ? '<span class="badge badge-ok">📸 IG</span>' : ''}
-                                ${hasOg ? '<span class="badge badge-ok">🪧 OG</span>' : ''}
-                                <span class="badge ${health === 'ok' ? 'badge-ok' : health === 'warning' ? 'badge-warn' : 'badge-error'}">${health}</span>
+                                ${hasIg ? '<span class="badge badge-ok">IG</span>' : ''}
+                                ${hasOg ? '<span class="badge badge-ok">OG</span>' : ''}
+                                <span class="badge ${health === 'ok' ? 'badge-ok' : health === 'warning' ? 'badge-warn' : 'badge-error'}">${health === 'ok' ? 'En règle' : health === 'warning' ? 'À compléter' : 'À corriger'}</span>
                             </div>
                         </div>
                         <div class="gallery-detail" style="display:none;padding-top:12px"></div>`;
@@ -2758,15 +1597,15 @@
                                     <img src="${coverUrl}" class="gallery-img" onclick="event.stopPropagation();openLightboxGallery('${slug}', 0)" style="width:100%;border-radius:10px;border:2px solid var(--brand)" loading="lazy" onerror="this.style.opacity='0.3'">
                                     <div style="font-size:.72rem;margin-top:4px;color:var(--brand);font-weight:700">COVER</div>
                                     <div style="margin-top:6px;display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap">
-                                        <button class="btn btn-sm btn-purple" onclick="event.stopPropagation();regenerateImage('${slug}','cover',0)">🎨 Regénérer</button>
+                                        <button class="btn btn-sm btn-purple" onclick="event.stopPropagation();regenerateImage('${slug}','cover',0)">Remplacer</button>
                                     </div>
                                 </div>
-                                ` : '<div style="text-align:center;padding:20px;color:var(--red)">${art.coverPending ? "⏳ Couverture provisoire : à créer" : "❌ Pas de cover"}</div>'}
+                                ` : '<div style="text-align:center;padding:20px;color:var(--red)">${art.coverPending ? "Couverture provisoire : à créer" : "Pas de cover"}</div>'}
                                 ${contentImgsHtml}
                             </div>
                             <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
-                                <a href="${viewUrl}" target="_blank" class="btn btn-blue btn-sm">👁️ Voir article</a>
-                                <button class="btn btn-green btn-sm" onclick="event.stopPropagation();regenGalleryImages('${slug}')">🖼️ Regénérer toutes</button>
+                                <a href="${viewUrl}" target="_blank" class="btn btn-blue btn-sm">Voir article</a>
+                                <button class="btn btn-green btn-sm" onclick="event.stopPropagation();regenGalleryImages('${slug}')">Remplacer toutes</button>
                             </div>`;
                         detail.classList.toggle("show");
                     });
@@ -2787,17 +1626,17 @@
         }
 
         async function regenerateImage(slug, type, idx) {
-            const confirmed = await customConfirm(`Regénérer l'image "${type}" pour l'article "${slug}" ?\n\nL'image sera choisie dans la réserve Artistly (aucune génération), composée en WebP optimisé sur le fond de la marque, puis uploadée sur GitHub.`);
+            const confirmed = await customConfirm(`Remplacer l'image "${type}" pour l'article "${slug}" ?\n\nL'image sera choisie dans la réserve Artistly (aucune génération), composée en WebP optimisé sur le fond de la marque, puis uploadée sur GitHub.`);
             if (!confirmed) return;
 
-            toast(`🎨 1/3: Choix de l'image ${type} dans la réserve Artistly...`, "info");
+            toast(`1/3: Choix de l'image ${type} dans la réserve Artistly...`, "info");
             try {
                 // Step 1: Pick the image in the Artistly reserve (via worker, no image API)
                 const fetchRes = await api("regen-image-fetch", { slug, imageType: type });
                 if (!fetchRes.rawBase64) throw new Error("Pas d'image retournée");
-                if (fetchRes.neutral) toast("ℹ️ Pas d'image dédiée dans la réserve : image neutre utilisée, sujet ajouté à reserve/missing_subjects.json (à créer dans une séance Artistly).", "info");
+                if (fetchRes.neutral) toast("Pas d'image dédiée dans la réserve : image neutre utilisée, sujet ajouté à reserve/missing_subjects.json (à créer dans une séance Artistly).", "info");
 
-                toast(`⚙️ 2/3: Conversion de l'image au format WebP optimisé...`, "info");
+                toast(`2/3: Conversion de l'image au format WebP optimisé...`, "info");
                 const { filename, existingSha, thumbFilename, thumbSha, rawBase64 } = fetchRes;
 
                 // Step 2: Compose in 1200x675 WebP in the browser (same layout as the Python pipeline)
@@ -2848,7 +1687,7 @@
                     base64ThumbWebp = await processImage(srcBase64, true);
                 }
 
-                toast(`📤 3/4: Sauvegarde de l'image WebP sur GitHub...`, "info");
+                toast(`3/4: Sauvegarde de l'image WebP sur GitHub...`, "info");
 
                 // Step 3: Commit MAIN image to GitHub
                 let commitOk = false;
@@ -2865,7 +1704,7 @@
                 } catch (commitErr) {
                     // If it's a SHA conflict (409), retry once with fresh SHA
                     if (commitErr.message && (commitErr.message.includes('409') || commitErr.message.includes('sha'))) {
-                        toast(`⚠️ Conflit SHA détecté, nouvelle tentative...`, "info");
+                        toast(`Conflit SHA détecté, nouvelle tentative...`, "info");
                         try {
                             const retryRes = await api("regen-image-commit-main", {
                                 slug,
@@ -2886,7 +1725,7 @@
 
                 // Step 4: Commit THUMBNAIL image to GitHub (if cover)
                 if (commitOk && type === 'cover' && base64ThumbWebp) {
-                    toast(`📤 4/4: Sauvegarde de la miniature (Thumbnail)...`, "info");
+                    toast(`4/4: Sauvegarde de la miniature (Thumbnail)...`, "info");
                     try {
                         await api("regen-image-commit-thumb", {
                             slug,
@@ -2898,7 +1737,7 @@
                     } catch (thumbErr) {
                         // If it's a SHA conflict (409/422), retry once with fresh SHA
                         if (thumbErr.message && (thumbErr.message.includes('409') || thumbErr.message.includes('422') || thumbErr.message.includes('sha'))) {
-                            toast(`⚠️ Conflit SHA miniature, nouvelle tentative...`, "info");
+                            toast(`Conflit SHA miniature, nouvelle tentative...`, "info");
                             try {
                                 await api("regen-image-commit-thumb", {
                                     slug,
@@ -2909,17 +1748,17 @@
                                 console.log('Commit thumb retry OK');
                             } catch (retryErr) {
                                 console.warn('Thumb commit retry error:', retryErr.message);
-                                toast(`⚠️ Miniature non sauvegardée: ${retryErr.message}`, "info");
+                                toast(`Miniature non sauvegardée: ${retryErr.message}`, "info");
                             }
                         } else {
                             console.warn('Thumb commit error:', thumbErr.message);
-                            toast(`⚠️ Miniature non sauvegardée: ${thumbErr.message}`, "info");
+                            toast(`Miniature non sauvegardée: ${thumbErr.message}`, "info");
                         }
                     }
                 }
 
                 if (commitOk) {
-                    toast(`✅ Image WebP (${type}) régénérée et sauvegardée !`, "success");
+                    toast(`Image WebP (${type}) régénérée et sauvegardée !`, "success");
 
                     // Pre-warm the browser cache
                     try {
@@ -2936,22 +1775,22 @@
                     setTimeout(async () => { await LSGData.index(true).catch(() => { }); loadGallery(); }, 3000);
                 }
             } catch (e) {
-                toast(`❌ Erreur: ${e.message}`, "error");
+                toast(`Erreur: ${e.message}`, "error");
             }
         }
 
         async function regenGalleryImages(slug) {
-            const confirmed = await customConfirm(`Regénérer TOUTES les images pour "${slug}" depuis la réserve Artistly ?\n\nCette action va recomposer le cover + les 5 images de contenu via GitHub Actions (aucune génération : réserve uniquement).\nCela peut prendre plusieurs minutes.`);
+            const confirmed = await customConfirm(`Remplacer TOUTES les images pour "${slug}" depuis la réserve Artistly ?\n\nCette action va recomposer le cover + les 5 images de contenu via GitHub Actions (aucune génération : réserve uniquement).\nCela peut prendre plusieurs minutes.`);
             if (!confirmed) return;
 
-            toast(`🎨 Régénération de toutes les images pour ${slug}...`, "info");
+            toast(`Régénération de toutes les images pour ${slug}...`, "info");
             try {
                 // Encode force in slug field (no image-type = all images)
                 const encodedSlug = `${slug}::force`;
                 await api("generate", { type: 'fix-images', slug: encodedSlug }, "POST");
-                toast(`✅ Workflow lancé: regen all images pour ${slug}. Voir onglet Runs.`, "success");
+                toast(`Workflow lancé: regen all images pour ${slug}. Voir onglet Runs.`, "success");
             } catch (e) {
-                toast(`❌ Erreur: ${e.message}`, "error");
+                toast(`Erreur: ${e.message}`, "error");
             }
         }
 

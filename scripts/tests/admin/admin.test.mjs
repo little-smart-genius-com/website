@@ -46,8 +46,8 @@ for (const [l, h] of [[1440, 900], [375, 812]]) test(`12 onglets a ${l} px : rem
     const p = await n.page(l, h);
     await p.entrer(b.url, b.etat.motDePasse);
     await p.attendre('document.getElementById("s-health").textContent!=="—"');
-    assert.ok(+(await texte(p, "#s-images")) > 4000, "images comptees au-dela de 1 000");
-    assert.match(await texte(p, "#s-health"), /^[1-9]\d?%$/);
+    assert.ok(+(await texte(p, "#s-images")).replace(/\D/g, "") > 4000, "images comptees au-dela de 1 000");
+    assert.match(await texte(p, "#s-health"), /^[1-9]\d?\s?%$/);
     for (const t of ONGLETS) {
         const t0 = Date.now();
         await p.js(`document.querySelector('[data-tab=${t}]').click()`);
@@ -94,5 +94,13 @@ test("sauvegarde dont le nom contient une apostrophe : restauration appelee avec
     await p.attendre('!!document.querySelector("[data-nom]")');
     await p.js('window.recu=null;window.restoreSnapshot=(t,m)=>{recu=[t,m]};document.querySelector("#snapshotsList [data-nom]").click()');
     assert.deepEqual(await p.js("recu"), ["snapshot-avant-l-ete", "📸 avant-l'été"]);
+    await p.fermer();
+});
+test("ventes TPT : rapport CSV totalise sur place, sans donnee d'acheteur", opt, async () => {
+    const p = await n.page(1200, 800);
+    await p.entrer(b.url, b.etat.motDePasse);
+    const v = await p.js(`totalVentes('Date,Buyer,Product Name,Price,Earnings\\n12/01/2026,"Doe, J","Mazes, Vol. 1",$3.00,$2.40\\n12/02/2026,X,Mazes 2,$3.00,"$1,002.40"\\n')`);
+    assert.equal(v.nombre, 2); assert.equal(v.mois["2026-12"].toFixed(2), "1004.80");
+    assert.ok(!JSON.stringify(v).includes("Doe"));
     await p.fermer();
 });
