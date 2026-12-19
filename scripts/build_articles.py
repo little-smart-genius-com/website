@@ -1279,9 +1279,12 @@ def redistribute_images(content: str) -> str:
     cumulative_words = 0
     img_idx = 0
     next_target = ideal_gap
+    depth = 0  # > 0 : dans une liste, un tableau ou une citation, ou une image couperait le bloc
     
     for line in lines:
         result.append(line)
+        depth += len(re.findall(r'<(?:ul|ol|table|blockquote|dl)\b', line, re.I))
+        depth = max(0, depth - len(re.findall(r'</(?:ul|ol|table|blockquote|dl)\s*>', line, re.I)))
         
         # Count words in this line (text only, no html tags)
         line_plain = re.sub(r'<[^>]+>', '', line).strip()
@@ -1289,7 +1292,7 @@ def redistribute_images(content: str) -> str:
         cumulative_words += word_count
         
         # Insert image if we've reached the target word count
-        if img_idx < n_images and cumulative_words >= next_target and word_count > 0:
+        if img_idx < n_images and cumulative_words >= next_target and depth == 0 and (word_count > 0 or line.lstrip().startswith('</')):
             img_html = f'\n<div style="margin: 2.5rem 0;">{images_found[img_idx]}</div>\n'
             result.append(img_html)
             img_idx += 1
