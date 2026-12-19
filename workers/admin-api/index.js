@@ -16,6 +16,8 @@
 
 const GITHUB_API = "https://api.github.com";
 const BRANCH = "main";
+// Read by admin.html: from version 2 on, writing actions keep UTF-8 text intact.
+const API_VERSION = 2;
 
 const corsHeaders = {
     "Access-Control-Allow-Origin": "*",
@@ -48,48 +50,53 @@ async function ghJSON(path, env) {
     return res.json();
 }
 
+// ghFileContent: text decoded as UTF-8 (atob alone gives one char per byte and damages accents).
 async function ghFileContent(path, env) {
-    try {
-        const data = await ghJSON(`contents/${path}?ref=${BRANCH}`, env);
-        if (data.content) {
-            return {
-                content: atob(data.content.replace(/\n/g, "")),
-                sha: data.sha,
-                size: data.size,
-            };
-        }
-        return { content: null, sha: null, size: 0 };
-    } catch {
-        return { content: null, sha: null, size: 0 };
-    }
+    const vide = { content: null, sha: null, size: 0 };
+    const res = await ghFetch(`contents/${path}?ref=${BRANCH}`, {}, env);
+    if (res.status === 404) return vide;
+    if (!res.ok) throw new Error(`GitHub ${res.status} (${path})`);
+    const data = await res.json();
+    if (!data.sha) return vide;
+    if (data.content) return { content: binaryToUtf8(atob(data.content.replace(/\n/g, ""))), sha: data.sha, size: data.size };
+    if (!data.size) return { content: "", sha: data.sha, size: 0 };
+    // The contents API sends no content above 1 MB: read the raw file.
+    const raw = await ghFetch(`contents/${path}?ref=${BRANCH}`, { headers: { Accept: "application/vnd.github.raw+json" } }, env);
+    if (!raw.ok) throw new Error(`GitHub ${raw.status} (${path})`);
+    return { content: await raw.text(), sha: data.sha, size: data.size };
 }
 
 async function ghDeleteFile(path, sha, message, env) {
-    return ghFetch(`contents/${path}`, {
+    const res = await ghFetch(`contents/${path}`, {
         method: "DELETE",
         body: JSON.stringify({ message, sha, branch: BRANCH }),
     }, env);
+    if (!res.ok) throw new Error(`GitHub ${res.status}`);
+    return res;
 }
 
+// Git trees API: the contents API stops at 1,000 entries per folder (images/ has more than 4,000).
 async function ghListDir(path, env) {
-    try {
-        const data = await ghJSON(`contents/${path}?ref=${BRANCH}`, env);
-        return Array.isArray(data) ? data : [];
-    } catch {
-        return [];
-    }
+    const res = await ghFetch(`git/trees/${BRANCH}${path ? ":" + path : ""}`, {}, env);
+    if (res.status === 404) return [];
+    if (!res.ok) throw new Error(`GitHub ${res.status} (${path || "/"})`);
+    const data = await res.json();
+    if (data.truncated) throw new Error(`GitHub: incomplete list (${path || "/"})`);
+    return (data.tree || []).filter(f => f.type === "blob").map(f => ({ name: f.path, sha: f.sha, type: "file" }));
 }
 
 async function ghUpdateFile(path, content, sha, message, env) {
-    return ghFetch(`contents/${path}`, {
+    const res = await ghFetch(`contents/${path}`, {
         method: "PUT",
         body: JSON.stringify({
             message,
             content: btoa(unescape(encodeURIComponent(content))),
-            sha,
+            sha: sha || undefined,
             branch: BRANCH,
         }),
     }, env);
+    if (!res.ok) throw new Error(`GitHub ${res.status}: ${(await res.text()).substring(0, 200)}`);
+    return res;
 }
 
 // ── Auth check ──────────────────────────────────────────────
@@ -451,7 +458,7 @@ async function listArticles(env) {
             contentImgs = imgFiles.filter(f => f.name.startsWith(imageSlug) && f.name.includes("-img") && f.name.includes(imageTimestamp));
         } else {
             // Fallback: no timestamp found, use original broad matching
-            coverImgs = imgFiles.filter(f => f.name.startsWith(imageSlug) && f.name.includes("-cover") && !f.name.includes("-thumb"));
+            coverImgs = /placehold\.co/.test(a.image || "") ? [] : imgFiles.filter(f => f.name.startsWith(imageSlug) && f.name.includes("-cover") && !f.name.includes("-thumb"));
             contentImgs = imgFiles.filter(f => f.name.startsWith(imageSlug) && f.name.includes("-img"));
         }
 
@@ -461,7 +468,7 @@ async function listArticles(env) {
             const idxB = parseInt((b.name.match(/-img(\d+)/) || [0, 0])[1]);
             return idxA - idxB;
         });
-        const igPost = igFiles.filter(f => f.name.startsWith(slug));
+        const igPost = igFiles.filter(f => f.name.startsWith(`${slug}-ig-`));
         let health = "ok";
         if (!hasHtml) health = "error";
         else if (coverImgs.length === 0) health = "error";
@@ -486,15 +493,23 @@ async function listArticles(env) {
 async function cascadeDelete(slug, env) {
     if (!slug) throw new Error("Missing slug parameter");
     const deleted = [], errors = [];
-    const [htmlFiles, ogFiles, imgFiles, igFiles] = await Promise.all([
+    if (!/^[a-z0-9-]+$/i.test(slug)) throw new Error("Invalid slug");
+    const [htmlFiles, ogFiles, imgFiles, igFiles, thumbFiles, archiveFiles] = await Promise.all([
         ghListDir("articles", env), ghListDir("images/og", env),
         ghListDir("images", env), ghListDir("instagram", env),
+        ghListDir("images/thumbs", env), ghListDir("data/archive_posts", env),
     ]);
+    if (!htmlFiles.some(f => f.name === `${slug}.html`)) throw new Error(`Article not found: ${slug}`);
+    // Exact names only: "math-games" must never take the files of "math-games-for-kids".
+    const image = new RegExp(`^${slug}-(cover|img\\d+)(-\\d+)?(-thumb)?\\.\\w+$`);
     const toDelete = [];
-    htmlFiles.filter(f => f.name === `${slug}.html`).forEach(f => toDelete.push({ path: `articles/${f.name}`, sha: f.sha }));
-    ogFiles.filter(f => f.name.startsWith(slug)).forEach(f => toDelete.push({ path: `images/og/${f.name}`, sha: f.sha }));
-    imgFiles.filter(f => f.name.startsWith(slug)).forEach(f => toDelete.push({ path: `images/${f.name}`, sha: f.sha }));
-    igFiles.filter(f => f.name.startsWith(slug)).forEach(f => toDelete.push({ path: `instagram/${f.name}`, sha: f.sha }));
+    const add = (dir, files, ok) => files.filter(f => ok(f.name)).forEach(f => toDelete.push({ path: `${dir}/${f.name}`, sha: f.sha }));
+    add("articles", htmlFiles, n => n === `${slug}.html`);
+    add("images/og", ogFiles, n => n === `${slug}.jpg`);
+    add("images", imgFiles, n => image.test(n));
+    add("images/thumbs", thumbFiles, n => image.test(n));
+    add("instagram", igFiles, n => new RegExp(`^${slug}-ig-\\d+\\.\\w+$`).test(n));
+    add("data/archive_posts", archiveFiles, n => new RegExp(`^${slug}-\\d+\\.json$`).test(n));
 
     for (const file of toDelete) {
         try { await ghDeleteFile(file.path, file.sha, `Dashboard: delete ${slug}`, env); deleted.push(file.path); }
@@ -526,7 +541,7 @@ async function cascadeDelete(slug, env) {
     try {
         const { content: smContent, sha: smSha } = await ghFileContent("sitemap.xml", env);
         if (smContent) {
-            const urlPattern = new RegExp(`\\s*<url>\\s*<loc>[^<]*${slug}[^<]*</loc>[\\s\\S]*?</url>`, "g");
+            const urlPattern = new RegExp(`\\s*<url>\\s*<loc>[^<]*/articles/${slug}(?:\\.html)?</loc>[\\s\\S]*?</url>`, "g");
             const newSitemap = smContent.replace(urlPattern, "");
             if (newSitemap !== smContent) {
                 await ghUpdateFile("sitemap.xml", newSitemap, smSha, `Dashboard: remove ${slug} from sitemap.xml`, env);
@@ -557,7 +572,7 @@ async function healthCheck(env) {
     const issues = [];
     let score = 100;
     const [htmlFiles, postFiles, imgFiles, igFiles] = await Promise.all([
-        ghListDir("articles", env), ghListDir("posts", env),
+        ghListDir("articles", env), ghListDir("data/archive_posts", env),
         ghListDir("images", env), ghListDir("instagram", env),
     ]);
     const { content: ajContent } = await ghFileContent("articles.json", env);
@@ -584,7 +599,7 @@ async function healthCheck(env) {
     htmlSlugs.forEach(slug => { if (!igFiles.some(f => f.name.startsWith(slug))) { issues.push({ type: "info", cat: "instagram", msg: `Pas d'Instagram: ${slug}` }); } });
 
     return {
-        score: Math.max(0, score), totalArticles: htmlSlugs.size, totalPosts: postSlugs.size,
+        score: Math.max(0, Math.round(100 + (score - 100) / Math.max(1, htmlSlugs.size))), totalArticles: htmlSlugs.size, totalPosts: postSlugs.size,
         totalImages: imgFiles.length, totalInstagram: igFiles.filter(f => f.name.endsWith(".jpg") || f.name.endsWith(".png")).length,
         issues, issueCount: issues.length,
     };
@@ -594,13 +609,15 @@ async function healthCheck(env) {
 // DEEP SCAN
 // ═══════════════════════════════════════════════════════════
 
-async function deepScan(targetSlug, env) {
+// 40 articles per call: a Worker has a limited number of subrequests (50 on the free plan).
+const SCAN_BATCH = 40;
+async function deepScan(targetSlug, env, offset = 0) {
     const SITE_URL = env.SITE_URL || "https://littlesmartgenius.com";
     const [htmlFiles, imgFiles] = await Promise.all([ghListDir("articles", env), ghListDir("images", env)]);
     const imgSet = new Set(imgFiles.map(f => f.name));
-    const filesToScan = targetSlug
-        ? htmlFiles.filter(f => f.name === `${targetSlug}.html`)
-        : htmlFiles.filter(f => f.name.endsWith(".html"));
+    const candidates = htmlFiles.filter(f => targetSlug ? f.name === `${targetSlug}.html` : f.name.endsWith(".html"));
+    const filesToScan = candidates.slice(offset, offset + SCAN_BATCH);
+    const nextOffset = offset + SCAN_BATCH < candidates.length ? offset + SCAN_BATCH : null;
     const results = [];
 
     for (const file of filesToScan) {
@@ -623,7 +640,7 @@ async function deepScan(targetSlug, env) {
             });
 
             const titleMatch = html.match(/<title>([^<]*)<\/title>/i);
-            const metaDescMatch = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i);
+            const metaDescMatch = firstGroup(html.match(/<meta\s+name=["']description["']\s+content=(?:"([^"]*)"|'([^']*)')/i));
             const ogTitleMatch = html.match(/<meta\s+property=["']og:title["']\s+content=["']([^"']*)["']/i);
             const ogDescMatch = html.match(/<meta\s+property=["']og:description["']\s+content=["']([^"']*)["']/i);
             const ogImgMatch = html.match(/<meta\s+property=["']og:image["']\s+content=["']([^"']*)["']/i);
@@ -683,7 +700,7 @@ async function deepScan(targetSlug, env) {
     const validResults = results.filter(r => !r.error);
     const avgSeo = validResults.length ? Math.round(validResults.reduce((sum, r) => sum + r.seo.score, 0) / validResults.length) : 0;
     const totalMissing = validResults.reduce((sum, r) => sum + r.images.missingCount, 0);
-    return { scanned: filesToScan.length, totalAvailable: filesToScan.length, avgSeoScore: avgSeo, totalMissingImages: totalMissing, articlesWithNoImages: validResults.filter(r => r.images.total === 0).length, articles: results };
+    return { scanned: filesToScan.length, totalAvailable: candidates.length, nextOffset, avgSeoScore: avgSeo, totalMissingImages: totalMissing, articlesWithNoImages: validResults.filter(r => r.images.total === 0).length, articles: results };
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -692,7 +709,7 @@ async function deepScan(targetSlug, env) {
 
 async function getStats(env) {
     const [htmlFiles, postFiles, imgFiles, igFiles, ga4Metrics, ga4Realtime, ga4Geo] = await Promise.all([
-        ghListDir("articles", env), ghListDir("posts", env),
+        ghListDir("articles", env), ghListDir("data/archive_posts", env),
         ghListDir("images", env), ghListDir("instagram", env),
         fetchGa4Metrics(env),
         fetchGa4Realtime(env),
@@ -706,16 +723,13 @@ async function getStats(env) {
     const topics = topicsContent ? JSON.parse(topicsContent) : {};
     const { content: kwContent } = await ghFileContent("data/keywords.txt", env);
     const totalKeywords = kwContent ? kwContent.split("\n").filter(l => l.trim() && !l.startsWith("#")).length : 0;
-    const rootFiles = await ghListDir("", env);
-    const blogPages = rootFiles.filter(f => f.name.match(/^blog(-\d+)?\.html$/)).map(f => f.name);
+    const blogPages = (await ghListDir("blog", env)).filter(f => f.name.endsWith(".html")).map(f => f.name);
     const launchDate = new Date("2026-02-22");
     const now = new Date();
     const weekNum = Math.max(1, Math.floor((now - launchDate) / (7 * 24 * 60 * 60 * 1000)) + 1);
-    let articlesPerDay = 3;
-    if (weekNum >= 10) articlesPerDay = 6;
-    else if (weekNum >= 7) articlesPerDay = 5;
-    else if (weekNum >= 4) articlesPerDay = 4;
+    const articlesPerDay = 1; // since 2026-12-05: written in the desktop app, one a day at most
     return {
+        apiVersion: API_VERSION,
         articles: htmlFiles.length, posts: postFiles.filter(f => f.name.endsWith(".json")).length,
         images: imgFiles.length, instagram: igFiles.filter(f => f.name.endsWith(".jpg") || f.name.endsWith(".png")).length,
         categories, blogPages, topics: { keyword: { used: (topics.keyword || []).length, total: totalKeywords }, product: { used: (topics.product || []).length }, freebie: { used: (topics.freebie || []).length } },
@@ -770,6 +784,11 @@ async function saveKeywords(content, env) {
 // FIX SEO
 // ═══════════════════════════════════════════════════════════
 
+// For a pattern with two alternatives: puts the group that matched in [1].
+function firstGroup(m) {
+    return m && Object.assign([m[0], m[1] !== undefined ? m[1] : m[2]], { index: m.index });
+}
+
 async function fixSeo(slug, env) {
     if (!slug) throw new Error("slug required");
     const path = `articles/${slug}.html`;
@@ -781,19 +800,18 @@ async function fixSeo(slug, env) {
     const titleMatch = fixed.match(/<title>([^<]*)<\/title>/i);
     if (titleMatch && titleMatch[1].length > 65) {
         const oldTitle = titleMatch[1];
-        let newTitle = oldTitle.replace(/\s*\|\s*Little Smart Genius$/i, '');
-        if (newTitle.length > 60) newTitle = newTitle.substring(0, 57) + '...';
-        newTitle += ' | Little Smart Genius';
-        if (newTitle.length <= 65) { fixed = fixed.replace(`<title>${oldTitle}</title>`, `<title>${newTitle}</title>`); fixes.push(`Title: ${oldTitle.length} → ${newTitle.length} chars`); }
+        // Drops the brand suffix; a title still too long is left for a human (no cut in the middle of a sentence).
+        const newTitle = oldTitle.replace(/\s*[|–—-]\s*Little Smart Genius\s*$/i, '');
+        if (newTitle !== oldTitle && newTitle.length <= 65) { fixed = fixed.replace(`<title>${oldTitle}</title>`, () => `<title>${newTitle}</title>`); fixes.push(`Title: ${oldTitle.length} → ${newTitle.length} chars`); }
     }
 
-    const metaDescMatch = fixed.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i);
+    const metaDescMatch = firstGroup(fixed.match(/<meta\s+name=["']description["']\s+content=(?:"([^"]*)"|'([^']*)')/i));
     if (metaDescMatch && metaDescMatch[1].length < 110) {
         const pMatch = fixed.match(/<p[^>]*>([^<]{100,})<\/p>/i);
         if (pMatch) {
             let newDesc = pMatch[1].replace(/\s+/g, ' ').trim();
-            if (newDesc.length > 155) newDesc = newDesc.substring(0, 152) + '...';
-            fixed = fixed.replace(metaDescMatch[0], `<meta name="description" content="${newDesc.replace(/"/g, '&quot;')}"`);
+            if (newDesc.length > 155) newDesc = newDesc.substring(0, 152).replace(/\s+\S*$/, '') + '…';
+            fixed = fixed.replace(metaDescMatch[0], () => `<meta name="description" content="${newDesc.replace(/"/g, '&quot;')}"`);
             fixes.push(`Meta desc: ${metaDescMatch[1].length} → ${newDesc.length} chars`);
         }
     }
@@ -807,10 +825,7 @@ async function fixSeo(slug, env) {
 
     if (fixes.length === 0) return { slug, fixed: 0, message: "No SEO issues to fix" };
 
-    await ghFetch(`contents/${path}`, {
-        method: "PUT",
-        body: JSON.stringify({ message: `SEO fix: ${slug} (${fixes.length} corrections)`, content: btoa(unescape(encodeURIComponent(fixed))), sha }),
-    }, env);
+    await ghUpdateFile(path, fixed, sha, `SEO fix: ${slug} (${fixes.length} corrections)`, env);
     return { slug, fixed: fixes.length, fixes, message: `${fixes.length} SEO issues fixed` };
 }
 
@@ -823,7 +838,7 @@ async function pushInstagram(slug, env) {
     const REPO = env.GITHUB_REPO || "little-smart-genius-com/website";
     if (!slug) throw new Error("slug required");
     const igFiles = await ghListDir("instagram", env);
-    const slugFiles = igFiles.filter(f => f.name.startsWith(slug));
+    const slugFiles = igFiles.filter(f => f.name.startsWith(`${slug}-ig-`));
     if (slugFiles.length === 0) throw new Error(`No Instagram files found for: ${slug}`);
     const imgFile = slugFiles.find(f => /\.(jpg|png|webp)$/i.test(f.name));
     const captionFile = slugFiles.find(f => /\.txt$/i.test(f.name));
@@ -841,11 +856,40 @@ async function pushInstagram(slug, env) {
 }
 
 // ═══════════════════════════════════════════════════════════
+// TRAFFIC (30 days, top pages, outgoing clicks to TPT)
+// ═══════════════════════════════════════════════════════════
+
+async function getTraffic(env) {
+    if (!env.GA_PROPERTY_ID) throw new Error("Missing GA_PROPERTY_ID");
+    const token = await getGoogleAccessToken(env);
+    if (!token) throw new Error("Failed to generate access token");
+    const report = async body => {
+        const res = await fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${env.GA_PROPERTY_ID}:runReport`, {
+            method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+            body: JSON.stringify({ dateRanges: [{ startDate: "30daysAgo", endDate: "yesterday" }], ...body }),
+        });
+        if (!res.ok) throw new Error(`GA4 ${res.status}`);
+        return ((await res.json()).rows || []).map(r => [...(r.dimensionValues || []).map(v => v.value), ...r.metricValues.map(v => parseInt(v.value, 10) || 0)]);
+    };
+    const dim = (...n) => n.map(name => ({ name }));
+    const [days, pages, clicks] = await Promise.all([
+        report({ dimensions: dim("date"), metrics: dim("activeUsers", "screenPageViews"), orderBys: [{ dimension: { dimensionName: "date" } }], keepEmptyRows: true }),
+        report({ dimensions: dim("pagePath"), metrics: dim("activeUsers", "screenPageViews"), orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }], limit: 10 }),
+        report({ dimensions: dim("linkUrl"), metrics: dim("eventCount"), limit: 100, dimensionFilter: { filter: { fieldName: "linkUrl", stringFilter: { matchType: "CONTAINS", value: "teacherspayteachers.com" } } } }),
+    ]);
+    return {
+        days: days.map(([d, visitors, views]) => ({ date: `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`, visitors, views })),
+        pages: pages.map(([path, visitors, views]) => ({ path, visitors, views })),
+        tptClicks: clicks.reduce((sum, c) => sum + c[1], 0),
+    };
+}
+
+// ═══════════════════════════════════════════════════════════
 // WORKFLOW TRIGGER
 // ═══════════════════════════════════════════════════════════
 
 async function triggerWorkflow(action, slug, env) {
-    const validActions = ["generate-batch", "generate-keyword", "generate-product", "generate-freebie", "build-site", "full-rebuild", "fix-images", "maintenance-scan", "regenerate-article", "comprehensive-repair", "humanize", "regen-all-images", "instagram-batch"];
+    const validActions = ["build-site", "full-rebuild", "fix-images", "maintenance-scan", "comprehensive-repair"]; // same list as autoblog.yml, minus the two without effect
     if (!validActions.includes(action)) throw new Error(`Invalid action: ${action}`);
     const inputs = { action };
     if (slug) inputs.slug = slug;
@@ -860,7 +904,7 @@ async function getWorkflowRuns(env) {
     try {
         const data = await ghJSON(`actions/runs?per_page=20&branch=${BRANCH}`, env);
         return { runs: (data.workflow_runs || []).map(r => ({ id: r.id, name: r.name, display_title: r.display_title || r.name, event: r.event, status: r.status, conclusion: r.conclusion, created_at: r.created_at, updated_at: r.updated_at, html_url: r.html_url, run_number: r.run_number })) };
-    } catch { return { runs: [] }; }
+    } catch (e) { throw new Error(`GitHub Actions: ${e.message}`); }
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -944,7 +988,7 @@ const RESERVE_STOP = new Set(
     "the and for with from that this your you are les des une pour avec dans sur par aux image photo picture style cartoon kawaii".split(" ")
 );
 
-// ghFileContent returns atob() output (one char per byte): decode it as UTF-8 before parsing.
+// atob() gives one char per byte: decode it as UTF-8.
 function binaryToUtf8(binary) {
     const bytes = new Uint8Array(binary.length);
     for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
@@ -1022,7 +1066,7 @@ async function noteMissingSubject(topic, env) {
         const path = `${RESERVE_DIR}/${RESERVE_MISSING_FILE}`;
         const current = await ghFileContent(path, env);
         let data = {};
-        try { data = current.content ? JSON.parse(binaryToUtf8(current.content)) : {}; } catch { data = {}; }
+        try { data = current.content ? JSON.parse(current.content) : {}; } catch { data = {}; }
         const theme = data[RESERVE_MISSING_THEME] || (data[RESERVE_MISSING_THEME] = { label: "Blog - sujets manquants", items: [] });
         const item = String(topic).replace(/\s+/g, " ").trim().slice(0, 80);
         if (!item || theme.items.some(i => i.toLowerCase() === item.toLowerCase())) return;
@@ -1063,14 +1107,14 @@ async function regenImageFetch(slug, imageType, env) {
 
     try {
         const postFiles = await ghListDir("posts", env);
-        const postFile = postFiles.find(f => f.name.startsWith(slug) && f.name.endsWith(".json"));
+        const postFile = postFiles.find(f => f.name.replace(/-\d+\.json$/, "") === slug);
         if (postFile) {
             const { content } = await ghFileContent(`posts/${postFile.name}`, env);
             postContent = content;
             postFilename = postFile.name;
         } else {
             const archiveFiles = await ghListDir("data/archive_posts", env);
-            const archiveFile = archiveFiles.find(f => f.name.startsWith(slug) && f.name.endsWith(".json"));
+            const archiveFile = archiveFiles.find(f => f.name.replace(/-\d+\.json$/, "") === slug);
             if (archiveFile) {
                 const { content } = await ghFileContent(`data/archive_posts/${archiveFile.name}`, env);
                 postContent = content;
@@ -1338,8 +1382,9 @@ export default {
                         return new Response(JSON.stringify({ error: "Use DELETE or POST" }), { status: 405, headers: corsHeaders });
                     result = await cascadeDelete(params.slug, env); break;
                 case "health": result = await healthCheck(env); break;
-                case "deep-scan": result = await deepScan(params.slug || null, env); break;
+                case "deep-scan": result = await deepScan(params.slug || null, env, Math.max(0, parseInt(params.offset, 10) || 0)); break;
                 case "stats": result = await getStats(env); break;
+                case "traffic": result = await getTraffic(env); break;
                 case "topics": result = await getTopics(env); break;
                 case "save-keywords":
                     if (request.method !== "POST") return new Response(JSON.stringify({ error: "Use POST" }), { status: 405, headers: corsHeaders });
@@ -1354,7 +1399,7 @@ export default {
                 case "delete-snapshot":
                     if (!params.tag) return new Response(JSON.stringify({ error: "tag required" }), { status: 400, headers: corsHeaders });
                     result = await deleteSnapshot(params.tag, env); break;
-                case "generate": result = await triggerWorkflow(params.type || "generate-batch", params.slug || null, env); break;
+                case "generate": result = await triggerWorkflow(params.type || "build-site", params.slug || null, env); break;
                 case "runs": result = await getWorkflowRuns(env); break;
                 case "scan-tpt": result = await scanTpt(env); break;
                 case "cleanup-instagram": result = await cleanupInstagram(env); break;
@@ -1370,7 +1415,7 @@ export default {
                 default:
                     return new Response(JSON.stringify({
                         error: "Unknown action",
-                        available: ["articles", "delete", "health", "deep-scan", "stats", "topics", "save-keywords", "fix-seo", "push-instagram", "snapshots", "create-snapshot", "restore-snapshot", "delete-snapshot", "generate", "runs", "scan-tpt", "cleanup-instagram", "regen-image-fetch", "regen-image-commit-main", "regen-image-commit-thumb"],
+                        available: ["articles", "delete", "health", "deep-scan", "stats", "traffic", "topics", "save-keywords", "fix-seo", "push-instagram", "snapshots", "create-snapshot", "restore-snapshot", "delete-snapshot", "generate", "runs", "scan-tpt", "cleanup-instagram", "regen-image-fetch", "regen-image-commit-main", "regen-image-commit-thumb"],
                     }), { status: 400, headers: corsHeaders });
             }
             return new Response(JSON.stringify(result), { status: 200, headers: corsHeaders });
