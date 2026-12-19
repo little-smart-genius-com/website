@@ -19,9 +19,10 @@ def dedans(html, balise):
 
 
 def test_image_jamais_dans_un_conteneur():
-    for balise, ligne in (("ul", "<li>{}</li>"), ("ol", "<li>{}</li>"), ("table", "<tr><td>{}</td></tr>"), ("blockquote", "<p>{}</p>")):
+    for balise, ligne in (("ul", "<li>{}</li>"), ("ol", "<li>{}</li>"), ("table", "<tr><td>{}</td></tr>"), ("blockquote", "<p>{}</p>"), ("div", "<p>{}</p>")):
         html = redistribuer(corps(f"<{balise}>", ligne, f"</{balise}>"))
-        assert not dedans(html, balise), balise
+        corps_seul = html.replace('<div style="margin: 2.5rem 0;">', "<span>").replace("</figure></div>", "</figure></span>")
+        assert not dedans(corps_seul, balise), balise
         assert html.count("<img") == 2, balise
 
 
@@ -34,3 +35,4 @@ def test_hors_liste_rien_ne_change():
 def test_balise_jamais_fermee_garde_les_images():
     html = redistribuer(corps("<ul>", "<li>{}</li>", ""))
     assert html.count("<img") == 2
+    assert not re.search(r"</figure></div>\s*<div style=\"margin: 2.5rem 0;\">", html), "images empilees"

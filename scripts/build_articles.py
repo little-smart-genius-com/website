@@ -1237,7 +1237,7 @@ def improve_text_spacing(content: str) -> str:
     return content
 
 
-def redistribute_images(content: str) -> str:
+def redistribute_images(content: str, proteger: bool = True) -> str:
     """Redistribute images evenly throughout article content.
     
     Uses a simple, robust approach:
@@ -1279,12 +1279,15 @@ def redistribute_images(content: str) -> str:
     cumulative_words = 0
     img_idx = 0
     next_target = ideal_gap
-    depth = 0  # > 0 : dans une liste, un tableau ou une citation, ou une image couperait le bloc
+    depth = 0  # > 0 : dans une liste, un tableau, une citation ou un encadre, ou une image couperait le bloc
+    blocs = 'ul|ol|table|blockquote|dl'
+    if not lines[0].lstrip().startswith('<div') and len(re.findall(r'<div\b', text_only_content, re.I)) == len(re.findall(r'</div\s*>', text_only_content, re.I)):
+        blocs += '|div'  # seulement si les div sont equilibrees et n'enveloppent pas tout l'article
     
     for line in lines:
         result.append(line)
-        depth += len(re.findall(r'<(?:ul|ol|table|blockquote|dl)\b', line, re.I))
-        depth = max(0, depth - len(re.findall(r'</(?:ul|ol|table|blockquote|dl)\s*>', line, re.I)))
+        depth += len(re.findall(rf'<(?:{blocs})\b', line, re.I))
+        depth = max(0, depth - len(re.findall(rf'</(?:{blocs})\s*>', line, re.I)))
         
         # Count words in this line (text only, no html tags)
         line_plain = re.sub(r'<[^>]+>', '', line).strip()
@@ -1292,11 +1295,15 @@ def redistribute_images(content: str) -> str:
         cumulative_words += word_count
         
         # Insert image if we've reached the target word count
-        if img_idx < n_images and cumulative_words >= next_target and depth == 0 and (word_count > 0 or line.lstrip().startswith('</')):
+        if img_idx < n_images and cumulative_words >= next_target and ((depth == 0 and (word_count > 0 or line.lstrip().startswith('</'))) or (not proteger and word_count > 0)):
             img_html = f'\n<div style="margin: 2.5rem 0;">{images_found[img_idx]}</div>\n'
             result.append(img_html)
             img_idx += 1
             next_target = cumulative_words + ideal_gap
+    
+    # Code mal ferme : la profondeur ne revient jamais a 0 et les images s'empileraient a la fin -> ancien placement
+    if proteger and n_images - img_idx > 1:
+        return redistribute_images(content, proteger=False)
     
     # Append any remaining images near the end
     while img_idx < n_images:
