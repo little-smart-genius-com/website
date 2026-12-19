@@ -1231,7 +1231,8 @@
                             <div class="stat-value" id="s-avg-time" style="font-size:1.8rem; margin-top:4px">—</div>
                         </div>
                     </div>
-                    <!-- Live Visitors Locations -->
+                    <p id="ga4Erreur" role="alert" style="display:none;color:var(--red);font-size:.82rem"></p>
+                <!-- Live Visitors Locations -->
                     <div id="liveVisitorsGeo"
                         style="display:none;margin-top:8px;padding:8px 12px;background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.15);border-radius:8px">
                         <div style="font-size:.7rem;color:var(--text-dim);margin-bottom:6px;font-weight:600">📍
@@ -1367,8 +1368,7 @@
             <div class="panel-header">
                 <h2>📝 Articles (<span id="articleCount">0</span>)</h2>
                 <div style="display:flex;gap:6px;flex-wrap:wrap">
-                    <button class="btn btn-brand btn-sm" onclick="triggerAction('generate-batch')"
-                        data-tip="Génère 3 articles (1 keyword + 1 product + 1 freebie)">⚡ Batch</button>
+                    
                     <button class="btn btn-blue btn-sm" onclick="triggerAction('build-site')"
                         data-tip="Reconstruit toutes les pages HTML sans générer d'articles">🏗️ Rebuild</button>
                     <button class="btn btn-sm" onclick="loadArticles()"
@@ -1412,11 +1412,8 @@
                         data-tip="Reconstruit blog.html, blog-2.html avec les articles">🏗️ Rebuild Blog</button>
                     <button class="btn btn-sm" style="background:#E1306C;color:#fff"
                         onclick="triggerAction('comprehensive-repair')"
-                        data-tip="Répare SEO, keywords, phrases AI, images placeholder (comprehensive_repair.py)">🔧
+                        data-tip="Répare mots-clés, listes et images provisoires dans les sources des articles (comprehensive_repair.py)">🔧
                         Deep Repair</button>
-                    <button class="btn btn-sm" style="background:#06B6D4;color:#fff" onclick="triggerAction('humanize')"
-                        data-tip="Remplace les phrases détectées comme AI par des alternatives naturelles (humanize_existing_posts.py)">🤖→🧑
-                        Humanize</button>
                 </div>
             </div>
 
@@ -1443,7 +1440,7 @@
             <p style="color:var(--text-dim);margin-bottom:16px;font-size:.82rem" id="blogIntro">
                 Le scan approfondi analyse chaque article en detail : images integrees et manquantes, score SEO (title,
                 meta, H1, OG tags, canonical, alt text, mots), et liens internes.
-                Cliquez "Lancer le Scan Complet" pour demarrer l'analyse (peut prendre 15-30s).
+                Cliquez "Lancer le Scan Complet" pour demarrer l'analyse (une minute environ).
             </p>
 
             <div id="deepScanResults"></div>
@@ -1454,34 +1451,20 @@
             <div class="panel-header">
                 <h2>⚡ Generateur de Contenu</h2>
             </div>
-            <p style="color:var(--text-dim);margin-bottom:16px;font-size:.82rem">Declenchement a distance des workflows
-                GitHub Actions.</p>
+            <p style="color:var(--text-dim);margin-bottom:16px;font-size:.82rem">Les nouveaux articles ne passent plus par GitHub Actions.</p>
             <div class="action-grid">
                 <div class="action-card">
-                    <div class="icon">🔍</div>
-                    <h3>Keyword Article</h3>
-                    <p>Article SEO mot-cle</p><button class="btn btn-brand" onclick="triggerAction('generate-keyword')"
-                        data-tip="Génère 1 article SEO basé sur le prochain mot-clé de keywords.txt">Generer 1
-                        Keyword</button>
+                    <div class="icon">✍️</div>
+                    <h3>Articles écrits par Claude</h3>
+                    <p>Depuis le 05/12/2026, les articles sont écrits dans l'application de bureau, un par jour au plus.
+                        La génération à distance est arrêtée : ses quatre boutons ne pouvaient plus aboutir.</p>
+                    <button class="btn btn-brand" onclick="document.querySelector('[data-tab=topics]').click()">🔑 Voir les sujets restants</button>
                 </div>
                 <div class="action-card">
-                    <div class="icon">🛒</div>
-                    <h3>Product Article</h3>
-                    <p>Review produit TpT</p><button class="btn btn-brand" onclick="triggerAction('generate-product')"
-                        data-tip="Génère 1 article review pour un produit TpT aléatoire">Generer 1 Product</button>
-                </div>
-                <div class="action-card">
-                    <div class="icon">🎁</div>
-                    <h3>Freebie Article</h3>
-                    <p>Tutoriel freebie</p><button class="btn btn-brand" onclick="triggerAction('generate-freebie')"
-                        data-tip="Génère 1 article tutoriel pour un freebie aléatoire">Generer 1 Freebie</button>
-                </div>
-                <div class="action-card">
-                    <div class="icon">📦</div>
-                    <h3>Batch Complet</h3>
-                    <p>1 keyword + 1 product + 1 freebie</p><button class="btn btn-brand"
-                        onclick="triggerAction('generate-batch')"
-                        data-tip="Génère 3 articles d'un coup (keyword + product + freebie)">Lancer Batch (3)</button>
+                    <div class="icon">🏗️</div>
+                    <h3>Après un nouvel article</h3>
+                    <p>Reconstruit les pages du blog, la recherche et le plan du site.</p>
+                    <button class="btn btn-blue" onclick="triggerAction('build-site')">🔧 Build Site</button>
                 </div>
             </div>
         </div>
@@ -1530,14 +1513,6 @@
                         onclick="scanTptStore()"
                         data-tip="Lance le scraper TPT pour actualiser products_tpt.js et featured_products.js">🔍 Scan
                         TPT</button>
-                </div>
-                <div class="action-card">
-                    <div class="icon">🎨</div>
-                    <h3>Regen ALL Images</h3>
-                    <p>Régénère TOUTES les images de TOUS les articles depuis la réserve Artistly</p><button
-                        class="btn btn-red" onclick="triggerAction('regen-all-images')"
-                        data-tip="⚠️ Régénère les 6 images (cover + 5 content) de chaque article — long!">🎨 Regen
-                        ALL</button>
                 </div>
             </div>
             <div class="section-title" style="margin-top:20px">📋 Pipeline de Build</div>
@@ -1686,7 +1661,7 @@
                 <h2>📋 Dernieres Executions</h2><button class="btn btn-sm" onclick="loadRuns()"
                     data-tip="Rafraichir la liste des executions">🔄</button>
             </div>
-            <p style="color:var(--text-dim);margin-bottom:14px;font-size:.82rem">10 dernieres executions GitHub Actions
+            <p style="color:var(--text-dim);margin-bottom:14px;font-size:.82rem">20 dernieres executions GitHub Actions
             </p>
             <div id="runsList"></div>
         </div>
@@ -1736,8 +1711,8 @@
                     <li><strong>Titre</strong> — Titre complet de l'article</li>
                     <li><strong>Cat</strong> — Categorie (Math, Logic, Visual Perception, etc.)</li>
                     <li><strong>Date</strong> — Date de publication</li>
-                    <li><strong>Cover</strong> — Image de couverture (1 = presente, 0 = manquante)</li>
-                    <li><strong>Imgs</strong> — Images de contenu (X/4 = X images sur 4 attendues)</li>
+                    <li><strong>Cover</strong> — Image de couverture (1 = presente, ⏳ = provisoire, 0 = manquante)</li>
+                    <li><strong>Imgs</strong> — Nombre d'images de contenu</li>
                     <li><strong>IG</strong> — Post Instagram genere (✅/❌)</li>
                     <li><strong>JSON</strong> — Fichier post JSON present (✅/❌)</li>
                     <li><strong>Status</strong> — Etat global (ok/warning/error)</li>
@@ -1761,7 +1736,7 @@
                 </ul>
                 <p><strong>Boutons :</strong></p>
                 <ul>
-                    <li><strong>🔍 Lancer le Scan</strong> — Analyse tous les articles (15-30 secondes)</li>
+                    <li><strong>🔍 Lancer le Scan</strong> — Analyse tous les articles (une minute environ)</li>
                     <li><strong>🖼️ Fix Images</strong> — Recompose les images manquantes depuis la reserve Artistly</li>
                     <li><strong>🏗️ Rebuild Blog</strong> — Reconstruit les pages blog avec les derniers articles</li>
                 </ul>
@@ -1769,38 +1744,8 @@
 
             <div class="guide-section">
                 <h3>⚡ Onglet Generator</h3>
-                <p>Declenchement a distance des workflows GitHub Actions :</p>
-                <table>
-                    <tr>
-                        <th>Bouton</th>
-                        <th>Action</th>
-                        <th>Description</th>
-                    </tr>
-                    <tr>
-                        <td>Keyword Article</td>
-                        <td><code>generate-keyword</code></td>
-                        <td>Genere 1 article SEO base sur le prochain mot-cle non utilise de
-                            <code>data/keywords.txt</code>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Product Article</td>
-                        <td><code>generate-product</code></td>
-                        <td>Genere 1 article review pour un produit TpT aleatoire non encore couvert</td>
-                    </tr>
-                    <tr>
-                        <td>Freebie Article</td>
-                        <td><code>generate-freebie</code></td>
-                        <td>Genere 1 article tutoriel pour un freebie aleatoire</td>
-                    </tr>
-                    <tr>
-                        <td>Batch Complet</td>
-                        <td><code>generate-batch</code></td>
-                        <td>Genere 3 articles d'un coup : 1 keyword + 1 product + 1 freebie</td>
-                    </tr>
-                </table>
-                <p><strong>Chaque article genere inclut :</strong> 1 image de couverture + 3 images de contenu + 1 post
-                    Instagram + SEO optimise + liens internes</p>
+                <p>La génération d'articles à distance est arrêtée depuis le 05/12/2026. Les articles sont écrits par Claude dans
+                    l'application de bureau (un par jour au plus), puis publiés. Les sujets se gèrent dans l'onglet <strong>Topics</strong>.</p>
             </div>
 
             <div class="guide-section">
@@ -1839,7 +1784,7 @@
                 <p>Verification automatique de l'integrite des fichiers :</p>
                 <ul>
                     <li>Verifie que chaque article HTML a son JSON, ses images, et son post Instagram</li>
-                    <li>Score 100% = aucun fichier manquant</li>
+                    <li>Score = part des articles en regle (une erreur compte 1, un avertissement 0,25)</li>
                     <li>Les problemes sont listes avec leur type (erreur, warning, info)</li>
                     <li><strong>Fix : Rebuild</strong> corrige la plupart des problemes automatiquement</li>
                 </ul>
@@ -1865,24 +1810,22 @@
 
             <div class="guide-section">
                 <h3>📋 Onglet Runs</h3>
-                <p>Historique des 10 dernieres executions GitHub Actions :</p>
+                <p>Historique des 20 dernieres executions GitHub Actions :</p>
                 <ul>
                     <li><strong>🟢</strong> = succes, <strong>🔴</strong> = echec, <strong>🟡</strong> = en cours</li>
                     <li>Cliquez ↗ pour voir les logs detailles sur GitHub</li>
-                    <li>Un run prend generalement 3-5 minutes pour un article et 8-12 minutes pour un batch</li>
+                    <li>Le nom indique le robot : produits TPT, annonce aux moteurs, mise en ligne, construction</li>
                 </ul>
             </div>
 
             <div class="guide-section">
                 <h3>📅 Workflow Quotidien Recommande</h3>
-                <ol style="padding-left:18px;font-size:.82rem;color:var(--text-dim);line-height:1.8">
-                    <li>Ouvrez le dashboard et verifiez l'<strong>Overview</strong></li>
-                    <li>Lancez un <strong>Batch (3 articles)</strong> depuis l'onglet Generator</li>
-                    <li>Attendez 8-12 min, suivez la progression dans l'onglet <strong>Runs</strong></li>
-                    <li>Verifiez les nouveaux articles dans l'onglet <strong>Articles</strong></li>
-                    <li>Lancez un <strong>Deep Scan</strong> pour verifier le SEO</li>
-                    <li>Si des images manquent, cliquez <strong>Fix Images</strong></li>
-                    <li>Verifiez le <strong>Health Score</strong> — objectif : 100%</li>
+                <ol style="padding-left:18px">
+                    <li>Ouvrez le dashboard et regardez l'<strong>Overview</strong> : visites, couvertures à remplacer, robots</li>
+                    <li>Onglet <strong>Runs</strong> : tous les robots doivent être verts</li>
+                    <li>Onglet <strong>Health</strong> : traitez les lignes rouges en premier</li>
+                    <li>Après un nouvel article, lancez <strong>Build Site</strong></li>
+                    <li>Une fois par semaine, lancez un <strong>Deep Scan</strong> (onglet Blog)</li>
                 </ol>
             </div>
 
@@ -1945,12 +1888,6 @@
 
         <div class="action-grid">
             <div class="action-card">
-                <div class="icon">📸</div>
-                <h3>Générer Instagram</h3>
-                <p>Regénère TOUS les posts Instagram (24 articles) avec le nouveau logo.</p>
-                <button class="btn btn-brand" onclick="triggerAction('instagram-batch')" id="btnIg">🚀 Lancer</button>
-            </div>
-            <div class="action-card">
                 <div class="icon">🖼️</div>
                 <h3>Fix Images Manquantes</h3>
                 <p>Scanne et régénère uniquement les images manquantes.</p>
@@ -1987,7 +1924,8 @@
     </div>
     <div class="toast" id="toast"></div>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+    <script src="admin-data.js"></script>
     <script>
         const API = "https://admin-api.littlesmartgenius.com"; let TOKEN = "", pendingSlug = "";
 
@@ -2043,8 +1981,11 @@
                 localStorage.setItem('lsg_token', p);
                 localStorage.setItem('lsg_user', u);
                 refreshAll();
-            }).catch(() => {
-                document.getElementById('loginError').style.display = 'block';
+            }).catch(e => {
+                const err = document.getElementById('loginError');
+                err.style.display = 'block';
+                if (e.status !== 401) { TOKEN = ''; err.textContent = 'Service indisponible (' + e.message + '). Votre mot de passe n\'est pas en cause : réessayez dans un instant.'; return }
+                err.textContent = 'Identifiants refusés';
                 const s = getLockoutState();
                 s.fails = (s.fails || 0) + 1;
                 const lockSec = getLockoutSeconds(s.fails);
@@ -2062,7 +2003,7 @@
             const s = localStorage.getItem('lsg_token');
             const u = localStorage.getItem('lsg_user');
             if (u) document.getElementById('loginUser').value = u;
-            if (s) { TOKEN = s; api('stats').then(() => { document.getElementById('loginOverlay').style.display = 'none'; document.getElementById('app').style.display = 'block'; refreshAll() }).catch(() => localStorage.removeItem('lsg_token')) }
+            if (s) { TOKEN = s; api('stats').then(() => { document.getElementById('loginOverlay').style.display = 'none'; document.getElementById('app').style.display = 'block'; refreshAll() }).catch(e => { if (e.status === 401) { localStorage.removeItem('lsg_token'); return } const err = document.getElementById('loginError'); err.style.display = 'block'; err.textContent = 'Service indisponible (' + e.message + '). Rechargez la page dans un instant.' }) }
         })();
 
         // ═══════ API ═══════
@@ -2080,7 +2021,7 @@
             const res = await fetch(`${API}?${urlArgs.toString()}`, options);
             if (!res.ok) {
                 const e = await res.json().catch(() => ({}));
-                throw new Error(e.error || `HTTP ${res.status}`);
+                throw Object.assign(new Error(e.error || `HTTP ${res.status}`), { status: res.status });
             }
             return res.json();
         }
@@ -2089,7 +2030,19 @@
         document.getElementById("tabsBar").addEventListener("click", e => { const tab = e.target.closest(".tab"); if (!tab) return; const name = tab.dataset.tab; document.querySelectorAll(".tab").forEach(t => t.classList.remove("active")); document.querySelectorAll(".panel").forEach(p => p.classList.remove("active")); tab.classList.add("active"); document.getElementById(`panel-${name}`).classList.add("active"); const loads = { articles: loadArticles, health: loadHealth, topics: () => { loadTopics(); loadKeywordsEditor() }, backups: loadSnapshots, runs: loadRuns, media: loadMediaStats, gallery: loadGallery }; if (loads[name] && !document.getElementById(`panel-${name}`).dataset.loaded) { loads[name](); document.getElementById(`panel-${name}`).dataset.loaded = "1" } });
 
         // ═══════ REFRESH ALL ═══════
-        async function refreshAll() { try { const [stats, health] = await Promise.all([api("stats"), api("health")]); renderStats(stats); renderHealthOverview(health) } catch (e) { toast("Erreur: " + e.message, "error") } }
+        async function refreshAll() {
+            const [stats, sante] = await Promise.allSettled([api("stats"), LSGData.sante()]);
+            if (stats.status === "fulfilled") renderStats(stats.value); else toast("Statistiques indisponibles : " + stats.reason.message, "error");
+            if (sante.status === "fulfilled") renderHealthOverview(sante.value); else toast("Fichiers du site illisibles : " + sante.reason.message, "error");
+        }
+        // Le service version 2 annonce apiVersion >= 2. Avant elle, "corriger le SEO" et "supprimer" reecrivent
+        // les fichiers avec un texte abime (accents, tirets, emojis) : ces actions restent bloquees.
+        let SERVICE = 1;
+        function ecritureSure(action) {
+            if (SERVICE >= 2) return true;
+            toast(`⛔ ${action} : action bloquée. La version en ligne du service abîme le texte des pages ; elle attend sa mise à jour (Cloudflare).`, "error");
+            return false;
+        }
 
         // ═══════ STATS & CUSTOM CHART ═══════
         let ga4Chart = null;
@@ -2098,6 +2051,7 @@
             if (!ctx) return;
             const visitorsData = [data.day?.visitors || 0, data.week?.visitors || 0, data.month?.visitors || 0];
             const viewsData = [data.day?.views || 0, data.week?.views || 0, data.month?.views || 0];
+            if (typeof Chart === "undefined") { ctx.replaceWith(Object.assign(document.createElement("p"), { textContent: "Graphique indisponible (bibliothèque non chargée). Les chiffres restent justes." })); return }
 
             Chart.defaults.color = '#94a3b8';
             Chart.defaults.font.family = "'Inter', sans-serif";
@@ -2131,6 +2085,9 @@
         }
 
         function renderStats(d) {
+            SERVICE = d.apiVersion || 1;
+            const ga = document.getElementById("ga4Erreur"), errGa = d.analytics?.error || (d.analytics ? "" : "aucune donnée reçue");
+            ga.style.display = errGa ? "block" : "none"; ga.textContent = errGa ? "⚠️ Google Analytics ne répond pas : " + errGa : "";
             if (d.analytics && !d.analytics.error) {
                 document.getElementById("s-day-vis").textContent = (d.analytics.day?.visitors || 0).toLocaleString();
                 document.getElementById("s-day-views").textContent = (d.analytics.day?.views || 0).toLocaleString();
@@ -2170,14 +2127,13 @@
                 console.error("GA4 Realtime Error:", d.realtime.error);
             }
 
-            document.getElementById("s-articles").textContent = d.articles;
-            document.getElementById("s-images").textContent = d.images;
-            document.getElementById("s-ig").textContent = d.instagram;
+            document.getElementById("s-articles").textContent = d.articles; // images et Instagram : renderHealthOverview (liste complete)
             document.getElementById("s-kw").textContent = d.topics?.keyword?.total ? `${d.topics.keyword.total - d.topics.keyword.used}/${d.topics.keyword.total}` : "—";
-            if (d.schedule) { document.getElementById("s-week").textContent = d.schedule.week; document.getElementById("s-rate").textContent = `${d.schedule.articlesPerDay} articles/jour` }
-            const grid = document.getElementById("categoriesGrid"); grid.innerHTML = "";
+            if (d.schedule) { document.getElementById("s-week").textContent = d.schedule.week; document.getElementById("s-rate").textContent = "depuis le lancement" }
+            const grid = document.getElementById("categoriesGrid"); let cartes = "";
             const colors = ["orange", "blue", "purple", "green", "cyan", "pink", "red"]; let i = 0;
-            for (const [cat, n] of Object.entries(d.categories || {}).sort((a, b) => b[1] - a[1])) { grid.innerHTML += `<div class="stat-card ${colors[i % colors.length]}"><div class="stat-label">${esc(cat)}</div><div class="stat-value">${n}</div></div>`; i++ }
+            for (const [cat, n] of Object.entries(d.categories || {}).sort((a, b) => b[1] - a[1])) { cartes += `<div class="stat-card ${colors[i % colors.length]}"><div class="stat-label">${esc(cat)}</div><div class="stat-value">${n}</div></div>`; i++ }
+            grid.innerHTML = cartes;
 
             // === GEO DATA ===
             if (d.geo) { renderGeoData(d.geo); }
@@ -2257,29 +2213,28 @@
                 `;
             }
         }
-        function renderHealthOverview(d) { document.getElementById("s-health").textContent = d.score + "%"; document.getElementById("s-issues").textContent = d.issueCount }
+        function renderHealthOverview(d) { document.getElementById("s-articles").textContent = d.totalArticles; document.getElementById("s-images").textContent = d.totalImages; document.getElementById("s-ig").textContent = d.totalInstagram; document.getElementById("s-health").textContent = d.score + "%"; document.getElementById("s-issues").textContent = d.issueCount }
 
         // ═══════ ARTICLES ═══════
         async function loadArticles() {
             const tbody = document.getElementById("articlesTbody");
             tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:30px"><div class="spinner"></div></td></tr>';
             try {
-                const d = await api("articles");
-                document.getElementById("articleCount").textContent = d.total; tbody.innerHTML = "";
+                const d = await LSGData.articles();
+                document.getElementById("articleCount").textContent = d.total; let lignes = "";
                 d.articles.forEach(a => {
                     const sc = a.health === "ok" ? "badge-ok" : a.health === "warning" ? "badge-warn" : "badge-error";
                     const st = a.health === "ok" ? "✅" : a.health === "warning" ? "⚠️" : "❌";
-                    const dt = a.date ? a.date.substring(0, 20) : "—";
-                    tbody.innerHTML += `<tr>
+                    const dt = a.iso_date ? new Date(a.iso_date).toLocaleDateString("fr-FR") : esc(a.date || "—");
+                    lignes += `<tr>
             <td style="max-width:300px"><strong>${esc(a.title || a.slug)}</strong></td>
             <td><span class="badge badge-cat">${esc(a.category || "—")}</span></td>
             <td style="white-space:nowrap;font-size:.72rem">${dt}</td>
-            <td>${a.coverCount || 0}</td><td>${a.contentImgCount || 0}/5</td>
+            <td>${a.coverPending ? "⏳" : a.coverCount || 0}</td><td>${a.contentImgCount || 0}</td>
             <td>${a.hasInstagram ? "✅" : "❌"}</td><td>${a.hasPost ? "✅" : "❌"}</td>
             <td><span class="badge ${sc}">${st}</span></td>
             <td style="white-space:nowrap">
                 <a href="${esc(a.viewUrl)}" target="_blank" class="btn btn-blue btn-sm" data-tip="Voir l'article dans un nouvel onglet">👁️</a>
-                <button class="btn btn-green btn-sm" onclick="regenArticle('${esc(a.slug)}')" data-tip="Regenerer l'article complet (contenu + images)">🔄</button>
                 <button class="btn btn-cyan btn-sm" onclick="regenImages('${esc(a.slug)}')" data-tip="Regenerer uniquement les images de cet article">🖼️</button>
                 <button class="btn btn-purple btn-sm" onclick="scanSingle('${esc(a.slug)}')" data-tip="Analyse SEO approfondie">🔍</button>
                 <button class="btn btn-sm" style="background:#F59E0B;color:#fff" onclick="fixSeo('${esc(a.slug)}')" data-tip="Auto-corriger les problemes SEO (titre, meta desc, H1 multiples)">🔧</button>
@@ -2287,11 +2242,13 @@
                 <button class="btn btn-red btn-sm" onclick="askDelete('${esc(a.slug)}')" data-tip="Supprimer l'article et ses fichiers">🗑️</button>
             </td></tr>`;
                 });
+                tbody.innerHTML = lignes;
             } catch (e) { tbody.innerHTML = `<tr><td colspan="9" style="color:var(--red);text-align:center">${esc(e.message)}</td></tr>` }
         }
 
         // ═══════ FIX SEO ═══════
         async function fixSeo(slug) {
+            if (!ecritureSure("Corriger le SEO")) return;
             if (!confirm(`Corriger automatiquement les problemes SEO de "${slug}" ?`)) return;
             toast(`🔧 Fix SEO en cours: ${slug}...`, "info");
             try {
@@ -2320,18 +2277,11 @@
         }
 
         // ═══════ DELETE ═══════
-        function askDelete(slug) { pendingSlug = slug; document.getElementById("deleteSlugName").textContent = slug; document.getElementById("deleteModal").classList.add("show") }
+        function askDelete(slug) { if (!ecritureSure("Supprimer l'article")) return; pendingSlug = slug; document.getElementById("deleteSlugName").textContent = slug; document.getElementById("deleteModal").classList.add("show") }
         function closeModal() { document.getElementById("deleteModal").classList.remove("show"); pendingSlug = "" }
         async function confirmDelete() { if (!pendingSlug) return; const btn = document.getElementById("confirmDeleteBtn"); btn.innerHTML = '<div class="spinner"></div>'; btn.disabled = true; try { const r = await api("delete", { slug: pendingSlug }, "DELETE"); let msg = `✅ ${r.totalDeleted} fichiers supprimes.`; if (r.buildTriggered) msg += " Rebuild automatique lance !"; toast(msg, "success"); closeModal(); loadArticles(); refreshAll() } catch (e) { toast("❌ " + e.message, "error") } btn.innerHTML = "🗑️ Supprimer"; btn.disabled = false }
 
         // ═══════ REGENERATION ═══════
-        async function regenArticle(slug) {
-            if (!confirm(`Regenerer l'article "${slug}" ? Cela va recreer le contenu et les images.`)) return;
-            try {
-                await api('generate', { type: 'regenerate-article', slug: slug });
-                toast(`✅ Regeneration de "${slug}" lancee ! Suivez dans Runs.`, 'success');
-            } catch (e) { toast('❌ ' + e.message, 'error') }
-        }
         async function regenImages(slug) {
             if (!confirm(`Regenerer les images de "${slug}" ?`)) return;
             try {
@@ -2342,9 +2292,9 @@
 
         // ═══════ TRIGGER WORKFLOW ═══════
         async function triggerAction(action) {
-            const labels = { "generate-keyword": "Generer 1 keyword", "generate-product": "Generer 1 product", "generate-freebie": "Generer 1 freebie", "generate-batch": "Batch (3 articles)", "build-site": "Rebuild site complet", "full-rebuild": "Full rebuild + maintenance", "fix-images": "Regenerer images manquantes", "maintenance-scan": "Maintenance scan" };
+            const labels = { "build-site": "Rebuild site complet", "full-rebuild": "Full rebuild + maintenance", "fix-images": "Regenerer images manquantes", "maintenance-scan": "Maintenance scan", "comprehensive-repair": "Reparation complete des articles" };
             if (!confirm(`Lancer: "${labels[action] || action}" ?`)) return;
-            try { await api("generate", { type: action }, "POST"); toast(`✅ "${labels[action]}" declenche ! Voir onglet Runs.`, "success") } catch (e) { toast("❌ " + e.message, "error") }
+            try { await api("generate", { type: action }, "POST"); toast(`✅ "${labels[action] || action}" declenche ! Voir onglet Runs.`, "success") } catch (e) { toast("❌ " + e.message, "error") }
         }
 
         async function scanTptStore() {
@@ -2363,10 +2313,10 @@
             const btn = document.getElementById("deepScanBtn");
             const out = document.getElementById("deepScanResults");
             btn.innerHTML = '<div class="spinner"></div> Scan en cours...'; btn.disabled = true;
-            out.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-dim)"><div class="spinner"></div><p style="margin-top:12px">Analyse de chaque article (15-30 secondes)...</p></div>';
+            out.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-dim)"><div class="spinner"></div><p style="margin-top:12px">Lecture de chaque page du site (une minute environ)...</p></div>';
             document.getElementById("blogStatsGrid").style.display = "none";
             try {
-                const d = await api("deep-scan"); globalSeoList = d.articles;
+                const d = await LSGData.analyse(null, (n, t) => { btn.textContent = `Analyse ${n}/${t}`; }); globalSeoList = d.articles;
                 // Summary cards
                 document.getElementById("blogStatsGrid").style.display = "grid";
                 document.getElementById("b-seo").textContent = d.avgSeoScore + "%";
@@ -2433,7 +2383,7 @@
         async function scanSingle(slug) {
             toast("🔍 Scan de " + slug + "...", "success");
             try {
-                const d = await api("deep-scan", { slug });
+                const d = await LSGData.analyse([slug]);
                 if (d.articles && d.articles[0]) {
                     // Switch to blog tab and show result
                     document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
@@ -2474,14 +2424,14 @@
         async function loadHealth() {
             const el = document.getElementById("healthScore"); el.textContent = "..."; el.className = "health-score";
             try {
-                const d = await api("health");
+                const d = await LSGData.sante(true);
                 el.textContent = d.score + "%"; el.className = "health-score " + (d.score >= 90 ? "good" : d.score >= 70 ? "ok" : "bad");
                 document.getElementById("h-articles").textContent = d.totalArticles; document.getElementById("h-posts").textContent = d.totalPosts;
                 document.getElementById("h-images").textContent = d.totalImages; document.getElementById("h-ig").textContent = d.totalInstagram;
                 document.getElementById("h-issues").textContent = d.issueCount;
                 const list = document.getElementById("issueList"), noI = document.getElementById("noIssues"); list.innerHTML = "";
                 if (!d.issues.length) { noI.style.display = "block" }
-                else { noI.style.display = "none"; d.issues.forEach(i => { const icon = i.type === "error" ? "🔴" : i.type === "warning" ? "🟡" : "🔵"; list.innerHTML += `<li class="issue-item"><span>${icon}</span><span>${esc(i.msg)}</span><span class="badge badge-info" style="margin-left:auto">${esc(i.cat)}</span></li>` }) }
+                else { noI.style.display = "none"; let lis = ""; d.issues.slice(0, 400).forEach(i => { const icon = i.type === "error" ? "🔴" : i.type === "warning" ? "🟡" : "🔵"; lis += `<li class="issue-item"><span>${icon}</span><span>${esc(i.msg)}</span><span class="badge badge-info" style="margin-left:auto">${esc(i.cat)}</span></li>` }); if (d.issues.length > 400) lis += `<li class="issue-item">… et ${d.issues.length - 400} autres, moins urgents</li>`; list.innerHTML = lis }
             } catch (e) { el.textContent = "ERR"; el.className = "health-score bad"; toast("Erreur: " + e.message, "error") }
         }
 
@@ -2489,7 +2439,7 @@
         async function loadTopics() {
             const c = document.getElementById("topicsContainer"); c.innerHTML = '<div style="text-align:center;padding:30px"><div class="spinner"></div></div>';
             try {
-                const d = await api("topics"); let h = "";
+                const d = await LSGData.sujets(); let h = "";
                 // Keywords section
                 h += `<div class="topic-section"><h3>🔍 Keywords (${d.remaining.keywordCount} restants / ${d.allKeywords.length} total)</h3><div class="topic-tags">`;
                 const usedKW = new Set(d.used.keyword || []); d.allKeywords.forEach(k => { h += `<span class="topic-tag ${usedKW.has(k) ? 'used' : ''}">${esc(k)}</span>` });
@@ -2527,8 +2477,8 @@
                         <td style="text-align:center">${s.images}</td>
                         <td style="white-space:nowrap">
                             <a href="https://api.github.com/repos/${esc(s.downloadUrl?.split('/repos/')[1] || '')}" target="_blank" class="btn btn-blue btn-sm" data-tip="Télécharger le ZIP complet de ce snapshot" onclick="event.preventDefault(); downloadSnapshot('${esc(s.tag)}')">⬇️</a>
-                            <button class="btn btn-sm" style="background:#F59E0B;color:#fff" onclick="restoreSnapshot('${esc(s.tag)}','${esc(s.name)}')" data-tip="Restaurer le site à cet état (crée un backup de sécurité automatiquement)">🔄</button>
-                            <button class="btn btn-red btn-sm" onclick="deleteSnapshot('${esc(s.tag)}','${esc(s.name)}')" data-tip="Supprimer définitivement ce snapshot">🗑️</button>
+                            <button class="btn btn-sm" style="background:#F59E0B;color:#fff" data-tag="${attr(s.tag)}" data-nom="${attr(s.name)}" onclick="restoreSnapshot(this.dataset.tag, this.dataset.nom)" data-tip="Restaurer le site à cet état (crée un backup de sécurité automatiquement)">🔄</button>
+                            <button class="btn btn-red btn-sm" data-tag="${attr(s.tag)}" data-nom="${attr(s.name)}" onclick="deleteSnapshot(this.dataset.tag, this.dataset.nom)" data-tip="Supprimer définitivement ce snapshot">🗑️</button>
                         </td>
                     </tr>`;
                 });
@@ -2584,19 +2534,11 @@
 
             // Display-friendly names for each workflow action
             const actionLabels = {
-                'generate-batch': '📝 Génération batch',
-                'generate-keyword': '🔑 Génération par keyword',
-                'generate-product': '🛍️ Génération produit',
-                'generate-freebie': '🎁 Génération freebie',
                 'build-site': '🏗️ Build du site',
                 'full-rebuild': '🔄 Rebuild complet',
                 'fix-images': '🖼️ Fix / Regen images',
                 'maintenance-scan': '🔍 Maintenance scan',
-                'regenerate-article': '♻️ Regénérer article',
                 'comprehensive-repair': '🛠️ Réparation complète',
-                'humanize': '✍️ Humanisation articles',
-                'regen-all-images': '🎨 Regen toutes les images',
-                'instagram-batch': '📸 Instagram batch'
             };
             const eventLabels = {
                 'workflow_dispatch': '🖱️ Manuel',
@@ -2610,6 +2552,8 @@
                 for (const [key, label] of Object.entries(actionLabels)) {
                     if (title.includes(key)) return label;
                 }
+                const robots = { "Scan TPT Store": "🛒 Produits et prix TPT", "IndexNow Auto Submit": "📡 Annonce aux moteurs (IndexNow)", "Deploy to GitHub Pages": "🚀 Mise en ligne du site", "Daily Auto-Blog V6": "🏗️ Construction du site" };
+                if (robots[r.name]) return robots[r.name];
                 // Fallback: check event type
                 if (r.event === 'schedule') return '🕐 Exécution programmée (cron)';
                 if (r.event === 'push') return '📤 Déclenché par push';
@@ -2634,7 +2578,7 @@
         // ═══════ KEYWORDS EDITOR ═══════
         async function loadKeywordsEditor() {
             try {
-                const d = await api('topics');
+                const d = await LSGData.sujets();
                 const ta = document.getElementById('kwTextarea');
                 // Build content from allKeywords
                 if (d.allKeywords && d.allKeywords.length > 0) {
@@ -2684,6 +2628,7 @@
 
         let globalSeoList = [];
         async function bulkFixSeo() {
+            if (!ecritureSure("Corriger tout le SEO")) return;
             const fixable = globalSeoList.filter(a => (a.seo && a.seo.issues && a.seo.issues.length > 0));
             if (!confirm(`Corriger automatiquement ${fixable.length} articles ?`)) return;
             toast("Bulk fixing started... please wait.", "info");
@@ -2697,6 +2642,7 @@
         }
 
         // ═══════ UTILS ═══════
+        function attr(s) { return esc(s).replace(/"/g, "&quot;").replace(/'/g, "&#39;") }
         function esc(s) { if (!s) return ""; const d = document.createElement("div"); d.textContent = s; return d.innerHTML }
         function toast(msg, type = "success") { const t = document.getElementById("toast"); t.textContent = msg; t.className = `toast show ${type}`; setTimeout(() => t.className = "toast", 4000) }
 
@@ -2717,36 +2663,13 @@
         // ═══════ MEDIA PANEL ═══════
         async function loadMediaStats() {
             try {
-                const r = await api("stats");
-                // stats returns { instagram: N, images: N, articles: N }
-                document.getElementById("igCount").textContent = r.instagram || 0;
-                document.getElementById("thumbCount").textContent = r.images || 0;
+                const r = LSGData.compter(await LSGData.index());
+                document.getElementById("igCount").textContent = r.totalInstagram;
+                document.getElementById("thumbCount").textContent = r.totalThumbs;
             } catch (e) {
                 document.getElementById("igCount").textContent = "?";
                 document.getElementById("thumbCount").textContent = "?";
             }
-        }
-
-        async function runMediaAction(type) {
-            const btn = document.getElementById(type === 'instagram' ? 'btnIg' : 'btnThumb');
-            const log = document.getElementById('mediaLog');
-            btn.disabled = true;
-            btn.innerHTML = '<span class="spinner"></span> En cours...';
-            log.style.display = 'block';
-            log.innerHTML = `<p>⏳ Lancement via GitHub Actions: ${type}...</p>`;
-
-            try {
-                // Trigger via GitHub Actions workflow (same as Build tab)
-                const action = type === 'instagram' ? 'fix-images' : 'build-site';
-                const r = await api("generate", { type: action }, "POST");
-                log.innerHTML += `<p style="color:var(--green)">✅ Workflow "${action}" déclenché ! Suivez dans l'onglet Runs.</p>`;
-                toast(`${type === 'instagram' ? 'Instagram / Images' : 'Build + Thumbnails'} workflow lancé!`, "success");
-            } catch (e) {
-                log.innerHTML += `<p style="color:var(--red)">❌ Erreur: ${e.message}</p>`;
-                toast("Erreur: " + e.message, "error");
-            }
-            btn.disabled = false;
-            btn.innerHTML = '🚀 Lancer';
         }
 
         // ═══════ GALLERY PANEL ═══════
@@ -2756,9 +2679,10 @@
 
             try {
                 // Use 'articles' API which returns enriched article objects
-                const r = await api("articles");
+                const r = await LSGData.articles();
                 const articles = r.articles || [];
                 if (!articles.length) { container.innerHTML = '<p>Aucun article trouvé.</p>'; return }
+                const lot = document.createDocumentFragment();
 
                 container.innerHTML = '';
                 articles.forEach((art, idx) => {
@@ -2815,7 +2739,7 @@
                     window.galleryImagesMap[slug] = articleImages;
 
                     card.innerHTML = `
-                        <div class="scan-header" onclick="this.parentElement.querySelector('.gallery-detail').classList.toggle('show')">
+                        <div class="scan-header">
                             <h4>${idx + 1}. ${title}</h4>
                             <div style="display:flex;gap:6px;align-items:center">
                                 <span class="badge badge-info">${totalImages} img</span>
@@ -2824,7 +2748,10 @@
                                 <span class="badge ${health === 'ok' ? 'badge-ok' : health === 'warning' ? 'badge-warn' : 'badge-error'}">${health}</span>
                             </div>
                         </div>
-                        <div class="gallery-detail" style="display:none;padding-top:12px">
+                        <div class="gallery-detail" style="display:none;padding-top:12px"></div>`;
+                    const detail = card.lastElementChild;
+                    card.firstElementChild.addEventListener("click", () => {
+                        if (!detail.childElementCount) detail.innerHTML = `
                             <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px">
                                 ${coverUrl ? `
                                 <div style="text-align:center">
@@ -2834,17 +2761,18 @@
                                         <button class="btn btn-sm btn-purple" onclick="event.stopPropagation();regenerateImage('${slug}','cover',0)">🎨 Regénérer</button>
                                     </div>
                                 </div>
-                                ` : '<div style="text-align:center;padding:20px;color:var(--red)">❌ Pas de cover</div>'}
+                                ` : '<div style="text-align:center;padding:20px;color:var(--red)">${art.coverPending ? "⏳ Couverture provisoire : à créer" : "❌ Pas de cover"}</div>'}
                                 ${contentImgsHtml}
                             </div>
                             <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
                                 <a href="${viewUrl}" target="_blank" class="btn btn-blue btn-sm">👁️ Voir article</a>
                                 <button class="btn btn-green btn-sm" onclick="event.stopPropagation();regenGalleryImages('${slug}')">🖼️ Regénérer toutes</button>
-                            </div>
-                        </div>
-                    `;
-                    container.appendChild(card);
+                            </div>`;
+                        detail.classList.toggle("show");
+                    });
+                    lot.appendChild(card);
                 });
+                container.appendChild(lot);
 
                 // Add show/hide CSS
                 if (!document.getElementById('galleryToggleCSS')) {
@@ -3005,7 +2933,7 @@
                         // Ignore pre-warm errors
                     }
 
-                    setTimeout(() => loadGallery(), 3000);
+                    setTimeout(async () => { await LSGData.index(true).catch(() => { }); loadGallery(); }, 3000);
                 }
             } catch (e) {
                 toast(`❌ Erreur: ${e.message}`, "error");
@@ -3105,6 +3033,5 @@
             if (e.key === 'ArrowRight') lightboxNext();
         }
     </script>
-    <div id="toast" class="toast"></div>
 </body>
 </html>
