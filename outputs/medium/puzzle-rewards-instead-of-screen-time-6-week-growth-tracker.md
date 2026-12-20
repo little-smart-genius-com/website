@@ -1,28 +1,32 @@
 # Puzzle Rewards Instead of Screen Time: 6-Week Growth Tracker
 
-*By Little Smart Genius · Little Smart Genius*
+*By Little Smart Genius*
 
 ---
 
 ![Featured Image](https://littlesmartgenius.com/images/og/puzzle-rewards-instead-of-screen-time-6-week-growth-tracker.jpg)
 
-You know that moment when your child walks through the door after a long school day, and the first thing they reach for is a tablet? I see this every week in my workshop. A kid trudges in, visibly frustrated, and flops onto the mat. But instead of handing them a screen, I hand them a wooden shape sorter or a simple floor puzzle. Within ten minutes, something shifts. They stop sighing and start muttering, “Where does this piece go…?”
+Here is how to use puzzles as rewards instead of screen time: offer a short puzzle session as the thing your child earns, record it on a simple 6-week sheet, and let your child choose the picture. It suits ages 4 to 12 and gives a child the chance to practice patience, spatial thinking and finger control.
 
-That quiet focus is worth more than any glowing screen. If you’ve been wondering how to use puzzles as rewards instead of screen time, you’re in the right place. We’ve created a **6-Week Growth Tracker** that replaces passive scrolling with active problem-solving. And the best part? It works for kids aged 4 to 12.
+Nothing here promises a particular result. The tracker only helps you notice what your child can do in week 1 and in week 6, so you can pick the next puzzle with care.
 
-**Why puzzle-based rewards beat screen time every time.** Screens offer instant gratification—a quick hit of dopamine with zero effort. Puzzles do the opposite. They demand patience, spatial reasoning, and fine motor control. When your child completes a 24-piece animal puzzle or fits the last tangram shape, they earn a real sense of accomplishment. That feeling doesn’t fade after a video ends. It builds confidence. Our tracker turns each completed puzzle into a **tangible milestone**, so your child sees their progress grow week by week. You’ll notice better hand-eye coordination, longer attention spans, and fewer meltdowns when it’s time to put the screen away.
+**Using puzzles as rewards instead of screen time: the basic swap.** A reward works when your child looks forward to it and can earn it on a clear schedule. A puzzle session with you beside the table can meet both conditions, because your child picks the picture and you give your full attention.
 
-**Here’s the secret most parents miss: celebration.** Too many of us push kids to finish tasks without pausing to acknowledge the effort. We say, “Good job,” and move on. But that’s like watering a plant once and expecting it to bloom. The 6-Week Growth Tracker includes built-in reward checkpoints. Every time your child completes a puzzle, they earn a sticker or a checkmark. After three puzzles, they unlock a special “Puzzle Champion” badge. After six, they get to choose a new puzzle from your stash. This keeps momentum high without relying on screen-based bribes. You’re teaching them that **effort itself is the reward**.
+**Choosing puzzles by age.** Pick a puzzle your child can finish in one or two sessions, so success arrives early.
 
-I know what you’re thinking: “But my kid will whine for the tablet anyway.” That’s normal. The first week might feel like a battle. But stick with it. By week two, most children start choosing the puzzle box on their own. By week six, you’ll hear them say, “Can I do one more before dinner?” That’s the big brain reframe happening right in your living room.
+**The 6-week tracker.** Draw this table on a sheet of paper and keep it on the fridge. Each week has 3 sessions of 15 minutes.
 
-**Ready to replace the screen struggle with something better?** The full article breaks down exactly how to set up your 6-Week Growth Tracker, including which puzzles work best for each age group and how to handle the inevitable pushback. You’ll also get a free printable tracker sheet to hang on your fridge. Click through to read the complete guide—your child’s next favorite reward is waiting in a cardboard box, not a glowing screen.
+**A 15-minute puzzle session you can copy.** The steps add up to 15 minutes: 2, 10 and 3. When your child gets stuck, try short prompts such as "Which piece has a flat side?", "Turn it a quarter turn" or "Where else in the picture is there red?"
+
+**Celebrating progress and keeping interest.** Celebrate the effort, not only the finished picture. A sticker on the tracker, a short certificate or a photo of the finished puzzle all work, and you can browse printable extras on the Little Smart Genius downloads page.
+
+**Your next step.** Pick one puzzle in your child's piece range, write the 6 weeks on a sheet of paper and plan the first 15-minute session for tonight.
 
 ---
 
 ## 📖 Read the Full Article
 
-Want the complete guide with printable resources, step-by-step activities, and expert tips?
+Want the complete guide with printable resources and step-by-step activities?
 
 **👉 [Read the full article on Little Smart Genius](https://littlesmartgenius.com/articles/puzzle-rewards-instead-of-screen-time-6-week-growth-tracker.html)**
 
@@ -32,13 +36,13 @@ Want the complete guide with printable resources, step-by-step activities, and e
 
 | Resource | Link |
 |----------|------|
-| 📚 **Education Blog** — 100+ expert articles on child development | [Visit the Blog](https://littlesmartgenius.com/blog/) |
+| 📚 **Education Blog** — articles on learning activities for kids | [Visit the Blog](https://littlesmartgenius.com/blog/) |
 | 🎁 **Free Resources** — Download printable worksheets and activities | [Get Freebies](https://littlesmartgenius.com/freebies.html) |
 | ⭐ **Premium Products** — Full activity books and curriculum bundles | [Browse Products](https://littlesmartgenius.com/products.html) |
 | 🌐 **Website** — Your one-stop shop for early learning resources | [littlesmartgenius.com](https://littlesmartgenius.com) |
 
 ---
 
-*Little Smart Genius creates printable educational resources — worksheets, puzzles, and activity books — designed to make learning fun for children aged 3–10. All resources are crafted by experienced educators and child development specialists.*
+*Little Smart Genius creates printable educational resources — worksheets, puzzles, and activity books — designed to make learning fun for children aged 3–10.*
 
 *Originally published on [littlesmartgenius.com](https://littlesmartgenius.com)*

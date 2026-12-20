@@ -6,17 +6,21 @@
 
 ![Featured Image](https://littlesmartgenius.com/images/og/unlock-neurodiverse-potential-with-word-scrambles.jpg)
 
-**Pedagogical Goal &amp; Why This Works for Neurodiverse Learners.** A word scramble for kids is a page of jumbled letters that a child rearranges into real words. It practices spelling and cognitive flexibility, which is the ability to shift between different ways of thinking about the same problem, and this version is built with neurodiverse learners in mind.
+A word scramble for kids is a page of jumbled letters that a child rearranges into real words. It suits ages 4 to 12 and gives a child the chance to practice spelling, letter patterns and trying more than one arrangement. This guide shows how to set up a page, how to adjust it for children who work in different ways, and how to keep the session calm for both of you.
 
-**Materials Needed &amp; Neurodiversity-Friendly Preparation.** Gathering your materials takes about 2 minutes. How you set them up matters more.
+**How a word scramble for kids works, with a sample page.** Every scramble hides a target word, and a few letter sets make more than one real word, so accept any real word that uses every letter.
 
-**Step-by-Step Activity Instructions with Built-In Adaptations.** Here is exactly how to use this word scramble for kids, with adaptations built in.
+**Set up the page so starting is easy.** A few minutes of preparation prevents most frustration. Gather these items:
 
-**Age-Specific Tips: Tailoring for Developmental Stages &amp; Neurotypes.** One-size-fits-all activities leave many neurodiverse kids behind. A 7-year-old with autism and a neurotypical 7-year-old may need different tools, so adjust for age and for temperament.
+**A five-step routine for the first session.** When your child gives up after 30 seconds, change the task before pushing harder. Give the first letter, or offer two possible answers to choose between.
 
-**Creative Variations &amp; Extensions for Sustained Engagement.** A standard word scramble for kids is only the starting point. Tailoring it to your child's unique brain is where the activity gets interesting.
+**Adjusting the activity for different ways of working.** Every child is different, so treat these ideas as things to try, not rules. The page stays the same while your approach changes.
 
-**Your FREE Neurodiversity-Inclusive Word Scramble Download.** Your go-to, neurodiversity-friendly resource is right here.
+**Age guide for children from 4 to 12.** Focus on sound and play. Draw a quick sun beside NUS so the picture connects the letters to something real.
+
+**Build a themed scramble from your child's interests.** Interest keeps children going, so build a page around a favorite topic. If your child loves space, here is a quick method:
+
+**Your next step.** Choose a day this week, set aside 10 minutes and print one page. For more printable activities to try afterward, browse our full library of printable activities.
 
 ---
 

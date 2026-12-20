@@ -1,30 +1,30 @@
 # Kakurasu for Kids Age 5: Free Mental Math Logic Puzzle
 
-*By Little Smart Genius · Little Smart Genius*
+*By Little Smart Genius*
 
 ---
 
 ![Featured Image](https://littlesmartgenius.com/images/og/kakurasu-kids-5-free-logic-puzzle-strengthens-mental-math.jpg)
 
-I remember the exact moment I realized my five-year-old was ready for something more than counting apples. She lined up her stuffed animals, gave each one a number, and started adding them in her head. That’s when I knew—she craved a challenge, but everything labeled “math” made her groan. That’s how we stumbled into Kakurasu, and honestly? It changed everything.
+**What kakurasu for kids is, and why age 5 can try it.** Kakurasu for kids is a grid puzzle where a child shades squares so that each row and each column adds up to a target number.
 
-Here’s the surprising truth: five-year-olds love rules. They want to feel capable, to solve something that feels like a secret code. Kakurasu delivers exactly that. Imagine a small 5x5 grid with numbers along the top and side. Your child’s job is to color certain rows blue so the sums match the numbers at the top. It sounds like grown-up logic, but kids pick it up fast. My daughter Lily asked after her first puzzle, “Is this a game? Can we do the checklist game again?” Within ten minutes, she’d finished her first one—no tears, no bribes.
+**Learn the rule with a 3x3 grid.** The numbers 1, 2 and 3 run across the top and down the left side. A shaded square is worth its column number when you add along a row, and its row number when you add down a column.
 
-The key is starting simple. Print just one puzzle, grab a pencil (bonus points for one with a cute topper—less crying, I promise), and sit side by side. You don’t need to explain everything at once. Let your child guess, erase, and try again. The act of crossing out wrong answers builds mental math in a way flash cards never could. They’re adding and subtracting without realizing it, because their brain is focused on the puzzle, not the numbers.
+**A 10-minute first session.** You need a printed 3x3 grid, a pencil with an eraser and, if you like, 6 counters such as buttons for marking shaded squares. Keep small counters away from children under 3 and from any toddler nearby.
 
-But here’s the real gold: repetition doesn’t have to be boring. My younger daughter Jenna flies through three puzzles, then chucks the pencil and groans. Sound familiar? So I started tweaking things. You can turn one Kakurasu puzzle into ten different activities. Try using coins as markers instead of coloring. Or race against a timer. Or let your child “teach” you how to solve one—watching them explain their reasoning is pure magic. Each variation fits a five-year-old’s shrinking attention span perfectly, and they’re hilarious to watch.
+**What to say when your child is stuck.** Adding is the usual snag at age 5. Draw a number line from 1 to 6 on scrap paper, so your child can hop a finger along it.
 
-What’s inside the free download? It’s not just a stack of grids. You get puzzles designed specifically for young hands—big squares, clear numbers, and a gentle difficulty curve. No overwhelming 10x10 monsters. Just five rows and five columns that build confidence fast. Plus, there’s a parent guide with the exact script I used to explain the rules without confusing my kids.
+**Five ways to vary the puzzle.** If your child asks for something different afterward, look through other logic printables from Little Smart Genius.
 
-If you’ve been searching for a way to boost math skills without the battle, this is it. No apps, no screens, no tears. Just a pencil, a puzzle, and your child discovering they’re smarter than they thought.
+**Moving up to 4x4 and 5x5.** Once 3x3 grids feel easy, a bigger grid is the natural next step. The biggest possible row total grows with the grid, so the adding grows too.
 
-**Click through to read the full article**—I’ll walk you through the exact step-by-step method, share five creative variations that saved my sanity, and give you the free download link. Your five-year-old is ready. Let’s prove it.
+**Where to find grids and what to do next.** Pick a quiet 10 minutes this week, such as right after snack time. Print a 3x3 grid from the Little Smart Genius activity page, sharpen a pencil and solve column 3 together.
 
 ---
 
 ## 📖 Read the Full Article
 
-Want the complete guide with printable resources, step-by-step activities, and expert tips?
+Want the complete guide with printable resources and step-by-step activities?
 
 **👉 [Read the full article on Little Smart Genius](https://littlesmartgenius.com/articles/kakurasu-kids-5-free-logic-puzzle-strengthens-mental-math.html)**
 
@@ -34,13 +34,13 @@ Want the complete guide with printable resources, step-by-step activities, and e
 
 | Resource | Link |
 |----------|------|
-| 📚 **Education Blog** — 100+ expert articles on child development | [Visit the Blog](https://littlesmartgenius.com/blog/) |
+| 📚 **Education Blog** — articles on learning activities for kids | [Visit the Blog](https://littlesmartgenius.com/blog/) |
 | 🎁 **Free Resources** — Download printable worksheets and activities | [Get Freebies](https://littlesmartgenius.com/freebies.html) |
 | ⭐ **Premium Products** — Full activity books and curriculum bundles | [Browse Products](https://littlesmartgenius.com/products.html) |
 | 🌐 **Website** — Your one-stop shop for early learning resources | [littlesmartgenius.com](https://littlesmartgenius.com) |
 
 ---
 
-*Little Smart Genius creates printable educational resources — worksheets, puzzles, and activity books — designed to make learning fun for children aged 3–10. All resources are crafted by experienced educators and child development specialists.*
+*Little Smart Genius creates printable educational resources — worksheets, puzzles, and activity books — designed to make learning fun for children aged 3–10.*
 
 *Originally published on [littlesmartgenius.com](https://littlesmartgenius.com)*
