@@ -47,7 +47,7 @@ for (const [l, h] of [[1440, 900], [375, 812]]) test(`12 onglets a ${l} px : rem
     await p.entrer(b.url, b.etat.motDePasse);
     await p.attendre('document.getElementById("s-health").textContent!=="—"');
     assert.ok(+(await texte(p, "#s-images")).replace(/\D/g, "") > 4000, "images comptees au-dela de 1 000");
-    assert.match(await texte(p, "#s-health"), /^[1-9]\d?\s?%$/);
+    assert.match(await texte(p, "#s-health"), /^([1-9]\d?|100)\s?%$/);
     for (const t of ONGLETS) {
         const t0 = Date.now();
         await p.js(`document.querySelector('[data-tab=${t}]').click()`);
