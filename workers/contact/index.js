@@ -1,20 +1,21 @@
 // ============================================================
-// Cloudflare Worker — Contact Form Handler V2
-// Uses MailerLite automation instead of defunct MailChannels.
+// Cloudflare Worker : formulaire de contact, V3 (20/12/2026)
 //
-// Flow:
-//   1. Receive contact form submission (POST JSON)
-//   2. Add/update subscriber in MailerLite with contact message
-//   3. Trigger MailerLite automation to notify admin
+// Le message part par courriel, directement par Cloudflare (liaison send_email),
+// vers la boite de la boutique. Make et le secours MailerLite sont retires :
+// aucun des deux n'envoyait de courriel, et le visiteur lisait quand meme « recu ».
 //
-// Environment variables (set in Cloudflare dashboard):
-//   MAILERLITE_API_KEY    — MailerLite API key
-//   MAILERLITE_GROUP_ID   — MailerLite group ID for contacts
-//   SITE_URL              — https://littlesmartgenius.com
-//   ADMIN_EMAIL           — Admin email (for reference)
+// Regle : « Message received » seulement si Cloudflare a accepte le courriel.
+// Sinon, erreur claire avec l'adresse contact@littlesmartgenius.com.
+//
+// Reglages (tableau de bord Cloudflare) :
+//   EMAIL                 liaison « Send email »
+//   CONTACT_TO            boite de destination (adresse verifiee dans Email Routing)
+//   MAILERLITE_API_KEY, MAILERLITE_GROUP_ID : inscription, seulement si la case est cochee
 // ============================================================
 
 const ML_BASE = "https://connect.mailerlite.com/api";
+const CONTACT_ADDRESS = "contact@littlesmartgenius.com";
 
 const corsHeaders = {
     "Access-Control-Allow-Origin": "*",
@@ -82,9 +83,9 @@ export default {
             });
         }
 
-        const email = (data.email || "").trim();
-        const name = String(data.name || "").trim().slice(0, 100);
-        const subject = String(data.subject || "Contact from littlesmartgenius.com").trim().slice(0, 150);
+        const email = String(data.email || "").trim();
+        const name = oneLine(data.name, 100);
+        const subject = oneLine(data.subject, 150) || "Contact from littlesmartgenius.com";
         const message = String(data.message || "").trim();
 
         if (!email || !message) {
@@ -102,8 +103,6 @@ export default {
                 status: 400, headers: corsHeaders,
             });
         }
-
-        const errors = [];
 
         // ── Step 1: Add subscriber to MailerLite with contact info ──
         // SEC-08 : inscription a la liste seulement avec une case cochee (subscribe === true)
@@ -135,68 +134,30 @@ export default {
                     console.log("MailerLite subscriber added/updated:", mlData.data?.id);
                 } else {
                     console.error("MailerLite error:", JSON.stringify(mlData));
-                    errors.push(`MailerLite: ${mlData.message || mlResp.status}`);
                 }
             } catch (e) {
                 console.error("MailerLite exception:", e.message);
-                errors.push(`MailerLite exception: ${e.message}`);
             }
         }
 
-        // ── Step 2: Send webhook to Make.com for email notification ──
-        let webhookOk = false;
-        if (env.MAKECOM_WEBHOOK_URL) {
-            try {
-                const webhookResp = await fetch(env.MAKECOM_WEBHOOK_URL, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        type: "contact_form",
-                        from_name: name,
-                        from_email: email,
-                        subject: subject,
-                        message: message,
-                        timestamp: new Date().toISOString(),
-                        site: "littlesmartgenius.com",
-                    }),
-                });
-                console.log("Webhook sent:", webhookResp.status);
-                webhookOk = webhookResp.ok;
-            } catch (e) {
-                console.error("Webhook error:", e.message);
-                // Non-blocking, continue
-            }
+        // ── Step 2: courriel direct vers la boite de la boutique ──
+        if (!env.EMAIL || !env.CONTACT_TO) {
+            console.error("Contact: EMAIL binding or CONTACT_TO missing");
+            return failure(corsHeaders);
         }
-
-        // ── Step 3: Send admin notification via MailerLite campaign API ──
-        // As a fallback, we create a subscriber-level event that triggers automation
-        // SEC-08 : secours seulement si Make.com n'a pas recu le message
-        if (!webhookOk && env.MAILERLITE_API_KEY) {
-            try {
-                // Use the MailerLite "batch" endpoint to update subscriber with event
-                const adminEmail = env.ADMIN_EMAIL || "contact@littlesmartgenius.com";
-
-                // Add admin as subscriber too (if not already) with the contact data
-                await fetch(`${ML_BASE}/subscribers`, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Accept": "application/json",
-                        "Authorization": `Bearer ${env.MAILERLITE_API_KEY}`,
-                    },
-                    body: JSON.stringify({
-                        email: adminEmail,
-                        fields: {
-                            name: "Admin",
-                            contact_message: `Sujet : ${subject}\nDe : ${name} <${email}>\n\nMessage :\n${message}\n\nDate : ${new Date().toISOString()}`.substring(0, 500),
-                        },
-                        status: "active",
-                    }),
-                });
-                console.log("Admin subscriber updated with contact message");
-            } catch (e) {
-                console.error("Admin notification error:", e.message);
-            }
+        try {
+            const sent = await env.EMAIL.send({
+                to: env.CONTACT_TO,
+                from: { email: CONTACT_ADDRESS, name: "Little Smart Genius (site)" },
+                replyTo: email,
+                subject: `[Contact] ${subject}`,
+                text: `Nom : ${name || "(non indiqué)"}\nCourriel : ${email}\nSujet : ${subject}\nDate : ${new Date().toISOString()}\n\n${message}\n\n--\nEnvoyé depuis la page Contact de littlesmartgenius.com. « Répondre » écrit directement au visiteur.`,
+            });
+            console.log("Contact email accepted:", sent && sent.messageId);
+        } catch (e) {
+            // Ni le message ni l'adresse du visiteur dans les journaux
+            console.error("Contact email failed:", e.code, e.message);
+            return failure(corsHeaders);
         }
 
         return new Response(JSON.stringify({
@@ -206,10 +167,14 @@ export default {
     },
 };
 
-function escapeHtml(str) {
-    return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+// Une seule ligne : aucun retour chariot ne peut entrer dans les en-tetes du courriel
+function oneLine(value, max) {
+    return String(value || "").replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, " ").trim().slice(0, max);
+}
+
+function failure(headers) {
+    return new Response(JSON.stringify({
+        success: false,
+        error: `Sorry, your message could not be sent. Please email us at ${CONTACT_ADDRESS}.`,
+    }), { status: 502, headers });
 }

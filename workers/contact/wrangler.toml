@@ -7,8 +7,12 @@ routes = [
   { pattern = "contact.littlesmartgenius.com/*", zone_name = "littlesmartgenius.com" }
 ]
 
+# Courriel direct (Email Routing). CONTACT_TO se regle dans le tableau de bord :
+# keep_vars evite qu'un deploiement par wrangler l'efface.
+keep_vars = true
+send_email = [{ name = "EMAIL" }]
+
 # Secrets (set via: npx wrangler secret put SECRET_NAME)
 # MAILERLITE_API_KEY
 # MAILERLITE_GROUP_ID
-# ADMIN_EMAIL
 # SITE_URL
