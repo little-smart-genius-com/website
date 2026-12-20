@@ -39,6 +39,13 @@
         }
         return ix;
     }
+    // Empreinte d'un fichier du depot (demandee par GitHub pour le remplacer) ; null s'il n'existe pas.
+    async function empreinte(chemin) {
+        const r = await fetch(`${CFG.api}/contents/${chemin.split("/").map(encodeURIComponent).join("/")}?ref=main`, { cache: "no-store" });
+        if (r.status === 404) return null;
+        if (!r.ok) throw new Error(`Image actuelle illisible sur GitHub (HTTP ${r.status}). Réessayez plus tard.`);
+        return (await r.json()).sha;
+    }
     let memoire = null;
     async function index(forcer) {
         if (!forcer) {
@@ -207,7 +214,7 @@
         };
     }
 
-    const API = { CFG, index, construireIndex, articles, enrichir, sante, verifier, compter, analyser, analyse, sujets, provisoire };
+    const API = { CFG, index, empreinte, construireIndex, articles, enrichir, sante, verifier, compter, analyser, analyse, sujets, provisoire };
     racine.LSGData = API;
     if (typeof module !== "undefined" && module.exports) module.exports = API;
 })(typeof window !== "undefined" ? window : globalThis);

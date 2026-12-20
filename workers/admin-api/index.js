@@ -839,7 +839,7 @@ async function pushInstagram(slug, env) {
     if (!slug) throw new Error("slug required");
     const igFiles = await ghListDir("instagram", env);
     const slugFiles = igFiles.filter(f => f.name.startsWith(`${slug}-ig-`));
-    if (slugFiles.length === 0) throw new Error(`No Instagram files found for: ${slug}`);
+    if (slugFiles.length === 0) throw new Error(`Aucune image Instagram pour cet article : ${slug}`);
     const imgFile = slugFiles.find(f => /\.(jpg|png|webp)$/i.test(f.name));
     const captionFile = slugFiles.find(f => /\.txt$/i.test(f.name));
     let imageUrl = '', caption = '';
@@ -847,7 +847,7 @@ async function pushInstagram(slug, env) {
     if (captionFile) { const { content } = await ghFileContent(`instagram/${captionFile.name}`, env); caption = content || ''; }
     if (!imageUrl) throw new Error(`No image found for Instagram post: ${slug}`);
     const webhookUrl = env.MAKECOM_WEBHOOK_URL;
-    if (!webhookUrl) return { slug, imageUrl, caption: caption.substring(0, 200), message: "No MAKECOM_WEBHOOK_URL configured.", sent: false };
+    if (!webhookUrl) return { slug, imageUrl, caption: caption.substring(0, 200), message: "Envoi Instagram non configuré dans le service.", sent: false };
     const webhookRes = await fetch(webhookUrl, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "instagram-post", slug, imageUrl, caption, siteUrl: `${SITE_URL}/articles/${slug}.html` }),
@@ -941,7 +941,7 @@ async function createSnapshot(name, env) {
     if (!tagRes.ok && tagRes.status !== 422) { const txt = await tagRes.text(); throw new Error(`Create tag failed: ${tagRes.status} ${txt.substring(0, 200)}`); }
     const relRes = await ghFetch("releases", { method: "POST", body: JSON.stringify({ tag_name: tag, name: `📸 ${name}`, body: JSON.stringify(metadata), draft: false, prerelease: false }) }, env);
     if (!relRes.ok) { const txt = await relRes.text(); throw new Error(`Create release failed: ${relRes.status} ${txt.substring(0, 200)}`); }
-    return { tag, name, commit: metadata.commit, articles: articleCount, images: imageCount, message: `Snapshot "${name}" created (${articleCount} articles, ${imageCount} images)` };
+    return { tag, name, commit: metadata.commit, articles: articleCount, images: imageCount, message: `Sauvegarde « ${name} » créée (${articleCount} articles, ${imageCount} images).` };
 }
 
 async function restoreSnapshot(tag, env) {
@@ -951,24 +951,31 @@ async function restoreSnapshot(tag, env) {
     const tagData = await tagRes.json(); const targetSha = tagData.object.sha;
     const safetyTag = `pre-restore-${Date.now()}`;
     const headRes = await ghFetch(`git/ref/heads/${BRANCH}`, { method: "GET" }, env);
-    if (headRes.ok) { const headData = await headRes.json(); await ghFetch("git/refs", { method: "POST", body: JSON.stringify({ ref: `refs/tags/${safetyTag}`, sha: headData.object.sha }) }, env); }
+    if (!headRes.ok) throw new Error(`Restauration annulée, rien n'a changé : état actuel illisible (${headRes.status}).`);
+    const headData = await headRes.json();
+    const safetyRes = await ghFetch("git/refs", { method: "POST", body: JSON.stringify({ ref: `refs/tags/${safetyTag}`, sha: headData.object.sha }) }, env);
+    if (!safetyRes.ok) throw new Error(`Restauration annulée, rien n'a changé : sauvegarde de sécurité impossible (${safetyRes.status}).`);
     const updateRes = await ghFetch(`git/refs/heads/${BRANCH}`, { method: "PATCH", body: JSON.stringify({ sha: targetSha, force: true }) }, env);
     if (!updateRes.ok) { const txt = await updateRes.text(); throw new Error(`Restore failed: ${updateRes.status} ${txt.substring(0, 200)}`); }
-    return { restored: true, tag, commit: targetSha.substring(0, 8), safetyTag, message: `Restored to "${tag}". Safety backup: ${safetyTag}` };
+    return { restored: true, tag, commit: targetSha.substring(0, 8), safetyTag, message: `Site restauré à « ${tag} ». Sauvegarde de sécurité : ${safetyTag}` };
 }
 
 async function deleteSnapshot(tag, env) {
     if (!tag) throw new Error("tag required");
     const relRes = await ghFetch(`releases/tags/${tag}`, { method: "GET" }, env);
-    if (relRes.ok) { const rel = await relRes.json(); await ghFetch(`releases/${rel.id}`, { method: "DELETE" }, env); }
-    await ghFetch(`git/refs/tags/${tag}`, { method: "DELETE" }, env);
-    return { deleted: true, tag, message: `Snapshot "${tag}" deleted` };
+    if (relRes.ok) {
+        const rel = await relRes.json(), d = await ghFetch(`releases/${rel.id}`, { method: "DELETE" }, env);
+        if (!d.ok) throw new Error(`Sauvegarde non supprimée (GitHub ${d.status}).`);
+    } else if (relRes.status !== 404) throw new Error(`Sauvegarde illisible (GitHub ${relRes.status}).`);
+    const t = await ghFetch(`git/refs/tags/${tag}`, { method: "DELETE" }, env);
+    if (!t.ok && t.status !== 404 && t.status !== 422) throw new Error(`Étiquette de la sauvegarde non supprimée (GitHub ${t.status}).`);
+    return { deleted: true, tag, message: `Sauvegarde « ${tag} » supprimée.` };
 }
 
 async function scanTpt(env) {
     const res = await ghFetch("actions/workflows/scrape-tpt.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: BRANCH }) }, env);
     if (!res.ok && res.status !== 204) throw new Error(`Failed to trigger TPT scan: ${res.status}`);
-    return { success: true, message: "TPT scan workflow triggered! Check GitHub Actions for progress." };
+    return { success: true, message: "Lecture de la boutique TPT lancée. Suivi dans « Robots »." };
 }
 
 // ═══════════════════════════════════════════════════════════

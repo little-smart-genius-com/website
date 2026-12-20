@@ -11,7 +11,7 @@ const LIMITE_DOSSIER = 1000;        // API contents : 1 000 entrees au plus par 
 const LIMITE_CONTENU = 1024 * 1024; // API contents : pas de contenu au-dela de 1 Mo
 
 let arbre = null;
-function lireArbre() {
+export function lireArbre() {
     if (arbre) return arbre;
     const brut = execFileSync("git", ["ls-tree", "-r", "-t", "-z", "HEAD"], { cwd: RACINE, maxBuffer: 1 << 28 }).toString("utf8");
     arbre = brut.split("\0").filter(Boolean).map(l => {
@@ -70,6 +70,7 @@ export function fauxFetch({ sousRequetes = 50, journal = { ecritures: [], appels
         if (url.startsWith("https://oauth2.googleapis.com/")) return rep({ access_token: "faux-jeton" });
         if (url.startsWith("https://analyticsdata.googleapis.com/")) return rep(ga(JSON.parse(opts.body)));
         const u = new URL(url);
+        if (u.hostname === "hook.essai.test") { journal.ecritures.push({ methode: "POST", chemin: "make", corps: JSON.parse(opts.body) }); return rep({}, 200); }
         if (u.hostname !== "api.github.com") return rep({ message: "hors banc : " + u.hostname }, 599);
         const p = decodeURIComponent(u.pathname).replace(/^\/repos\/[^/]+\/[^/]+\//, "");
         const methode = opts.method || "GET";
@@ -77,6 +78,11 @@ export function fauxFetch({ sousRequetes = 50, journal = { ecritures: [], appels
             const corps = opts.body ? JSON.parse(opts.body) : {};
             journal.ecritures.push({ methode, chemin: p, corps });
             if (/dispatches$/.test(p) && p.includes("autoblog.yml") && !ACTIONS_WORKFLOW().includes(corps.inputs?.action)) return rep({ message: `Provided value '${corps.inputs?.action}' for input 'action' not in the list of allowed values` }, 422);
+            if (p.startsWith("contents/")) { // GitHub exige l'empreinte du fichier remplace ou supprime
+                const n = lireArbre().find(x => x.path === p.slice(9));
+                if (n && !corps.sha) return rep({ message: `"sha" wasn't supplied.` }, 422);
+                if (n && corps.sha !== n.sha) return rep({ message: `${p} does not match ${corps.sha}` }, 409);
+            }
             return /dispatches$/.test(p) || methode === "DELETE" && !p.startsWith("contents") ? rep(null, 204) : rep({ content: {}, object: { sha: "f".repeat(40) } }, 200);
         }
         let m;
@@ -91,6 +97,7 @@ export function fauxFetch({ sousRequetes = 50, journal = { ecritures: [], appels
                     .map(x => ({ name: x.path.slice(pre.length), path: x.path, sha: x.sha, type: x.type === "tree" ? "dir" : "file" })));
             }
             const buf = lireFichier(chemin);
+            if (!buf && chemin.startsWith("images/") && !/raw/.test(opts.headers?.Accept || "")) return rep({ name: path.basename(chemin), sha: noeud.sha, size: 1, content: "", encoding: "none" });
             if (!buf) return rep({ message: "hors copie locale" }, 404);
             if (/raw/.test(opts.headers?.Accept || "")) return new Response(buf);
             const gros = buf.length > LIMITE_CONTENU;
@@ -104,6 +111,7 @@ export function fauxFetch({ sousRequetes = 50, journal = { ecritures: [], appels
         }
         if (p.startsWith("actions/runs")) return rep({ workflow_runs: RUNS });
         if (p === "releases") return rep(RELEASES);
+        if (p.startsWith("releases/tags/")) { const r = RELEASES.find(x => x.tag_name === p.slice(14)); return r ? rep(r) : rep({ message: "Not Found" }, 404); }
         if (p.startsWith("git/ref/")) return rep({ object: { sha: "a".repeat(40) } });
         return rep({ message: "Not Found" }, 404);
     };
@@ -116,5 +124,5 @@ export async function fauxEnv(motDePasse) {
         const paire = await webcrypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
         cle = Buffer.from(await webcrypto.subtle.exportKey("pkcs8", paire.privateKey)).toString("base64");
     }
-    return { ADMIN_PASSWORD: motDePasse, SITE_URL: "https://littlesmartgenius.com", GA_PROPERTY_ID: "1", GA_CLIENT_EMAIL: "essai@exemple.test", GA_PRIVATE_KEY: cle };
+    return { ADMIN_PASSWORD: motDePasse, MAKECOM_WEBHOOK_URL: "https://hook.essai.test/make", SITE_URL: "https://littlesmartgenius.com", GA_PROPERTY_ID: "1", GA_CLIENT_EMAIL: "essai@exemple.test", GA_PRIVATE_KEY: cle };
 }

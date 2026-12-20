@@ -305,19 +305,19 @@
             <!-- Scan summary cards -->
             <div class="stats-grid" id="blogStatsGrid" style="display:none">
                 <div class="stat-card green">
-                    <div class="stat-label">SEO Moyen</div>
+                    <div class="stat-label">SEO moyen</div>
                     <div class="stat-value" id="b-seo">—</div>
                 </div>
                 <div class="stat-card red">
-                    <div class="stat-label">Images Manquantes</div>
+                    <div class="stat-label">Images manquantes</div>
                     <div class="stat-value" id="b-missing">—</div>
                 </div>
                 <div class="stat-card orange">
-                    <div class="stat-label">Articles Sans Image</div>
+                    <div class="stat-label">Articles sans image</div>
                     <div class="stat-value" id="b-noimgs">—</div>
                 </div>
                 <div class="stat-card blue">
-                    <div class="stat-label">Articles Scannes</div>
+                    <div class="stat-label">Articles analysés</div>
                     <div class="stat-value" id="b-scanned">—</div>
                 </div>
             </div>
@@ -372,21 +372,21 @@
                 <div class="action-card">
                     <div class="icon"></div>
                     <h3>Reconstruire et vérifier</h3>
-                    <p>Build + maintenance scan</p><button class="btn btn-purple"
+                    <p>Construction, puis contrôle des fichiers</p><button class="btn btn-purple"
                         onclick="triggerAction('full-rebuild')"
                         title="Build complet + scan de maintenance pour détecter les problèmes">Reconstruire et vérifier</button>
                 </div>
                 <div class="action-card">
                     <div class="icon"></div>
                     <h3>Compléter les images</h3>
-                    <p>Regenere les images manquantes pour tous les articles</p><button class="btn btn-green"
+                    <p>Ajoute les images manquantes depuis la réserve Artistly</p><button class="btn btn-green"
                         onclick="triggerAction('fix-images')"
                         title="Scanne tous les articles et régénère les images manquantes">Compléter les images</button>
                 </div>
                 <div class="action-card">
                     <div class="icon"></div>
                     <h3>Vérifier les fichiers</h3>
-                    <p>Scan de maintenance</p><button class="btn btn-cyan" onclick="triggerAction('maintenance-scan')"
+                    <p>Cherche les fichiers orphelins et les oublis</p><button class="btn btn-cyan" onclick="triggerAction('maintenance-scan')"
                         title="Lance un scan pour détecter fichiers orphelins et problèmes">Vérifier</button>
                 </div>
                 <div class="action-card">
@@ -515,10 +515,10 @@
         <div class="panel" id="panel-backups">
             <div class="panel-header">
                 <h2>Sauvegardes</h2><button class="btn btn-sm" onclick="loadSnapshots()"
-                    title="Rafraichir la liste des snapshots">Actualiser</button>
+                    title="Rafraîchir la liste des snapshots">Actualiser</button>
             </div>
             <p style="color:var(--text-dim);margin-bottom:14px;font-size:.82rem">Créez des sauvegardes complètes de
-                votre site. Chaque snapshot est téléchargeable en ZIP.</p>
+                votre site. Chacune se télécharge en ZIP.</p>
 
             <!-- Create Snapshot Form -->
             <div style="display:flex;gap:10px;align-items:flex-end;margin-bottom:20px;flex-wrap:wrap">
@@ -539,7 +539,7 @@
         <div class="panel" id="panel-runs">
             <div class="panel-header">
                 <h2>Robots</h2><button class="btn btn-sm" onclick="loadRuns()"
-                    title="Rafraichir la liste des executions">Actualiser</button>
+                    title="Rafraîchir la liste des executions">Actualiser</button>
             </div>
             <p style="color:var(--text-dim);margin-bottom:14px;font-size:.82rem">20 derniers passages
             </p>
@@ -776,7 +776,7 @@
             <div class="action-card">
                 <div class="icon"></div>
                 <h3>Images manquantes</h3>
-                <p>Scanne et régénère uniquement les images manquantes.</p>
+                <p>Ajoute seulement les images manquantes, depuis la réserve.</p>
                 <button class="btn btn-cyan" onclick="triggerAction('fix-images')" id="btnThumb">Lancer</button>
             </div>
         </div>
@@ -793,8 +793,8 @@
             <button class="btn btn-brand btn-sm" onclick="loadGallery()">Actualiser</button>
         </div>
         <p style="font-size:.82rem;color:var(--text-dim);margin-bottom:16px">
-            Cliquez sur un article pour voir ses images (cover + contenu). Utilisez le bouton <strong>Remplacer</strong>
-            pour recréer une image via l'IA.
+            Cliquez sur un article pour voir ses images (couverture et contenu). Utilisez le bouton <strong>Remplacer</strong>
+            pour choisir une autre image dans la réserve Artistly.
         </p>
         <div id="galleryList" style="display:flex;flex-direction:column;gap:12px"></div>
     </div>
@@ -805,7 +805,7 @@
     <div class="modal-overlay" id="deleteModal">
         <div class="modal">
             <h3>Confirmer la suppression</h3>
-            <p>Supprimer <strong id="deleteSlugName"></strong> et tous les fichiers lies ?</p>
+            <p>Supprimer <strong id="deleteSlugName"></strong> et tous les fichiers liés ?</p>
             <div class="btn-group"><button class="btn" onclick="closeModal()">Annuler</button><button
                     class="btn btn-red" id="confirmDeleteBtn" onclick="confirmDelete()">Supprimer</button></div>
         </div>
@@ -1074,9 +1074,9 @@
             <td><span class="badge ${sc}">${st}</span></td>
             <td style="white-space:nowrap">
                 <a href="${esc(a.viewUrl)}" target="_blank" class="btn btn-blue btn-sm" title="Voir l'article dans un nouvel onglet">Voir</a>
-                <button class="btn btn-cyan btn-sm" onclick="regenImages('${esc(a.slug)}')" title="Regenerer uniquement les images de cet article">Images</button>
+                <button class="btn btn-cyan btn-sm" onclick="regenImages('${esc(a.slug)}')" title="Compléter les images manquantes de cet article">Images</button>
                 <button class="btn btn-purple btn-sm" onclick="scanSingle('${esc(a.slug)}')" title="Analyse SEO approfondie">Analyser</button>
-                <button class="btn btn-sm" onclick="fixSeo('${esc(a.slug)}')" title="Auto-corriger les problemes SEO (titre, meta desc, H1 multiples)">SEO</button>
+                <button class="btn btn-sm" onclick="fixSeo('${esc(a.slug)}')" title="Corriger le SEO : titre, description, H1 en double">SEO</button>
                 <button class="btn btn-sm" onclick="pushInstagram('${esc(a.slug)}')" title="Envoyer image + caption vers Instagram via Make webhook">Instagram</button>
                 <button class="btn btn-red btn-sm" onclick="askDelete('${esc(a.slug)}')" title="Supprimer l'article et ses fichiers">Supprimer</button>
             </td></tr>`;
@@ -1088,15 +1088,15 @@
         // ═══════ FIX SEO ═══════
         async function fixSeo(slug) {
             if (!ecritureSure("Corriger le SEO")) return;
-            if (!confirm(`Corriger automatiquement les problemes SEO de "${slug}" ?`)) return;
-            toast(`Fix SEO en cours: ${slug}...`, "info");
+            if (!confirm(`Corriger automatiquement le SEO de « ${slug} » ?`)) return;
+            toast(`Correction en cours : ${slug}...`, "info");
             try {
                 const r = await api("fix-seo", { slug });
                 if (r.fixed > 0) {
-                    toast(`${r.fixed} correction(s): ${r.fixes.join(", ")}`, "success");
+                    toast(`${r.fixed} correction(s) : ${r.fixes.join(", ")}`, "success");
                     loadArticles();
                 } else {
-                    toast("Aucun probleme SEO a corriger", "success");
+                    toast("Rien à corriger automatiquement sur cet article.", "success");
                 }
             } catch (e) { toast("" + e.message, "error") }
         }
@@ -1108,7 +1108,7 @@
             try {
                 const r = await api("push-instagram", { slug });
                 if (r.sent) {
-                    toast(`Instagram envoye! ${r.message}`, "success");
+                    toast(`Envoyé vers Instagram.`, "success");
                 } else {
                     toast(`${r.message}`, "warning");
                 }
@@ -1118,22 +1118,22 @@
         // ═══════ DELETE ═══════
         function askDelete(slug) { if (!ecritureSure("Supprimer l'article")) return; pendingSlug = slug; document.getElementById("deleteSlugName").textContent = slug; document.getElementById("deleteModal").classList.add("show") }
         function closeModal() { document.getElementById("deleteModal").classList.remove("show"); pendingSlug = "" }
-        async function confirmDelete() { if (!pendingSlug) return; const btn = document.getElementById("confirmDeleteBtn"); btn.innerHTML = '<div class="spinner"></div>'; btn.disabled = true; try { const r = await api("delete", { slug: pendingSlug }, "DELETE"); let msg = `${r.totalDeleted} fichiers supprimes.`; if (r.buildTriggered) msg += " Rebuild automatique lance !"; toast(msg, "success"); closeModal(); loadArticles(); refreshAll() } catch (e) { toast("" + e.message, "error") } btn.innerHTML = "Supprimer"; btn.disabled = false }
+        async function confirmDelete() { if (!pendingSlug) return; const btn = document.getElementById("confirmDeleteBtn"); btn.innerHTML = '<div class="spinner"></div>'; btn.disabled = true; try { const r = await api("delete", { slug: pendingSlug }, "DELETE"); let msg = `${r.totalDeleted} fichiers supprimés.`; if (r.buildTriggered) msg += " Reconstruction du site lancée."; toast(msg, "success"); closeModal(); loadArticles(); refreshAll() } catch (e) { toast("" + e.message, "error") } btn.innerHTML = "Supprimer"; btn.disabled = false }
 
         // ═══════ REGENERATION ═══════
         async function regenImages(slug) {
-            if (!confirm(`Regenerer les images de "${slug}" ?`)) return;
+            if (!confirm(`Compléter les images manquantes de « ${slug} » ?`)) return;
             try {
                 await api('generate', { type: 'fix-images', slug: slug });
-                toast(`Regeneration images de "${slug}" lancee ! Suivez dans Runs.`, 'success');
+                toast(`Images de « ${slug} » : travail lancé. Suivi dans « Robots ».`, 'success');
             } catch (e) { toast('' + e.message, 'error') }
         }
 
         // ═══════ TRIGGER WORKFLOW ═══════
         async function triggerAction(action) {
-            const labels = { "build-site": "Rebuild site complet", "full-rebuild": "Full rebuild + maintenance", "fix-images": "Regenerer images manquantes", "maintenance-scan": "Maintenance scan", "comprehensive-repair": "Reparation complete des articles" };
-            if (!confirm(`Lancer: "${labels[action] || action}" ?`)) return;
-            try { await api("generate", { type: action }, "POST"); toast(`"${labels[action] || action}" declenche ! Voir onglet Runs.`, "success") } catch (e) { toast("" + e.message, "error") }
+            const labels = { "build-site": "Reconstruire le site", "full-rebuild": "Reconstruire et vérifier", "fix-images": "Compléter les images", "maintenance-scan": "Vérifier les fichiers", "comprehensive-repair": "Réparer les sources" };
+            if (!confirm(`Lancer « ${labels[action] || action} » ?`)) return;
+            try { await api("generate", { type: action }, "POST"); toast(`« ${labels[action] || action} » lancé. Suivi dans « Robots ».${action === "comprehensive-repair" ? " Puis « Reconstruire » pour mettre les pages à jour." : ""}`, "success") } catch (e) { toast("" + e.message, "error") }
         }
 
         async function scanTptStore() {
@@ -1220,15 +1220,12 @@
 
         // Single article scan (from articles tab)
         async function scanSingle(slug) {
-            toast("Scan de " + slug + "...", "success");
+            toast("Analyse de " + slug + "...", "info");
             try {
                 const d = await LSGData.analyse([slug]);
                 if (d.articles && d.articles[0]) {
                     // Switch to blog tab and show result
-                    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-                    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-                    document.querySelector('[data-tab="blog"]').classList.add("active");
-                    document.getElementById("panel-blog").classList.add("active");
+                    ouvrir("blog");
                     const a = d.articles[0];
                     if (a.error) { toast("" + a.error, "error"); return }
                     document.getElementById("blogStatsGrid").style.display = "grid";
@@ -1304,7 +1301,7 @@
             const c = document.getElementById("snapshotsList"); c.innerHTML = '<div style="text-align:center;padding:30px"><div class="spinner"></div></div>';
             try {
                 const d = await api("snapshots");
-                if (!d.snapshots.length) { c.innerHTML = '<p style="color:var(--text-dim);text-align:center;padding:20px">Aucun snapshot. Créez votre premier backup!</p>'; return }
+                if (!d.snapshots.length) { c.innerHTML = '<p style="color:var(--text-dim);text-align:center;padding:20px">Aucune sauvegarde. Créez la première.</p>'; return }
                 let h = '<div class="tbl-wrap"><table><thead><tr><th>Nom</th><th>Date</th><th>Commit</th><th>Articles</th><th>Images</th><th>Actions</th></tr></thead><tbody>';
                 d.snapshots.forEach(s => {
                     const dt = new Date(s.date).toLocaleString("fr-FR");
@@ -1342,12 +1339,12 @@
         }
 
         function downloadSnapshot(tag) {
-            toast("Préparation du téléchargement...", "info");
+            toast("Téléchargement ouvert dans un nouvel onglet.", "info");
             window.open(`https://github.com/little-smart-genius-com/website/archive/refs/tags/${tag}.zip`, '_blank');
         }
 
         async function restoreSnapshot(tag, name) {
-            if (!confirm(`ATTENTION: Restaurer le site à "${name}" ?\n\nCela remplacera TOUT le contenu actuel par celui du snapshot.\nUn backup de sécurité sera automatiquement créé avant la restauration.`)) return;
+            if (!confirm(`ATTENTION : restaurer le site à « ${name} » ?\n\nTout le contenu actuel sera remplacé par celui de cette sauvegarde.\nUne sauvegarde de sécurité est créée avant.`)) return;
             if (!confirm(`CONFIRMATION FINALE\n\nVous allez restaurer: ${name}\nTag: ${tag}\n\nContinuer ?`)) return;
             toast(`Restauration en cours: ${name}...`, "info");
             try {
@@ -1358,7 +1355,7 @@
         }
 
         async function deleteSnapshot(tag, name) {
-            if (!confirm(`Supprimer le snapshot "${name}" ?\nCette action est irréversible.`)) return;
+            if (!confirm(`Supprimer la sauvegarde « ${name} » ?\nCette action est irréversible.`)) return;
             toast(`Suppression: ${name}...`, "info");
             try {
                 const r = await api("delete-snapshot", { tag });
@@ -1373,16 +1370,16 @@
 
             // Display-friendly names for each workflow action
             const actionLabels = {
-                'build-site': 'Build du site',
-                'full-rebuild': 'Rebuild complet',
-                'fix-images': 'Fix / Regen images',
-                'maintenance-scan': 'Maintenance scan',
+                'build-site': 'Construction du site',
+                'full-rebuild': 'Construction et vérification',
+                'fix-images': 'Images complétées',
+                'maintenance-scan': 'Vérification des fichiers',
                 'comprehensive-repair': 'Réparation complète',
             };
             const eventLabels = {
                 'workflow_dispatch': 'Manuel',
                 'schedule': 'Programmé',
-                'push': 'Push'
+                'push': 'Mise à jour'
             };
 
             function getRunLabel(r) {
@@ -1424,7 +1421,7 @@
                     ta.value = d.keywordsRaw || d.allKeywords.join('\n');
                 }
                 updateKwCount();
-            } catch (e) { toast('Erreur chargement keywords: ' + e.message, 'error') }
+            } catch (e) { toast('Mots-clés illisibles : ' + e.message, 'error') }
         }
         function updateKwCount() {
             const ta = document.getElementById('kwTextarea');
@@ -1440,7 +1437,7 @@
             const content = ta.value;
             try {
                 await api('save-keywords', { content: encodeURIComponent(content) }, 'POST');
-                toast('Keywords sauvegardes !', 'success');
+                toast('Mots-clés enregistrés.', 'success');
                 updateKwCount();
             } catch (e) { toast('' + e.message, 'error') }
         }
@@ -1452,9 +1449,9 @@
                 const ta = document.getElementById('kwTextarea');
                 const existing = ta.value.trim();
                 const imported = e.target.result.trim();
-                ta.value = existing ? existing + '\n\n# --- Imported ---\n' + imported : imported;
+                ta.value = existing ? existing + '\n\n# --- Importés ---\n' + imported : imported;
                 updateKwCount();
-                toast('' + file.name + ' importe !', 'success');
+                toast(file.name + ' importé. Cliquez sur « Sauvegarder » pour l’enregistrer.', 'success');
             };
             reader.readAsText(file);
             event.target.value = ''; // Reset file input
@@ -1470,20 +1467,22 @@
             if (!ecritureSure("Corriger tout le SEO")) return;
             const fixable = globalSeoList.filter(a => (a.seo && a.seo.issues && a.seo.issues.length > 0));
             if (!confirm(`Corriger automatiquement ${fixable.length} articles ?`)) return;
-            toast("Bulk fixing started... please wait.", "info");
+            toast("Correction en cours, gardez cette page ouverte.", "info");
             document.getElementById("bulkFixBtn").innerHTML = '<div class="spinner"></div>';
-            let fixedCount = 0;
-            for (let a of fixable) {
-                try { await api("fix-seo", { slug: a.slug }); fixedCount++; } catch (e) { console.error(e); }
+            let corriges = 0, rates = 0;
+            for (const a of fixable) {
+                try { const r = await api("fix-seo", { slug: a.slug }); if (r.fixed > 0) corriges++; } catch (e) { rates++; console.warn(a.slug, e.message); }
             }
-            toast(`Bulk fix terminé ! ${fixedCount} réparés.`, "success");
+            const reste = fixable.length - corriges - rates;
+            toast(`${nb(corriges)} article(s) corrigé(s)${reste ? `, ${nb(reste)} à reprendre à la main` : ""}${rates ? `, ${nb(rates)} en erreur` : ""}.`, rates ? "error" : "success");
             runDeepScan();
         }
 
         // ═══════ UTILS ═══════
         function attr(s) { return esc(s).replace(/"/g, "&quot;").replace(/'/g, "&#39;") }
         function esc(s) { if (!s) return ""; const d = document.createElement("div"); d.textContent = s; return d.innerHTML }
-        function toast(msg, type = "success") { const t = document.getElementById("toast"); t.textContent = msg; t.className = `toast show ${type}`; setTimeout(() => t.className = "toast", 4000) }
+        let finToast = 0;
+        function toast(msg, type = "success") { const t = document.getElementById("toast"); t.textContent = msg; t.className = `toast show ${type}`; clearTimeout(finToast); finToast = setTimeout(() => t.className = "toast", type === "error" ? 9000 : 5000) }
 
         function customConfirm(msg) {
             return new Promise((resolve) => {
@@ -1547,7 +1546,7 @@
                     // Build image array for Lightbox navigation
                     const articleImages = [];
                     if (coverUrl) {
-                        articleImages.push({ url: coverUrl.replace('-thumb', ''), title: title.replace(/`/g, "'") + ' - Cover' });
+                        articleImages.push({ url: coverUrl.replace('-thumb', ''), title: (art.title || slug) + ', couverture' });
                     }
 
                     const card = document.createElement('div');
@@ -1560,7 +1559,7 @@
                         const imgUrl = `${rawGitUrl}${fileName}${cacheBuster}`;
                         const imgIdx = (fileName.match(/-img(\d+)/) || [0, i + 1])[1];
 
-                        articleImages.push({ url: imgUrl, title: title.replace(/`/g, "'") + ` - Image ${imgIdx}` });
+                        articleImages.push({ url: imgUrl, title: `${art.title || slug}, image ${imgIdx}` });
                         const lightboxIdx = coverUrl ? i + 1 : i;
 
                         contentImgsHtml += `
@@ -1600,7 +1599,7 @@
                                         <button class="btn btn-sm btn-purple" onclick="event.stopPropagation();regenerateImage('${slug}','cover',0)">Remplacer</button>
                                     </div>
                                 </div>
-                                ` : '<div style="text-align:center;padding:20px;color:var(--red)">${art.coverPending ? "Couverture provisoire : à créer" : "Pas de cover"}</div>'}
+                                ` : `<div style="text-align:center;padding:20px;color:var(--red)">${art.coverPending ? "Couverture provisoire" : "Couverture absente"} : « Remplacer toutes » la crée depuis la réserve.</div>`}
                                 ${contentImgsHtml}
                             </div>
                             <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
@@ -1629,15 +1628,17 @@
             const confirmed = await customConfirm(`Remplacer l'image "${type}" pour l'article "${slug}" ?\n\nL'image sera choisie dans la réserve Artistly (aucune génération), composée en WebP optimisé sur le fond de la marque, puis uploadée sur GitHub.`);
             if (!confirmed) return;
 
-            toast(`1/3: Choix de l'image ${type} dans la réserve Artistly...`, "info");
+            toast(`1/4 : choix de l'image ${type} dans la réserve Artistly...`, "info");
             try {
                 // Step 1: Pick the image in the Artistly reserve (via worker, no image API)
                 const fetchRes = await api("regen-image-fetch", { slug, imageType: type });
                 if (!fetchRes.rawBase64) throw new Error("Pas d'image retournée");
                 if (fetchRes.neutral) toast("Pas d'image dédiée dans la réserve : image neutre utilisée, sujet ajouté à reserve/missing_subjects.json (à créer dans une séance Artistly).", "info");
 
-                toast(`2/3: Conversion de l'image au format WebP optimisé...`, "info");
-                const { filename, existingSha, thumbFilename, thumbSha, rawBase64 } = fetchRes;
+                toast(`2/4 : conversion de l'image au format WebP optimisé...`, "info");
+                const { filename, thumbFilename, rawBase64 } = fetchRes;
+                const existingSha = fetchRes.existingSha || await LSGData.empreinte("images/" + filename);
+                const thumbSha = fetchRes.thumbSha || (thumbFilename ? await LSGData.empreinte("images/" + thumbFilename) : null);
 
                 // Step 2: Compose in 1200x675 WebP in the browser (same layout as the Python pipeline)
                 const srcBase64 = "data:" + (fetchRes.mime || "image/png") + ";base64," + rawBase64;
@@ -1687,7 +1688,7 @@
                     base64ThumbWebp = await processImage(srcBase64, true);
                 }
 
-                toast(`3/4: Sauvegarde de l'image WebP sur GitHub...`, "info");
+                toast(`3/4 : enregistrement de l'image...`, "info");
 
                 // Step 3: Commit MAIN image to GitHub
                 let commitOk = false;
@@ -1725,7 +1726,7 @@
 
                 // Step 4: Commit THUMBNAIL image to GitHub (if cover)
                 if (commitOk && type === 'cover' && base64ThumbWebp) {
-                    toast(`4/4: Sauvegarde de la miniature (Thumbnail)...`, "info");
+                    toast(`4/4 : enregistrement de la vignette...`, "info");
                     try {
                         await api("regen-image-commit-thumb", {
                             slug,
@@ -1758,7 +1759,7 @@
                 }
 
                 if (commitOk) {
-                    toast(`Image WebP (${type}) régénérée et sauvegardée !`, "success");
+                    toast(`Image remplacée. Elle sera en ligne dans quelques minutes.`, "success");
 
                     // Pre-warm the browser cache
                     try {
@@ -1783,12 +1784,12 @@
             const confirmed = await customConfirm(`Remplacer TOUTES les images pour "${slug}" depuis la réserve Artistly ?\n\nCette action va recomposer le cover + les 5 images de contenu via GitHub Actions (aucune génération : réserve uniquement).\nCela peut prendre plusieurs minutes.`);
             if (!confirmed) return;
 
-            toast(`Régénération de toutes les images pour ${slug}...`, "info");
+            toast(`Demande envoyée pour toutes les images de ${slug}...`, "info");
             try {
                 // Encode force in slug field (no image-type = all images)
                 const encodedSlug = `${slug}::force`;
                 await api("generate", { type: 'fix-images', slug: encodedSlug }, "POST");
-                toast(`Workflow lancé: regen all images pour ${slug}. Voir onglet Runs.`, "success");
+                toast(`Remplacement de toutes les images lancé pour ${slug}. Suivi dans « Robots ».`, "success");
             } catch (e) {
                 toast(`Erreur: ${e.message}`, "error");
             }

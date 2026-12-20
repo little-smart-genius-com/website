@@ -59,7 +59,7 @@ export async function navigateur() {
     const so = new WebSocket(ws); await new Promise(ok => so.addEventListener("open", ok));
     let id = 0; const att = new Map(), ecoute = new Set();
     so.addEventListener("message", m => { const d = JSON.parse(m.data); if (d.id) { const a = att.get(d.id); att.delete(d.id); d.error ? a[1](new Error(d.error.message)) : a[0](d.result); } else ecoute.forEach(f => f(d)); });
-    const env = (method, params = {}, sessionId) => new Promise((ok, non) => { const n = ++id; att.set(n, [ok, non]); setTimeout(() => { if (att.delete(n)) non(new Error("Chrome ne repond pas : " + method)); }, 45000).unref(); so.send(JSON.stringify({ id: n, method, params, sessionId })); });
+    const env = (method, params = {}, sessionId) => new Promise((ok, non) => { const n = ++id; att.set(n, [ok, non]); setTimeout(() => { if (att.delete(n)) non(new Error("Chrome ne repond pas : " + method)); }, +process.env.BANC_DELAI || 45000).unref(); so.send(JSON.stringify({ id: n, method, params, sessionId })); });
     return {
         async page(largeur = 1440, hauteur = 900, { mobile = largeur < 768, theme = "light", echelle = 1 } = {}) {
             const { browserContextId } = await env("Target.createBrowserContext");
@@ -74,7 +74,7 @@ export async function navigateur() {
             });
             await Promise.all([e("Runtime.enable"), e("Page.enable"), e("Emulation.setDeviceMetricsOverride", { width: largeur, height: hauteur, deviceScaleFactor: echelle, mobile }), e("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: theme }] })]);
             const p = {
-                erreurs, envoyer: e,
+                erreurs, envoyer: e, ecouter: f => ecoute.add(d => { if (d.sessionId === sessionId) f(d); }),
                 aller: async u => { const fini = new Promise(ok => { const f = d => { if (d.sessionId === sessionId && d.method === "Page.loadEventFired") { ecoute.delete(f); ok(); } }; ecoute.add(f); }); await e("Page.navigate", { url: u }); await fini; },
                 js: async x => { const r = await e("Runtime.evaluate", { expression: x, awaitPromise: true, returnByValue: true, userGesture: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; },
                 attendre: async (x, ms = 20000) => { const fin = Date.now() + ms; while (Date.now() < fin) { if (await p.js(x)) return true; await new Promise(o => setTimeout(o, 60)); } throw new Error("attente depassee : " + x); },

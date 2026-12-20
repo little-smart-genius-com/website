@@ -79,3 +79,13 @@ test("sujets et mots-cles", async () => {
     const r = await go("save-keywords", { content: encodeURIComponent("été — à l'école") }, "POST");
     assert.equal(ecrit(r.ecritures[0]), "été — à l'école");
 });
+test("restaurer : sans sauvegarde de securite, le site n'est pas touche", async () => {
+    const r = await go("restore-snapshot", { tag: "snapshot-avant-l-ete" }, "GET", { panne: u => u.endsWith("/git/refs") });
+    assert.equal(r.statut, 500); assert.match(r.j.error, /rien n'a changé/); assert.equal(r.ecritures.length, 0);
+    const ok = await go("restore-snapshot", { tag: "snapshot-avant-l-ete" });
+    assert.deepEqual(ok.ecritures.map(e => e.methode + " " + e.chemin), ["POST git/refs", "PATCH git/refs/heads/main"]);
+});
+test("supprimer une sauvegarde : un echec de GitHub est annonce", async () => {
+    const r = await go("delete-snapshot", { tag: "snapshot-avant-l-ete" }, "GET", { panne: u => /\/releases\/1$/.test(u) });
+    assert.equal(r.statut, 500); assert.match(r.j.error, /non supprimée/);
+});
