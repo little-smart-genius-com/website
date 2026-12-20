@@ -1,26 +1,32 @@
 # Track Your Child's 4-Week Bilingual Milestones
 
-*By Little Smart Genius · Little Smart Genius*
+*By Little Smart Genius*
 
 ---
 
 ![Featured Image](https://littlesmartgenius.com/images/og/track-your-childs-4-week-bilingual-milestones.jpg)
 
-You know that feeling when you’re not sure if your child is actually learning a second language, or just going through the motions? You’re not alone. Many parents worry about the same thing. That’s where **bi-lingual matching** comes in. It’s a simple, playful word-puzzle activity that pairs objects or ideas across two languages. Think of it like a matching game where “water” and “agua” finally click in your child’s mind. The beauty is that it builds measurable growth over time—not just memorization, but real comprehension you can actually see.
+Bi-lingual matching for kids is a card game where a child pairs a word in one language with its partner in another language, such as water and agua. This guide gives you a 4-week plan and a simple log for ages 5 to 8, so you can see how matching goes from week to week. You need printed cards, a pencil and 10 minutes, 3 times a week.
 
-Here’s the step-by-step magic: start with a printable set of matching pairs, like our Bi-Lingual Matching sheets. Have your child match the cards, but don’t just look for correct answers. Watch for the *pause*. That moment when they hesitate, whisper the word to themselves, and then reach for the right card. That’s not a mistake—it’s progress. Over the first week, you’ll see lots of pauses and verbal hints. By week two, the hesitation shrinks. By week three or four, you might catch them grabbing “gato” without a second thought. These are your concrete milestones.
+**What the 4-week log can and cannot show.** The log tracks one thing: how your child matches cards in this game. It does not measure overall language ability, and one rough day says little.
 
-Take it from Ethan, a 7-year-old who thought the first session was “easy” until he needed help matching “house” to “casa.” By Day 21, something shifted. He whispered the words to himself with a quiet confidence that made the whole process click. That’s the kind of breakthrough you can track with a simple weekly log.
+**Choose 10 word pairs for bi-lingual matching.** Short, concrete words are easiest to picture, so start with things your child sees every day. Add the words in stages, as the table shows.
 
-But here’s the tricky part: after a few weeks, the same 20 pairs can feel stale. You don’t need to buy new printables or start over. Instead, try **four creative variations** to keep progress alive. Turn it into a speed round—see how fast they can match all pairs. Play “hide and seek” with one card from each pair. Or let them teach *you* the words. Each twist stretches their brain in new ways without overwhelming them.
+**See the plan week by week.** Each week has 3 sessions of 10 minutes, so the full plan is 12 sessions. Week 4 adds no new words, which gives your child time to review everything.
 
-The real payoff? By week six, you’ll have a clear snapshot of their bilingual journey—not guesswork, but real milestones you can celebrate together. Ready to see those lightbulb moments for yourself? The full article breaks down every step, with printable tracking sheets and those four game-changing variations. Your child’s next breakthrough is just one read away.
+**Run a 10-minute session.** A fixed order helps your child know what comes next. Use this plan for every session.
+
+**Fill in the tracker each week.** Use the last session of each week. Count the pairs your child matched correctly on the first try, and count the hints you gave.
+
+**4 variations when matching feels flat.** After a few sessions, the same game can feel repetitive. Use these 4 variations for one session at a time, and keep the same cards.
+
+**Plan your next 4 weeks.** When week 4 ends, choose 5 new pairs and repeat the plan, or keep the same 10 pairs and play one of the variations. For a longer plan, see the 6-week learning milestones guide.
 
 ---
 
 ## 📖 Read the Full Article
 
-Want the complete guide with printable resources, step-by-step activities, and expert tips?
+Want the complete guide with printable resources and step-by-step activities?
 
 **👉 [Read the full article on Little Smart Genius](https://littlesmartgenius.com/articles/track-your-childs-4-week-bilingual-milestones.html)**
 
@@ -30,13 +36,13 @@ Want the complete guide with printable resources, step-by-step activities, and e
 
 | Resource | Link |
 |----------|------|
-| 📚 **Education Blog** — 100+ expert articles on child development | [Visit the Blog](https://littlesmartgenius.com/blog/) |
+| 📚 **Education Blog** — articles on learning activities for kids | [Visit the Blog](https://littlesmartgenius.com/blog/) |
 | 🎁 **Free Resources** — Download printable worksheets and activities | [Get Freebies](https://littlesmartgenius.com/freebies.html) |
 | ⭐ **Premium Products** — Full activity books and curriculum bundles | [Browse Products](https://littlesmartgenius.com/products.html) |
 | 🌐 **Website** — Your one-stop shop for early learning resources | [littlesmartgenius.com](https://littlesmartgenius.com) |
 
 ---
 
-*Little Smart Genius creates printable educational resources — worksheets, puzzles, and activity books — designed to make learning fun for children aged 3–10. All resources are crafted by experienced educators and child development specialists.*
+*Little Smart Genius creates printable educational resources — worksheets, puzzles, and activity books — designed to make learning fun for children aged 3–10.*
 
 *Originally published on [littlesmartgenius.com](https://littlesmartgenius.com)*
