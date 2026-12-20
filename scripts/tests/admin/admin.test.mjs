@@ -57,6 +57,11 @@ for (const [l, h] of [[1440, 900], [375, 812]]) test(`12 onglets a ${l} px : rem
         assert.ok((await p.js("document.documentElement.scrollWidth-innerWidth")) <= 0, t + " deborde");
     }
     assert.equal(+(await texte(p, "#articleCount")), 847);
+    if (l >= 1440) { // toutes les actions visibles sans faire defiler le tableau
+        await p.js(`document.querySelector('[data-tab=articles]').click()`);
+        assert.ok(await p.js(`(()=>{const t=document.querySelector("#panel-articles .tbl-wrap");return t.scrollWidth-t.clientWidth})()`) <= 0, "boutons coupes a droite");
+        await p.js(`document.querySelector('[data-tab=gallery]').click()`);
+    }
     assert.equal(await p.js('document.querySelectorAll("#galleryList .scan-card").length'), 847);
     await p.js('document.querySelector("#galleryList .scan-header").click()');
     assert.ok(await p.js('document.querySelector("#galleryList .gallery-detail").childElementCount') > 0);

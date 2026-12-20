@@ -1066,20 +1066,20 @@
                     const st = a.health === "ok" ? "En règle" : a.health === "warning" ? "À compléter" : "À corriger";
                     const dt = a.iso_date ? new Date(a.iso_date).toLocaleDateString("fr-FR") : esc(a.date || "—");
                     lignes += `<tr>
-            <td style="max-width:300px"><strong>${esc(a.title || a.slug)}</strong></td>
-            <td><span class="badge badge-cat">${esc(a.category || "—")}</span></td>
+            <td style="min-width:200px;max-width:300px"><strong>${esc(a.title || a.slug)}</strong></td>
+            <td><span class="badge badge-cat" style="white-space:normal">${esc(a.category || "—")}</span></td>
             <td style="white-space:nowrap;font-size:.72rem">${dt}</td>
             <td>${a.coverPending ? "Provisoire" : a.coverCount || 0}</td><td>${a.contentImgCount || 0}</td>
             <td>${a.hasInstagram ? "Oui" : "Non"}</td><td>${a.hasPost ? "Oui" : "Non"}</td>
             <td><span class="badge ${sc}">${st}</span></td>
-            <td style="white-space:nowrap">
+            <td><div style="display:grid;grid-template-columns:repeat(3,max-content);gap:6px">
                 <a href="${esc(a.viewUrl)}" target="_blank" class="btn btn-blue btn-sm" title="Voir l'article dans un nouvel onglet">Voir</a>
                 <button class="btn btn-cyan btn-sm" onclick="regenImages('${esc(a.slug)}')" title="Compléter les images manquantes de cet article">Images</button>
                 <button class="btn btn-purple btn-sm" onclick="scanSingle('${esc(a.slug)}')" title="Analyse SEO approfondie">Analyser</button>
                 <button class="btn btn-sm" onclick="fixSeo('${esc(a.slug)}')" title="Corriger le SEO : titre, description, H1 en double">SEO</button>
                 <button class="btn btn-sm" onclick="pushInstagram('${esc(a.slug)}')" title="Envoyer image + caption vers Instagram via Make webhook">Instagram</button>
                 <button class="btn btn-red btn-sm" onclick="askDelete('${esc(a.slug)}')" title="Supprimer l'article et ses fichiers">Supprimer</button>
-            </td></tr>`;
+            </div></td></tr>`;
                 });
                 tbody.innerHTML = lignes;
             } catch (e) { tbody.innerHTML = `<tr><td colspan="9" style="color:var(--red);text-align:center">${esc(e.message)}</td></tr>` }
