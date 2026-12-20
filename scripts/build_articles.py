@@ -12,6 +12,9 @@ import re
 import glob
 import urllib.parse
 import shutil
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import image_alts  # noqa: E402
 from datetime import datetime
 
 # Fix Windows terminal encoding
@@ -870,6 +873,9 @@ def convert_markdown_to_html(content: str) -> str:
 
 def fix_image_paths(content: str, article_title: str = "") -> str:
     """Fix image paths to use ../ prefix for articles/ directory."""
+    # 19/12/2026 : aucune marque ni consigne d'image dans un alt (descriptions de data/image_alts.json, sinon le titre)
+    content = image_alts.clean_alts(content, article_title)
+    described = set(image_alts.load_map().values())
     # Fix absolute server paths: src="//home/runner/.../images/xxx.webp" → src="/images/xxx.webp"
     content = re.sub(r'src="\.\./(/.+?/images/([^"]+))"', r'src="/images/\2"', content)
     # Fix absolute paths without ../ prefix: src="/home/runner/.../images/xxx.webp"
@@ -893,7 +899,7 @@ def fix_image_paths(content: str, article_title: str = "") -> str:
         if alt_match:
             alt_text = alt_match.group(1)
             # If it's a long AI prompt or empty
-            if len(alt_text) > 80 or any(x in alt_text.lower() for x in ['pristine', 'cgi', 'render', 'illustration', '8k']):
+            if alt_text not in described and (len(alt_text) > 80 or any(x in alt_text.lower() for x in ['pristine', 'cgi', 'render', 'illustration', '8k'])):
                 clean_alt = f"{article_title} illustration" if article_title else "Educational illustration"
                 img_tag = img_tag.replace(f'alt="{alt_text}"', f'alt="{clean_alt}"')
             
