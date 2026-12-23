@@ -1,24 +1,38 @@
 window.importedProducts = [
     {
-        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Rooms Vol.5",
-        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Rooms-Vol5-10570597",
-        "img": "images/products-thumbs/10570597.webp",
-        "price": "$3.00",
-        "category": "Spot the Difference (Photorealistic)"
-    },
-    {
-        "name": "Winter Nonograms | 48 Mystery Picture Logic Puzzles + Answer Keys | Grades 3-8",
-        "url": "https://www.teacherspayteachers.com/Product/Winter-Nonograms-48-Mystery-Picture-Logic-Puzzles-Answer-Keys-Grades-3-8-18665876",
-        "img": "images/products-thumbs/18665876.webp",
+        "name": "Winter Fractions Worksheets | 48 Shaded Circles and Bars + Answer Keys | Gr 2-4",
+        "url": "https://www.teacherspayteachers.com/Product/Winter-Fractions-Worksheets-48-Shaded-Circles-and-Bars-Answer-Keys-Gr-2-4-18665807",
+        "img": "images/products-thumbs/18665807.webp",
         "price": "$3.00",
         "category": "Other Resources"
     },
     {
-        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Rooms Vol.2",
-        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Rooms-Vol2-10565689",
-        "img": "images/products-thumbs/10565689.webp",
+        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Rooms Bundle",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Rooms-Bundle-18735767",
+        "img": "images/products-thumbs/18735767.webp",
+        "price": "$18.00",
+        "category": "Spot the Difference (Photorealistic)"
+    },
+    {
+        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Rooms Vol.4",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Rooms-Vol4-10570220",
+        "img": "images/products-thumbs/10570220.webp",
         "price": "$3.00",
         "category": "Spot the Difference (Photorealistic)"
+    },
+    {
+        "name": "Spot the Difference | Picture Puzzle Visual Perception | Buildings Vol.2",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Buildings-Vol2-10464351",
+        "img": "images/products-thumbs/10464351.webp",
+        "price": "$3.00",
+        "category": "Spot the Difference (Photorealistic)"
+    },
+    {
+        "name": "Christmas Crossword & Word Puzzles | 48 Scrambles, Cryptograms | Grades 3-6",
+        "url": "https://www.teacherspayteachers.com/Product/Christmas-Crossword-Word-Puzzles-48-Scrambles-Cryptograms-Grades-3-6-18666003",
+        "img": "images/products-thumbs/18666003.webp",
+        "price": "$3.00",
+        "category": "Other Resources"
     },
     {
         "name": "Winter Sudoku for Kids | 48 4x4 and 6x6 Puzzles in 3 Levels + Keys | Gr 1-4",
@@ -28,32 +42,18 @@ window.importedProducts = [
         "category": "Other Resources"
     },
     {
-        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Streets Vol.2",
-        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Streets-Vol2-10478033",
-        "img": "images/products-thumbs/10478033.webp",
-        "price": "$3.00",
-        "category": "Spot the Difference (Photorealistic)"
-    },
-    {
-        "name": "Winter Logic Puzzles | 48 Skyscraper and Calcudoku Puzzles + Keys | Gr 3-6",
-        "url": "https://www.teacherspayteachers.com/Product/Winter-Logic-Puzzles-48-Skyscraper-and-Calcudoku-Puzzles-Keys-Gr-3-6-18666829",
-        "img": "images/products-thumbs/18666829.webp",
+        "name": "Winter Math Logic Puzzles | 48 Magic Squares and Number Pyramids | Gr 2-4",
+        "url": "https://www.teacherspayteachers.com/Product/Winter-Math-Logic-Puzzles-48-Magic-Squares-and-Number-Pyramids-Gr-2-4-18666066",
+        "img": "images/products-thumbs/18666066.webp",
         "price": "$3.00",
         "category": "Other Resources"
     },
     {
-        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Streets Vol.7",
-        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Streets-Vol7-10486147",
-        "img": "images/products-thumbs/10486147.webp",
+        "name": "Spot the Difference | Picture Puzzles & Brain Games | School Classroom Vol.3",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzles-Brain-Games-School-Classroom-Vol3-15413117",
+        "img": "images/products-thumbs/15413117.webp",
         "price": "$3.00",
-        "category": "Spot the Difference (Photorealistic)"
-    },
-    {
-        "name": "Spot the Difference | Picture Puzzle Visual Perception | Buildings Vol.4",
-        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Buildings-Vol4-10464359",
-        "img": "images/products-thumbs/10464359.webp",
-        "price": "$3.00",
-        "category": "Spot the Difference (Photorealistic)"
+        "category": "Spot the Difference for Kids"
     }
 ];
 
@@ -69,14 +69,19 @@ window.importedFreebies = [
         "category": "creative"
     },
     {
-        "name": "Tic Tac Toe",
-        "icon": "❌",
+        "name": "Logic Puzzle (Adult)",
+        "icon": "💡",
         "category": "logic"
     },
     {
-        "name": "Mine Finder",
-        "icon": "💣",
+        "name": "Nurikabe",
+        "icon": "⬜",
         "category": "logic"
+    },
+    {
+        "name": "Kids Math Equations",
+        "icon": "➗",
+        "category": "math"
     },
     {
         "name": "CalcuDoku",
@@ -84,28 +89,23 @@ window.importedFreebies = [
         "category": "math"
     },
     {
-        "name": "One Hundred Puzzle",
-        "icon": "💯",
-        "category": "math"
-    },
-    {
-        "name": "Missing Vowels",
-        "icon": "🅰️",
+        "name": "Word Scramble",
+        "icon": "🔀",
         "category": "word"
     },
     {
-        "name": "Crossword",
-        "icon": "📝",
+        "name": "Bi-Lingual Matching",
+        "icon": "🗣️",
         "category": "word"
+    },
+    {
+        "name": "Joke Book for Kids",
+        "icon": "😂",
+        "category": "creative"
     },
     {
         "name": "Maze for Kids",
         "icon": "🌀",
-        "category": "creative"
-    },
-    {
-        "name": "Coloring Page (Adult)",
-        "icon": "🎨",
         "category": "creative"
     }
 ];
