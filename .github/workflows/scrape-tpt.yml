@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # lancer le deploiement apres le push (etape Publish)
 
 jobs:
   scan-tpt:
@@ -44,3 +45,11 @@ jobs:
           git add products_tpt.js featured_products.js images/products-thumbs/
           git commit -m "Auto-update TPT products [$(date -u +%Y-%m-%d)]"
           git push
+
+      # 24/12/2026 : un push fait avec le jeton par defaut de GitHub ne lance pas deploy.yml,
+      # les mises a jour des 21 et 23/12 n'etaient donc jamais en ligne. Lancement explicite.
+      - name: Publish
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main --repo "$GITHUB_REPOSITORY"
