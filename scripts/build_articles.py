@@ -2527,6 +2527,11 @@ def write_sitemap(articles_list):
     sans URL non canonique (CANONICAL_MAP), sans URL dont le fichier manque, sans doublon.
     SEO T2 (2026-12-07) : lastmod des pages blog/ par _blog_lastmods."""
     entries, seen = [], set()
+    liste = os.path.join(BASE_DIR, "data", "noindex_articles.txt")  # 2026-12 : articles trop faibles, hors de Google
+    hors_index = set()
+    if os.path.isfile(liste):
+        with open(liste, encoding="utf-8") as f:
+            hors_index = {nom.removesuffix(".html") for nom in f.read().split()}
     blog_lastmod = _blog_lastmods(articles_list)
 
     def add(rel_path, lastmod=None):
@@ -2545,7 +2550,7 @@ def write_sitemap(articles_list):
     for article in articles_list:
         url = article.get("url", "")
         slug = os.path.splitext(os.path.basename(url))[0]
-        if not url or slug in CANONICAL_MAP:
+        if not url or slug in CANONICAL_MAP or slug in hors_index:
             continue
         add(url, (article.get("iso_date") or "").split("T")[0] or None)
     blog_dir = os.path.join(BASE_DIR, "blog")
