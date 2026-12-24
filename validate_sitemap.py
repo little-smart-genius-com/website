@@ -151,10 +151,13 @@ if noindex_in_sitemap:
 print('\n=== SUMMARY ===')
 total_on_disk = len(on_disk)
 canonical_count = len(canonical_map)
+with open('data/noindex_articles.txt', encoding='utf-8') as f:  # articles trop faibles, volontairement hors de Google
+    hors_index = {l.strip()[:-5] for l in f if l.strip()} - set(canonical_map)
+canonical_count += len(hors_index)
 print('Articles on disk: {}'.format(total_on_disk))
 print('Articles in sitemap: {}'.format(len(article_urls)))
-print('Canonical redirects (correctly excluded): {}'.format(canonical_count))
-print('Expected article count: {} (disk) - {} (canonical) = {}'.format(
+print('Canonical redirects + noindex list (correctly excluded): {}'.format(canonical_count))
+print('Expected article count: {} (disk) - {} (canonical + noindex) = {}'.format(
     total_on_disk, canonical_count, total_on_disk - canonical_count))
 delta = len(article_urls) - (total_on_disk - canonical_count)
 if delta == 0:

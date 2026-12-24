@@ -132,6 +132,8 @@
             transition: width 0.3s ease, opacity 0.3s ease, margin 0.3s ease;
         }
 
+        #product-grid:empty { min-height: 100vh; }
+
         .filters-sidebar.collapsed {
             width: 0;
             overflow: hidden;
@@ -595,6 +597,7 @@
         }
     </style>
     <link rel="stylesheet" href="/styles/tailwind.min.css">
+    <link rel="preconnect" href="https://ecdn.teacherspayteachers.com">
 </head>
 
 <body>
@@ -1159,6 +1162,7 @@
             grid.innerHTML = "";
 
             // BOUCLE D'AFFICHAGE (Design Strictement Identique)
+            const cartes = [];
             visibleProducts.forEach((p, index) => {
                 let baseImg = p[2].includes('-') ? p[2].substring(0, p[2].lastIndexOf('-')) : p[2].replace('.jpg', '');
 
@@ -1170,10 +1174,19 @@
                 let dots = "";
                 for (let s = 1; s <= 4; s++) {
                     let tptUrl = `https://ecdn.teacherspayteachers.com/cdn-cgi/image/format=webp,width=600,quality=85/thumbitem/${baseImg}-${s}.jpg`;
-                    // All slides: local WebP thumb on mobile, TPT CDN 600px on desktop
-                    let imgTag = localThumb
-                        ? `<img src="${tptUrl}" srcset="${localThumb} 480w, ${tptUrl} 600w" sizes="(max-width:768px) 480px, 600px" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'">`
-                        : `<img src="${tptUrl}" loading="lazy" decoding="async" onerror="this.parentNode.style.display='none'">`;
+                    // Vue 1 : chargee tout de suite (prioritaire pour le 1er produit). Vues 2 a 4 : data-src, posees par chargerVues()
+                    const alt = p[0].replace(/"/g, "&quot;"), rate = `decoding="async" onerror="this.parentNode.style.display='none'"`;
+                    let imgTag;
+                    if (s > 1) imgTag = `<img alt="${alt}" data-src="${tptUrl}" loading="lazy" ${rate}>`;
+                    else {
+                        // 1er produit : vignette du site d'abord (40 Ko, sans connexion a TPT), version nette ensuite
+                        const rang = index === 0 ? 'fetchpriority="high"' : 'loading="lazy"';
+                        imgTag = localThumb && index === 0 && !vuesPretes
+                            ? `<img alt="${alt}" ${rang} src="${localThumb}" data-net="${tptUrl}" ${rate}>`
+                            : localThumb
+                            ? `<img alt="${alt}" ${rang} sizes="(max-width:768px) 340px, 300px" srcset="${localThumb} 480w, ${tptUrl} 600w" src="${localThumb}" ${rate}>`
+                            : `<img alt="${alt}" ${rang} src="${tptUrl}" ${rate}>`;
+                    }
                     slides += `<div class="slide" onclick="openLightbox(${index}, ${s})">${imgTag}</div>`;
                     dots += `<div class="w-1.5 h-1.5 rounded-full bg-slate-300 ${(s === 1) ? 'bg-brand w-3' : ''}"></div>`;
                 }
@@ -1222,15 +1235,25 @@
                         </div>
                     </div>
                 </div>`;
-                grid.innerHTML += cardHtml;
-                startSlider(index, dir);
+                cartes.push([cardHtml, index, dir]);
             });
+            if (cartes.length) {
+                grid.innerHTML = cartes.map(c => c[0]).join('');
+                cartes.forEach(c => startSlider(c[1], c[2]));
+                if (vuesPretes) chargerVues(grid);
+            }
         }
 
         // --- 6. UTILITAIRES (Slider, Lightbox, Cookies - INCHANGÉS) ---
+        // Les vues 2 a 4 attendent que la page soit affichee : elles ne ralentissent plus la premiere image
+        let vuesPretes = false;
+        function chargerVues(zone) { zone.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); }); zone.querySelectorAll('img[data-net]').forEach(i => { i.sizes = '(max-width:768px) 340px, 300px'; i.srcset = `${i.getAttribute('src')} 480w, ${i.dataset.net} 600w`; i.removeAttribute('data-net'); }); }
+        window.addEventListener('load', () => setTimeout(() => { vuesPretes = true; chargerVues(document); }, 3000));
+
         const sliders = {};
         function moveSlider(id, dir) {
             const track = document.getElementById(`track-${id}`); if (!track) return;
+            chargerVues(track);
             let currentX = track.style.transform ? parseInt(track.style.transform.replace('translateX(-', '').replace('%)', '')) : 0;
             let currentIdx = currentX / 100; let count = track.children.length;
             let nextIdx = (currentIdx + dir + count) % count;
