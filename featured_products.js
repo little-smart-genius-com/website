@@ -1,17 +1,31 @@
 window.importedProducts = [
     {
-        "name": "Winter Fractions Worksheets | 48 Shaded Circles and Bars + Answer Keys | Gr 2-4",
-        "url": "https://www.teacherspayteachers.com/Product/Winter-Fractions-Worksheets-48-Shaded-Circles-and-Bars-Answer-Keys-Gr-2-4-18665807",
-        "img": "images/products-thumbs/18665807.webp",
+        "name": "Winter Kakuro Puzzles | 48 Cross Sums in 3 Levels + Answer Keys | Grades 4-8",
+        "url": "https://www.teacherspayteachers.com/Product/Winter-Kakuro-Puzzles-48-Cross-Sums-in-3-Levels-Answer-Keys-Grades-4-8-18665490",
+        "img": "images/products-thumbs/18665490.webp",
         "price": "$3.00",
         "category": "Other Resources"
     },
     {
-        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Rooms Bundle",
-        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Rooms-Bundle-18735767",
-        "img": "images/products-thumbs/18735767.webp",
-        "price": "$18.00",
-        "category": "Spot the Difference (Photorealistic)"
+        "name": "Winter Multiplication Facts | 48 Times Tables and Drills + Keys | Grades 3-4",
+        "url": "https://www.teacherspayteachers.com/Product/Winter-Multiplication-Facts-48-Times-Tables-and-Drills-Keys-Grades-3-4-18666123",
+        "img": "images/products-thumbs/18666123.webp",
+        "price": "$3.00",
+        "category": "Other Resources"
+    },
+    {
+        "name": "Winter Nonograms | 48 Mystery Picture Logic Puzzles + Answer Keys | Grades 3-8",
+        "url": "https://www.teacherspayteachers.com/Product/Winter-Nonograms-48-Mystery-Picture-Logic-Puzzles-Answer-Keys-Grades-3-8-18665876",
+        "img": "images/products-thumbs/18665876.webp",
+        "price": "$3.00",
+        "category": "Other Resources"
+    },
+    {
+        "name": "Winter Addition and Subtraction | 48 Facts and Regrouping Sheets | Gr 1-3",
+        "url": "https://www.teacherspayteachers.com/Product/Winter-Addition-and-Subtraction-48-Facts-and-Regrouping-Sheets-Gr-1-3-18666882",
+        "img": "images/products-thumbs/18666882.webp",
+        "price": "$3.00",
+        "category": "Other Resources"
     },
     {
         "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Rooms Vol.4",
@@ -21,32 +35,18 @@ window.importedProducts = [
         "category": "Spot the Difference (Photorealistic)"
     },
     {
-        "name": "Spot the Difference | Picture Puzzle Visual Perception | Buildings Vol.2",
-        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Buildings-Vol2-10464351",
-        "img": "images/products-thumbs/10464351.webp",
+        "name": "Christmas Word Search | 48 Puzzles in 3 Levels with Answer Keys | Grades 2-5",
+        "url": "https://www.teacherspayteachers.com/Product/Christmas-Word-Search-48-Puzzles-in-3-Levels-with-Answer-Keys-Grades-2-5-18665906",
+        "img": "images/products-thumbs/18665906.webp",
         "price": "$3.00",
-        "category": "Spot the Difference (Photorealistic)"
+        "category": "Word Search Activity Worksheet"
     },
     {
-        "name": "Christmas Crossword & Word Puzzles | 48 Scrambles, Cryptograms | Grades 3-6",
-        "url": "https://www.teacherspayteachers.com/Product/Christmas-Crossword-Word-Puzzles-48-Scrambles-Cryptograms-Grades-3-6-18666003",
-        "img": "images/products-thumbs/18666003.webp",
+        "name": "Christmas and Winter Coloring Pages | 39 Coloring + 39 Trace Pages | PreK-2",
+        "url": "https://www.teacherspayteachers.com/Product/Christmas-and-Winter-Coloring-Pages-39-Coloring-39-Trace-Pages-PreK-2-18667079",
+        "img": "images/products-thumbs/18667079.webp",
         "price": "$3.00",
-        "category": "Other Resources"
-    },
-    {
-        "name": "Winter Sudoku for Kids | 48 4x4 and 6x6 Puzzles in 3 Levels + Keys | Gr 1-4",
-        "url": "https://www.teacherspayteachers.com/Product/Winter-Sudoku-for-Kids-48-4x4-and-6x6-Puzzles-in-3-Levels-Keys-Gr-1-4-18666654",
-        "img": "images/products-thumbs/18666654.webp",
-        "price": "$3.00",
-        "category": "Other Resources"
-    },
-    {
-        "name": "Winter Math Logic Puzzles | 48 Magic Squares and Number Pyramids | Gr 2-4",
-        "url": "https://www.teacherspayteachers.com/Product/Winter-Math-Logic-Puzzles-48-Magic-Squares-and-Number-Pyramids-Gr-2-4-18666066",
-        "img": "images/products-thumbs/18666066.webp",
-        "price": "$3.00",
-        "category": "Other Resources"
+        "category": "Coloring Book"
     },
     {
         "name": "Spot the Difference | Picture Puzzles & Brain Games | School Classroom Vol.3",
@@ -69,8 +69,8 @@ window.importedFreebies = [
         "category": "creative"
     },
     {
-        "name": "Logic Puzzle (Adult)",
-        "icon": "💡",
+        "name": "Tic Tac Logic",
+        "icon": "🧠",
         "category": "logic"
     },
     {
@@ -79,18 +79,18 @@ window.importedFreebies = [
         "category": "logic"
     },
     {
-        "name": "Kids Math Equations",
-        "icon": "➗",
+        "name": "Counting Numbers",
+        "icon": "1️⃣",
         "category": "math"
     },
     {
-        "name": "CalcuDoku",
-        "icon": "➕",
+        "name": "Range Puzzle",
+        "icon": "📏",
         "category": "math"
     },
     {
-        "name": "Word Scramble",
-        "icon": "🔀",
+        "name": "Missing Vowels",
+        "icon": "🅰️",
         "category": "word"
     },
     {
@@ -104,8 +104,8 @@ window.importedFreebies = [
         "category": "creative"
     },
     {
-        "name": "Maze for Kids",
-        "icon": "🌀",
+        "name": "Coloring Page (Adult)",
+        "icon": "🎨",
         "category": "creative"
     }
 ];
