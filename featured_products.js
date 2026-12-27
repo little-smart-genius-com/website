@@ -1,59 +1,59 @@
 window.importedProducts = [
     {
-        "name": "Winter Kakuro Puzzles | 48 Cross Sums in 3 Levels + Answer Keys | Grades 4-8",
-        "url": "https://www.teacherspayteachers.com/Product/Winter-Kakuro-Puzzles-48-Cross-Sums-in-3-Levels-Answer-Keys-Grades-4-8-18665490",
-        "img": "images/products-thumbs/18665490.webp",
-        "price": "$3.00",
-        "category": "Other Resources"
-    },
-    {
-        "name": "Winter Multiplication Facts | 48 Times Tables and Drills + Keys | Grades 3-4",
-        "url": "https://www.teacherspayteachers.com/Product/Winter-Multiplication-Facts-48-Times-Tables-and-Drills-Keys-Grades-3-4-18666123",
-        "img": "images/products-thumbs/18666123.webp",
-        "price": "$3.00",
-        "category": "Other Resources"
-    },
-    {
-        "name": "Winter Nonograms | 48 Mystery Picture Logic Puzzles + Answer Keys | Grades 3-8",
-        "url": "https://www.teacherspayteachers.com/Product/Winter-Nonograms-48-Mystery-Picture-Logic-Puzzles-Answer-Keys-Grades-3-8-18665876",
-        "img": "images/products-thumbs/18665876.webp",
-        "price": "$3.00",
-        "category": "Other Resources"
-    },
-    {
-        "name": "Winter Addition and Subtraction | 48 Facts and Regrouping Sheets | Gr 1-3",
-        "url": "https://www.teacherspayteachers.com/Product/Winter-Addition-and-Subtraction-48-Facts-and-Regrouping-Sheets-Gr-1-3-18666882",
-        "img": "images/products-thumbs/18666882.webp",
-        "price": "$3.00",
-        "category": "Other Resources"
-    },
-    {
-        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Rooms Vol.4",
-        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Rooms-Vol4-10570220",
-        "img": "images/products-thumbs/10570220.webp",
+        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Animals Vol.2",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Animals-Vol2-10436442",
+        "img": "images/products-thumbs/10436442.webp",
         "price": "$3.00",
         "category": "Spot the Difference (Photorealistic)"
     },
     {
-        "name": "Christmas Word Search | 48 Puzzles in 3 Levels with Answer Keys | Grades 2-5",
-        "url": "https://www.teacherspayteachers.com/Product/Christmas-Word-Search-48-Puzzles-in-3-Levels-with-Answer-Keys-Grades-2-5-18665906",
-        "img": "images/products-thumbs/18665906.webp",
-        "price": "$3.00",
-        "category": "Word Search Activity Worksheet"
-    },
-    {
-        "name": "Christmas and Winter Coloring Pages | 39 Coloring + 39 Trace Pages | PreK-2",
-        "url": "https://www.teacherspayteachers.com/Product/Christmas-and-Winter-Coloring-Pages-39-Coloring-39-Trace-Pages-PreK-2-18667079",
-        "img": "images/products-thumbs/18667079.webp",
-        "price": "$3.00",
-        "category": "Coloring Book"
-    },
-    {
-        "name": "Spot the Difference | Picture Puzzles & Brain Games | School Classroom Vol.3",
-        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzles-Brain-Games-School-Classroom-Vol3-15413117",
-        "img": "images/products-thumbs/15413117.webp",
+        "name": "Spot the Difference | Picture Puzzles & Brain Games | School Classroom Vol.4",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzles-Brain-Games-School-Classroom-Vol4-15413126",
+        "img": "images/products-thumbs/15413126.webp",
         "price": "$3.00",
         "category": "Spot the Difference for Kids"
+    },
+    {
+        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Animals Vol.5",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Animals-Vol5-10436621",
+        "img": "images/products-thumbs/10436621.webp",
+        "price": "$3.00",
+        "category": "Spot the Difference (Photorealistic)"
+    },
+    {
+        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | MEGA Bundle",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-MEGA-Bundle-18735850",
+        "img": "images/products-thumbs/18735850.webp",
+        "price": "$96.00",
+        "category": "Spot the Difference (Photorealistic)"
+    },
+    {
+        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Animals Bundle",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Animals-Bundle-14654622",
+        "img": "images/products-thumbs/14654622.webp",
+        "price": "$18.00",
+        "category": "Spot the Difference (Photorealistic)"
+    },
+    {
+        "name": "Spot the Difference | Picture Puzzles & Brain Games | School Classroom Vol.6",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzles-Brain-Games-School-Classroom-Vol6-15413165",
+        "img": "images/products-thumbs/15413165.webp",
+        "price": "$3.00",
+        "category": "Spot the Difference for Kids"
+    },
+    {
+        "name": "Winter Logic Puzzles | 48 Skyscraper and Calcudoku Puzzles + Keys | Gr 3-6",
+        "url": "https://www.teacherspayteachers.com/Product/Winter-Logic-Puzzles-48-Skyscraper-and-Calcudoku-Puzzles-Keys-Gr-3-6-18666829",
+        "img": "images/products-thumbs/18666829.webp",
+        "price": "$3.00",
+        "category": "Other Resources"
+    },
+    {
+        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Streets Vol.2",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Streets-Vol2-10478033",
+        "img": "images/products-thumbs/10478033.webp",
+        "price": "$3.00",
+        "category": "Spot the Difference (Photorealistic)"
     }
 ];
 
@@ -69,18 +69,18 @@ window.importedFreebies = [
         "category": "creative"
     },
     {
-        "name": "Tic Tac Logic",
-        "icon": "🧠",
+        "name": "Warships",
+        "icon": "🚢",
         "category": "logic"
     },
     {
-        "name": "Nurikabe",
-        "icon": "⬜",
+        "name": "Kakurasu",
+        "icon": "🔢",
         "category": "logic"
     },
     {
-        "name": "Counting Numbers",
-        "icon": "1️⃣",
+        "name": "One Hundred Puzzle",
+        "icon": "💯",
         "category": "math"
     },
     {
@@ -89,13 +89,13 @@ window.importedFreebies = [
         "category": "math"
     },
     {
-        "name": "Missing Vowels",
-        "icon": "🅰️",
+        "name": "Spot Correct Spelling",
+        "icon": "✅",
         "category": "word"
     },
     {
-        "name": "Bi-Lingual Matching",
-        "icon": "🗣️",
+        "name": "Complete the Word",
+        "icon": "✍️",
         "category": "word"
     },
     {
