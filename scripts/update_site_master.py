@@ -9,6 +9,8 @@ import os
 import sys
 import io
 
+from prix_lots import corriger as corriger_prix
+
 # --- 0. FIX ENCODAGE ---
 try:
     sys.stdout.reconfigure(encoding='utf-8')
@@ -60,14 +62,33 @@ def clean_image_url(url):
     except: pass
     return url
 
+def est_barre(chaine, card):
+    """Vrai si ce texte est le prix barré ou l'économie (« Original Price $18.00 », « Save $5.40 »)."""
+    if re.match(r"\s*(original price|save)\b", chaine, re.I):
+        return True
+    for parent in chaine.parents:
+        if parent.name in ("del", "s") or "base-price" in (parent.get("data-testid") or ""):
+            return True
+        if parent is card:
+            return False
+    return False
+
+def extract_base_price(card):
+    """Prix barré de la fiche (« $18.00 »), ou None."""
+    e = card.find(attrs={"data-testid": re.compile(r"base-price", re.I)})
+    montant = re.search(r"\$\d+\.\d{2}", e.get_text(" ", strip=True)) if e else None
+    return montant.group(0) if montant else None
+
 def extract_single_best_price(card):
     """Prix affiché de la fiche. 2026-12-19 : lu dans l'élément de prix de TPT, car le plus
     petit montant du texte entier prenait celui de la description (bundles affichés 3,00 $)."""
     elements = card.find_all(attrs={"data-testid": re.compile(r"price", re.I)})
+    # 2026-12-31 : l'élément le plus précis d'abord, puis les blocs qui peuvent aussi contenir le prix barré
+    elements.sort(key=lambda e: "sale-or-discount" not in e.get("data-testid", ""))
     for e in elements:
         if "base-price" in e.get("data-testid", ""):
             continue  # prix barré
-        texte = e.get_text(" ", strip=True)
+        texte = " ".join(s.strip() for s in e.find_all(string=True) if s.strip() and not est_barre(s, card))
         montant = re.search(r"\$\d+\.\d{2}", texte)
         if montant:
             return montant.group(0)
@@ -158,6 +179,7 @@ def scan_whole_store():
 
                 # Données
                 price = extract_single_best_price(card)
+                price_base = extract_base_price(card)
                 cat = determine_category(title)
                 categories_found.add(cat)
                 
@@ -181,6 +203,7 @@ def scan_whole_store():
                     "url": href,
                     "img_clean": clean_path,
                     "price": price,
+                    "price_base": price_base,
                     "category": cat,
                     "rating": rating,
                     "reviews": reviews,
@@ -411,6 +434,10 @@ if __name__ == "__main__":
 
     if products:
         print(f"OK Scan termine : {len(products)} produits trouves.")
+
+        # 1 bis. PRIX HORS SOLDE, jamais le prix barré d'un lot (2026-12-31)
+        for ligne in corriger_prix(products):
+            print("   [prix] " + ligne)
 
         # 2. PREPARER FREEBIES
         freebies_list = process_local_freebies()
