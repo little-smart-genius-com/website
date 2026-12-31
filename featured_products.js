@@ -1,37 +1,44 @@
 window.importedProducts = [
     {
-        "name": "Christmas Word Search | 48 Puzzles in 3 Levels with Answer Keys | Grades 2-5",
-        "url": "https://www.teacherspayteachers.com/Product/Christmas-Word-Search-48-Puzzles-in-3-Levels-with-Answer-Keys-Grades-2-5-18665906",
-        "img": "images/products-thumbs/18665906.webp",
+        "name": "New Year 2027 Activities | 40 Word Puzzles, Mazes + Goal Pages | Gr 3-5",
+        "url": "https://www.teacherspayteachers.com/Product/New-Year-2027-Activities-40-Word-Puzzles-Mazes-Goal-Pages-Gr-3-5-18801549",
+        "img": "images/products-thumbs/18801549.webp",
         "price": "$3.00",
-        "category": "Word Search Activity Worksheet"
+        "category": "Other Resources"
     },
     {
-        "name": "Spot the Difference | Picture Puzzle Visual Perception | Buildings Vol.3",
-        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Buildings-Vol3-10464355",
-        "img": "images/products-thumbs/10464355.webp",
+        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Rooms Vol.6",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Rooms-Vol6-10572440",
+        "img": "images/products-thumbs/10572440.webp",
         "price": "$3.00",
         "category": "Spot the Difference (Photorealistic)"
     },
     {
-        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Streets Vol.2",
-        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Streets-Vol2-10478033",
-        "img": "images/products-thumbs/10478033.webp",
+        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Rooms Vol.2",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Rooms-Vol2-10565689",
+        "img": "images/products-thumbs/10565689.webp",
         "price": "$3.00",
         "category": "Spot the Difference (Photorealistic)"
     },
     {
-        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Animals Vol.6",
-        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Animals-Vol6-10436623",
-        "img": "images/products-thumbs/10436623.webp",
+        "name": "Winter Telling Time | 48 Read and Draw Clock Worksheets + Answer Keys | Gr 1-3",
+        "url": "https://www.teacherspayteachers.com/Product/Winter-Telling-Time-48-Read-and-Draw-Clock-Worksheets-Answer-Keys-Gr-1-3-18666937",
+        "img": "images/products-thumbs/18666937.webp",
+        "price": "$3.00",
+        "category": "Other Resources"
+    },
+    {
+        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Rooms Vol.3",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Rooms-Vol3-10570105",
+        "img": "images/products-thumbs/10570105.webp",
         "price": "$3.00",
         "category": "Spot the Difference (Photorealistic)"
     },
     {
-        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Animals Vol.3",
-        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Animals-Vol3-10436447",
-        "img": "images/products-thumbs/10436447.webp",
-        "price": "$3.00",
+        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | MEGA Bundle",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-MEGA-Bundle-18735850",
+        "img": "images/products-thumbs/18735850.webp",
+        "price": "$96.00",
         "category": "Spot the Difference (Photorealistic)"
     },
     {
@@ -42,16 +49,9 @@ window.importedProducts = [
         "category": "Spot the Difference (Photorealistic)"
     },
     {
-        "name": "Spot the Difference | Picture Puzzles & Brain Games | School Classroom Vol.1",
-        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzles-Brain-Games-School-Classroom-Vol1-15413074",
-        "img": "images/products-thumbs/15413074.webp",
-        "price": "$3.00",
-        "category": "Spot the Difference for Kids"
-    },
-    {
-        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Rooms Vol.1",
-        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Rooms-Vol1-10561567",
-        "img": "images/products-thumbs/10561567.webp",
+        "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Animals Vol.5",
+        "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Animals-Vol5-10436621",
+        "img": "images/products-thumbs/10436621.webp",
         "price": "$3.00",
         "category": "Spot the Difference (Photorealistic)"
     }
@@ -69,43 +69,43 @@ window.importedFreebies = [
         "category": "creative"
     },
     {
-        "name": "Hitori",
-        "icon": "1️⃣",
-        "category": "logic"
-    },
-    {
-        "name": "Tic Tac Logic",
-        "icon": "🧠",
-        "category": "logic"
-    },
-    {
-        "name": "CalcuDoku",
-        "icon": "➕",
-        "category": "math"
-    },
-    {
-        "name": "Sudoku",
+        "name": "Kakurasu",
         "icon": "🔢",
+        "category": "logic"
+    },
+    {
+        "name": "Nurikabe",
+        "icon": "⬜",
+        "category": "logic"
+    },
+    {
+        "name": "Range Puzzle",
+        "icon": "📏",
         "category": "math"
     },
     {
-        "name": "Spot Correct Spelling",
-        "icon": "✅",
+        "name": "Kids Math Equations",
+        "icon": "➗",
+        "category": "math"
+    },
+    {
+        "name": "Missing Vowels",
+        "icon": "🅰️",
         "category": "word"
     },
     {
-        "name": "Cryptogram",
-        "icon": "🔐",
+        "name": "Hangman",
+        "icon": "😵",
         "category": "word"
     },
     {
-        "name": "Activity Book",
-        "icon": "📚",
+        "name": "Joke Book for Kids",
+        "icon": "😂",
         "category": "creative"
     },
     {
-        "name": "Shadow Matching",
-        "icon": "👤",
+        "name": "Coloring Page (Kids)",
+        "icon": "🖍️",
         "category": "creative"
     }
 ];
