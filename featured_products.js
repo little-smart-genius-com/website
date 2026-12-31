@@ -38,14 +38,14 @@ window.importedProducts = [
         "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | MEGA Bundle",
         "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-MEGA-Bundle-18735850",
         "img": "images/products-thumbs/18735850.webp",
-        "price": "$96.00",
+        "price": "$57.60",
         "category": "Spot the Difference (Photorealistic)"
     },
     {
         "name": "Spot the Difference | Picture Puzzle Visual Perception Activity | Streets Bundle",
         "url": "https://www.teacherspayteachers.com/Product/Spot-the-Difference-Picture-Puzzle-Visual-Perception-Activity-Streets-Bundle-18735728",
         "img": "images/products-thumbs/18735728.webp",
-        "price": "$21.00",
+        "price": "$14.70",
         "category": "Spot the Difference (Photorealistic)"
     },
     {
